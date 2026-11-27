@@ -3,7 +3,8 @@ import { Image } from 'astro:assets'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import ContactForm from '../components/ContactForm.astro'
 import { pages } from '../data/site-content.js'
-import contactHeroImage from '../assets/contact-hero-project-journey.jpg'
+// Real product screenshot (NIRVAN appointments CRM we built).
+import contactHeroImage from '../assets/nirvan-appointments-crm.png'
 ---
 
 <BaseLayout
@@ -75,7 +76,7 @@ import contactHeroImage from '../assets/contact-hero-project-journey.jpg'
               />
               <Image
                 src={contactHeroImage}
-                alt="Incaendo project journey workspace with laptop showing project overview dashboard, branded mug, notebook, and collaboration milestones: Consult with experts, Discuss your idea, Get a tech plan, Build & launch together, and Ongoing support"
+                alt="NIRVAN appointments CRM showing the day's bookings, doctors and patient check-ins"
                 widths={[560, 840, 1024, 1600]}
                 sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 48vw, 680px"
                 quality={92}
@@ -93,7 +94,7 @@ import contactHeroImage from '../assets/contact-hero-project-journey.jpg'
               @
             </span>
             <span>
-              <small>Business enquiries</small>
+              <small>General enquiries</small>
               <strong>info@incaendo.com</strong>
             </span>
           </a>
@@ -155,8 +156,20 @@ import contactHeroImage from '../assets/contact-hero-project-journey.jpg'
               @
             </span>
             <span>
-              <small>BUSINESS ENQUIRIES</small>
+              <small>GENERAL ENQUIRIES</small>
               <strong>info@incaendo.com</strong>
+            </span>
+            <span class="contact-detail-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+          <a class="contact-direct-email" href="mailto:sales@incaendo.com">
+            <span class="contact-detail-symbol" aria-hidden="true">
+              @
+            </span>
+            <span>
+              <small>PROPOSALS</small>
+              <strong>sales@incaendo.com</strong>
             </span>
             <span class="contact-detail-arrow" aria-hidden="true">
               ↗
@@ -172,9 +185,11 @@ import contactHeroImage from '../assets/contact-hero-project-journey.jpg'
             <div>
               <small>OFFICE</small>
               <address>
-                TigerCubs, B-9, B Block, Sector 2,
+                Incaendo Technologies Private Limited
                 <br />
-                Noida, UP – 201301
+                First Floor, B-9, B Block, Sector 2,
+                <br />
+                Noida, Uttar Pradesh 201301, India
               </address>
               <a
                 href="https://www.google.com/maps/dir/?api=1&destination=TigerCubs%2C%20B-9%2C%20B%20Block%2C%20Sector%202%2C%20Noida%2C%20UP%20201301"

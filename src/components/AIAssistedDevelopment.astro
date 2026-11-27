@@ -15,19 +15,19 @@ import {
 
 const capabilitiesLeft = [
   {
-    title: 'Vibe Coding',
+    title: 'Vibe coding',
     desc: 'Turn ideas into early working prototypes',
     icon: CodeXml,
     idx: 0,
   },
   {
-    title: 'AI-Assisted Engineering',
+    title: 'AI-assisted engineering',
     desc: 'Build, test, and refine software with AI support',
     icon: Settings,
     idx: 1,
   },
   {
-    title: 'Agentic AI & Automation',
+    title: 'Agentic AI & automation',
     desc: 'Coordinate multi-step tasks and workflows',
     icon: Layers,
     idx: 2,
@@ -36,24 +36,26 @@ const capabilitiesLeft = [
 
 const capabilitiesRight = [
   {
-    title: 'Prompt Engineering',
+    title: 'Prompt engineering',
     desc: 'Translate business needs into clear AI instructions',
     icon: Terminal,
     idx: 3,
   },
   {
-    title: 'Large Language Models (LLMs)',
+    title: 'Large language models (LLMs)',
     desc: 'Power intelligent conversations and knowledge',
     icon: MessageSquareText,
     idx: 4,
   },
   {
-    title: 'Machine Learning (ML)',
+    title: 'Machine learning (ML)',
     desc: 'Find patterns and make data-driven predictions',
     icon: BarChart3,
     idx: 5,
   },
 ]
+// The approved Incaendo mark at the centre (no 3D illustrations).
+import incaendoMark from '../assets/incaendo-mark.png'
 ---
 
 <section
@@ -73,7 +75,7 @@ const capabilitiesRight = [
         </h2>
       </div>
       <p class="aidev-lead">
-        AI speeds up prototyping, coding, and testing—while experienced
+        AI speeds up prototyping, coding, and testing – while experienced
         engineers design the architecture, review every change, and ship secure,
         maintainable software ready to grow with your business.
       </p>
@@ -347,10 +349,10 @@ const capabilitiesRight = [
               <img
                 class="ai-cube-img"
                 id="ai-cube-img"
-                src="/assets/exact-3d-ai-cube.png"
-                alt="Incaendo 3D AI Core"
-                width="235"
-                height="260"
+                src={incaendoMark.src}
+                alt="Incaendo"
+                width="220"
+                height="193"
                 loading="lazy"
                 decoding="async"
               />

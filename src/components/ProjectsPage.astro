@@ -150,10 +150,47 @@ const filterItems = projectCategories.map((category, index) => ({
           <div class="project-row-copy">
             <h3 id={`project-${index + 1}-heading`}>{project.name}</h3>
             <IndustryChips
-              industries={project.industries}
+              industries={[project.sector]}
               class="project-row-chips"
             />
             <p class="project-row-overview">{project.description}</p>
+            {project.outcome && (
+              <p class="project-row-outcome">
+                <span>Outcome</span> {project.outcome}
+              </p>
+            )}
+            <dl class="project-row-facts">
+              {project.client !== project.name && (
+                <div>
+                  <dt>Client</dt>
+                  <dd>{project.client}</dd>
+                </div>
+              )}
+              <div>
+                <dt>Location</dt>
+                <dd>{project.location}</dd>
+              </div>
+              {project.platforms && (
+                <div>
+                  <dt>Platforms</dt>
+                  <dd>{project.platforms}</dd>
+                </div>
+              )}
+              {project.launched && (
+                <div>
+                  <dt>Launched</dt>
+                  <dd>{project.launched}</dd>
+                </div>
+              )}
+            </dl>
+            {project.technologies && (
+              <ul class="project-row-tech" aria-label="Technologies">
+                {project.technologies.map((technology) => (
+                  <li class="inc-badge">{technology}</li>
+                ))}
+              </ul>
+            )}
+            {project.note && <p class="project-row-note">{project.note}</p>}
           </div>
         </article>
       ))}
@@ -548,6 +585,55 @@ const filterItems = projectCategories.map((category, index) => ({
     color: var(--color-body);
     font-size: var(--type-body-size); /* body 16px */
     line-height: var(--type-body-line-height);
+  }
+
+  /* Case-study fields from the approved Company content: outcome, facts
+     (client, location, platforms, launched), technologies and a note. */
+  .project-row-outcome {
+    max-width: 620px;
+    margin: var(--space-4) 0 0;
+    color: var(--ink);
+    font-size: var(--type-body-size);
+    font-weight: 600;
+    line-height: var(--type-body-line-height);
+  }
+  .project-row-outcome span {
+    margin-right: var(--space-1);
+    color: var(--orange-text);
+  }
+  .project-row-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-5);
+    max-width: 620px;
+    margin: var(--space-4) 0 0;
+  }
+  .project-row-facts dt {
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+  }
+  .project-row-facts dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .project-row-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .project-row-note {
+    max-width: 620px;
+    margin: var(--space-3) 0 0;
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 20px;
   }
 
   @media (max-width: 1050px) {

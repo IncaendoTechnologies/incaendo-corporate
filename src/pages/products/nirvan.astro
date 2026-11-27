@@ -4,7 +4,8 @@ import Card from '../../components/ui/Card.astro'
 import CardIcon from '../../components/ui/CardIcon.astro'
 import { Image } from 'astro:assets'
 import logo from '../../assets/incaendo-logo.png'
-import heroDashboard from '../../assets/Modern Tech Dashboard with Devices and Metrics.png'
+// Real NIRVAN product screenshot (inpatient operations dashboard).
+import heroDashboard from '../../assets/nirvan-hospital-operations.png'
 import {
   Calendar,
   Users,
@@ -31,7 +32,7 @@ const solutions = [
   {
     id: 'clinic-management',
     badge: 'Clinics & Practices',
-    title: 'Clinic Management',
+    title: 'Clinic management',
     headline: 'Fast, paperless outpatient care and billing.',
     description:
       'Eliminate physical appointment diaries and long waiting times. NIRVAN provides rapid patient registration, intuitive doctor e-prescriptions, SMS appointment reminders, and automated end-of-day billing reconciliation.',
@@ -46,7 +47,7 @@ const solutions = [
   {
     id: 'hospital-management',
     badge: 'Single Hospitals',
-    title: 'Hospital Management',
+    title: 'Hospital management',
     headline: 'Unified inpatient, OPD, ward, and lab workflows.',
     description:
       'Connect every department in your hospital – from admissions and nursing stations to pharmacy and diagnostic labs – ensuring uninterrupted clinical handover, accurate bed tracking, and zero lost patient data.',
@@ -61,7 +62,7 @@ const solutions = [
   {
     id: 'multi-hospital-management',
     badge: 'Healthcare Networks',
-    title: 'Multi-Hospital Management',
+    title: 'Multi-hospital management',
     headline: 'Centralised governance across all hospital branches.',
     description:
       'Standardise clinical guidelines, share specialist rosters across locations, consolidate pharmacy bulk procurement, and monitor network-wide occupancy metrics through an executive command centre.',
@@ -76,7 +77,7 @@ const solutions = [
   {
     id: 'enterprise-healthcare',
     badge: 'Health Systems & Institutions',
-    title: 'Enterprise Healthcare Operations',
+    title: 'Enterprise healthcare operations',
     headline: 'Custom integrations, clinical compliance, and dedicated scale.',
     description:
       'Built for large hospital institutions requiring custom ERP links, HL7/FHIR EHR interoperability, PACS/DICOM radiology integration, enterprise-grade uptime SLAs, and tailored on-premise or private cloud infrastructure.',
@@ -94,49 +95,49 @@ const solutions = [
 const coreFeatures = [
   {
     icon: Users,
-    title: 'Patient Management',
+    title: 'Patient management',
     description:
-      'Comprehensive demographic profiling, patient history lookup, unique UHID allocation, and connected OPD/IPD intake workflows.',
+      'Demographic profiling, patient history lookup, unique UHID allocation, and connected OPD/IPD intake workflows.',
   },
   {
     icon: Calendar,
-    title: 'Appointment Scheduling',
+    title: 'Appointment scheduling',
     description:
       'Multi-channel appointment booking, doctor calendar synchronisation, token queue management, and automated patient reminders.',
   },
   {
     icon: UserCheck,
-    title: 'Doctor & Staff Management',
+    title: 'Doctor & staff management',
     description:
       'Consultation slot configuration, surgeon and clinician shift rosters, department assignments, and on-call availability tracking.',
   },
   {
     icon: FileText,
-    title: 'Electronic Records / Patient History',
+    title: 'Electronic records / patient history',
     description:
       'Secure longitudinal electronic medical records, diagnostic attachment storage, allergy warnings, and past prescription logs.',
   },
   {
     icon: Receipt,
-    title: 'Billing & Payments',
+    title: 'Billing & payments',
     description:
       'Consolidated OPD and IPD invoicing, diagnostic fee tracking, automated TPA/insurance claims, and split payment reconciliations.',
   },
   {
     icon: BarChart3,
-    title: 'Reports & Analytics',
+    title: 'Reports & analytics',
     description:
       'Operational dashboards tracking bed occupancy, department revenue, clinician consultation volumes, and audit readiness.',
   },
   {
     icon: ShieldCheck,
-    title: 'Role-Based Access',
+    title: 'Role-based access',
     description:
       'Granular permission tiers for doctors, nurses, receptionists, billing officers, and system administrators to maintain data privacy.',
   },
   {
     icon: Building2,
-    title: 'Multi-Location Management',
+    title: 'Multi-location management',
     description:
       'Oversee multiple hospital branches, satellite clinics, and diagnostic labs from one central dashboard with shared patient records.',
   },
@@ -146,7 +147,7 @@ const coreFeatures = [
 const benefits = [
   {
     icon: Activity,
-    title: 'Simplify Daily Healthcare Operations',
+    title: 'Simplify daily healthcare operations',
     description:
       'Bring front desk, doctors, nursing staff, pharmacy, and billing counters into one synchronised workflow. Eliminate handoff errors and communication gaps between clinical and administrative teams.',
     metric: '35% faster',
@@ -154,7 +155,7 @@ const benefits = [
   },
   {
     icon: Clock,
-    title: 'Reduce Manual Work',
+    title: 'Reduce manual work',
     description:
       'Replace physical registers, paperwork, and separate spreadsheets with automated digital entries. Clinicians create digital prescriptions faster, and administrators generate instant billing statements.',
     metric: '60% reduction',
@@ -162,7 +163,7 @@ const benefits = [
   },
   {
     icon: HeartPulse,
-    title: 'Improve Patient & Appointment Management',
+    title: 'Improve patient & appointment management',
     description:
       'Cut waiting hall overcrowding with organised token queues and SMS alerts. Provide patients with easy slot booking, timely follow-up reminders, and rapid digital access to their medical files.',
     metric: '40% fewer',
@@ -170,7 +171,7 @@ const benefits = [
   },
   {
     icon: ShieldCheck,
-    title: 'Centralise Hospital Operations',
+    title: 'Centralise hospital operations',
     description:
       'Gain real-time visibility into bed occupancy, pharmacy inventory levels, outpatient traffic, and daily revenue streams from a single executive dashboard across one or multiple branches.',
     metric: '100% visibility',
@@ -181,7 +182,7 @@ const benefits = [
 // Pricing plans (Dummy pricing clearly labeled as provisional)
 const pricingPlans = [
   {
-    name: 'Clinic Plan',
+    name: 'Clinic plan',
     tier: 'Clinics & Poly-Clinics',
     description:
       'Essential outpatient appointment scheduling, electronic records, and billing for medical practices.',
@@ -199,15 +200,15 @@ const pricingPlans = [
     cta: 'Book a demo',
   },
   {
-    name: 'Hospital Plan',
+    name: 'Hospital plan',
     tier: 'Single & Specialty Hospitals',
     description:
-      'Comprehensive inpatient, outpatient, bed allocation, pharmacy, and diagnostic lab management.',
+      'Inpatient, outpatient, bed allocation, pharmacy, and diagnostic lab management.',
     monthlyPrice: '₹9,999',
     unit: 'per hospital / month (provisional sample)',
     highlights: [
       'Up to 50 beds & 25 doctor accounts',
-      'All Clinic Plan features included',
+      'All Clinic plan features included',
       'Ward, bed & nursing station coordination',
       'Pharmacy stock & lab requisition workflows',
       'Insurance & TPA claim processing',
@@ -217,7 +218,7 @@ const pricingPlans = [
     cta: 'Book a demo',
   },
   {
-    name: 'Enterprise Plan',
+    name: 'Enterprise plan',
     tier: 'Hospital Networks & Health Systems',
     description:
       'Multi-branch oversight, custom hospital ERP/PACS integrations, and enterprise uptime guarantees.',
@@ -225,7 +226,7 @@ const pricingPlans = [
     unit: 'tailored to network scope (provisional sample)',
     highlights: [
       'Unlimited beds, doctors & hospital branches',
-      'All Hospital Plan features included',
+      'All Hospital plan features included',
       'Centralised multi-location administration',
       'Custom laboratory analyser & PACS integrations',
       'HL7/FHIR compliant data connectors',
@@ -257,10 +258,10 @@ const softwareSchema = [
 ---
 
 <StandaloneLayout
-  title="NIRVAN | Healthcare CRM & Hospital Management Platform"
+  title="NIRVAN | Healthcare CRM & hospital management platform"
   description={pageDescription}
   image={heroDashboard}
-  imageAlt="NIRVAN Healthcare CRM and Hospital Management Dashboard"
+  imageAlt="NIRVAN inpatient operations dashboard showing ward bed occupancy and admissions"
   schema={softwareSchema}
 >
   <!-- Dedicated Standalone Product Navigation (No Corporate Header) -->
@@ -381,7 +382,7 @@ const softwareSchema = [
               </div>
               <Image
                 src={heroDashboard}
-                alt="NIRVAN Healthcare CRM and Hospital Management Dashboard"
+                alt="NIRVAN inpatient operations dashboard showing ward bed occupancy and admissions"
                 class="nirvan-preview-image"
                 widths={[480, 720, 1080]}
                 sizes="(max-width: 991px) 100vw, 560px"
@@ -496,7 +497,7 @@ const softwareSchema = [
     >
       <div class="site-container">
         <div class="section-intro reveal">
-          <p class="section-eyebrow">Comprehensive Capabilities</p>
+          <p class="section-eyebrow">Core capabilities</p>
           <h2 id="features-title">
             8 core features built for <span>clinical excellence</span>
           </h2>
@@ -741,7 +742,7 @@ const softwareSchema = [
           />
         </a>
         <p class="nirvan-footer-tagline">
-          NIRVAN &bull; Healthcare CRM & Hospital Management Platform by
+          NIRVAN &bull; Healthcare CRM & hospital management platform by
           Incaendo Technologies.
         </p>
       </div>

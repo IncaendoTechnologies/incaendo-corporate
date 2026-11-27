@@ -2,57 +2,60 @@
 /*
  * Client proof row (Incaendo Design System, "Web pages": "Proof early: client
  * logos in a quiet row"). A calm surface-raised band straight after the hero:
- * a "Trusted by teams at" label and the original-color client logos in a
- * continuous, responsive marquee.
+ * a "Trusted by teams at" label and the approved client logos in two
+ * continuous, responsive marquee rows, then a design system Callout
+ * (inc-callout-info) naming the delivery partner and text-only clients.
  */
+// Only logos approved for the logo wall in the Company content (design
+// system, November 2026). CarDekho, Policybazaar, ShopClues and S Chand are
+// named in text only; SpiceJet, Spritz, HealthKart and Playmob are not shown.
 import activate from '../assets/svg/activate.svg'
-import admott from '../assets/svg/admott.svg'
-import cardekho from '../assets/svg/cardekho.svg'
 import dominos from '../assets/svg/dominos.svg'
-import hereAndNow from '../assets/svg/Here_&_Now_(WBUR)_masthead.svg'
 import italia from '../assets/svg/italia.svg'
 import jubilant from '../assets/svg/jubilant.svg'
-import policybazaar from '../assets/svg/policybazaar.svg'
 import procterGamble from '../assets/svg/ProcterGamble.svg'
-import schand from '../assets/svg/schand.svg'
-import spicejet from '../assets/svg/spicejet.svg'
 import theSeam from '../assets/svg/the seam.svg'
 import uflex from '../assets/svg/uflex.svg'
 import vmc from '../assets/svg/VMC.svg'
-import wagonex from '../assets/svg/wagonex.svg'
 import zeeMedia from '../assets/svg/ZeeMedia.svg'
 
-// Larger optical heights keep compact and wide marks equally legible.
 const logos = [
-  { src: dominos, alt: "Domino's", height: 40 },
-  { src: jubilant, alt: 'Jubilant FoodWorks', height: 60 },
-  { src: policybazaar, alt: 'Policybazaar', height: 40 },
-  { src: procterGamble, alt: 'Procter & Gamble', height: 74 },
-  { src: spicejet, alt: 'SpiceJet', height: 40 },
-  { src: zeeMedia, alt: 'Zee Media', height: 44 },
-  { src: schand, alt: 'S. Chand', height: 74 },
-  { src: cardekho, alt: 'CarDekho', height: 56 },
-  { src: uflex, alt: 'Uflex', height: 42 },
-  { src: italia, alt: 'Good Morning Italia', height: 30 },
-  { src: theSeam, alt: 'The Seam', height: 38 },
-  { src: wagonex, alt: 'Wagonex', height: 40 },
-  { src: admott, alt: 'Admott', height: 38 },
-  { src: hereAndNow, alt: 'Here & Now (WBUR)', height: 48 },
-  { src: vmc, alt: 'VMC', height: 62 },
+  { src: dominos, alt: 'Domino’s Pizza', height: 40 },
+  { src: jubilant, alt: 'Jubilant FoodWorks', height: 76 },
+  { src: procterGamble, alt: 'P&G', height: 74 },
+  { src: zeeMedia, alt: 'Zee Media', height: 56, maxWidth: 230 },
+  { src: uflex, alt: 'UFLEX', height: 42 },
+  { src: italia, alt: 'Good Morning Italia', height: 26, maxWidth: 300 },
+  { src: theSeam, alt: 'The Seam', height: 44, maxWidth: 240 },
+  { src: vmc, alt: 'Vidyamandir Classes (VMC)', height: 62 },
   { src: activate, alt: 'Activate Studio', height: 70 },
 ]
-
+// Two rows moving in opposite directions; each carries every approved logo,
+// the second in a different order, so neither row runs short on wide screens.
 const logoRows = [
-  { id: 'client-row-one', logos: logos.slice(0, 8), direction: 'left' },
-  { id: 'client-row-two', logos: logos.slice(8), direction: 'right' },
+  { id: 'client-row-one', logos, direction: 'left' },
+  {
+    id: 'client-row-two',
+    logos: [...logos.slice(5), ...logos.slice(0, 5)],
+    direction: 'right',
+  },
 ]
 ---
 
-<section class="client-row" aria-labelledby="client-row-label">
-  <div class="site-container client-row-inner">
-    <p id="client-row-label" class="client-row-label">
-      Trusted by teams at
-    </p>
+<section class="client-row" aria-labelledby="client-row-title">
+  <div class="site-container client-row-inner inc-shell">
+    <!-- Design system SectionHeader (web): eyebrow, takeaway title with one
+         highlighted phrase, one-sentence lead; left-aligned. -->
+    <div class="inc-section inc-section-web client-row-header">
+      <p class="inc-eyebrow">Our clients</p>
+      <h2 id="client-row-title" class="inc-section-title">
+        Trusted by teams <span class="inc-highlight">across six markets.</span>
+      </h2>
+      <p class="inc-section-lead">
+        A few of the businesses we have built websites, mobile apps and
+        platforms for – from startups to enterprises.
+      </p>
+    </div>
     <div class="client-row-marquees" aria-label="Client logos">
       {logoRows.map((row, rowIndex) => (
         <div
@@ -85,7 +88,7 @@ const logoRows = [
                       width={logo.src.width}
                       height={logo.src.height}
                       alt={copyIndex === 0 ? logo.alt : ''}
-                      style={`--logo-height: ${logo.height}px`}
+                      style={`--logo-height: ${logo.height}px; --logo-max: ${logo.maxWidth ?? 190}px`}
                       loading="eager"
                       decoding="async"
                     />
@@ -96,6 +99,14 @@ const logoRows = [
           </div>
         </div>
       ))}
+    </div>
+    <div class="inc-callout inc-callout-info client-row-note">
+      <span class="inc-callout-dot" aria-hidden="true"></span>
+      <p>
+        <strong>Domino’s and Dunkin’</strong> were delivered through Jubilant
+        FoodWorks. We have also worked with{' '}
+        <strong>CarDekho, Policybazaar, ShopClues and S Chand</strong>.
+      </p>
     </div>
   </div>
 </section>
@@ -114,14 +125,9 @@ const logoRows = [
     padding-block: clamp(2.25rem, 4vw, 3.75rem);
   }
 
-  /* Matches the design canvas: 600 14px, ink-muted. */
-  .client-row-label {
-    margin: 0;
-    color: var(--color-muted);
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 20px;
-    text-align: center;
+  /* The grid gap already separates the header from the logos. */
+  .client-row-header.inc-section-web {
+    margin-bottom: 0;
   }
 
   .client-row-viewport {
@@ -183,12 +189,25 @@ const logoRows = [
   .client-row-item img {
     display: block;
     width: auto;
-    max-width: min(100%, 190px);
+    max-width: min(100%, var(--logo-max, 190px));
     height: var(--logo-height);
     object-fit: contain;
+    /* Logos keep their own colours (a deliberate choice over the Company
+       content's greyscale row, which read too flat on the page). */
     filter: none;
     opacity: 1;
     object-position: center;
+  }
+
+  /* Callout under the logos, left-aligned with the header and sized to
+     its text. */
+  .client-row-note {
+    width: fit-content;
+    max-width: 100%;
+    margin: var(--space-5) 0 0;
+  }
+  .client-row-note p {
+    margin: 0;
   }
 
   @keyframes client-logo-scroll {

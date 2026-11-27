@@ -19,13 +19,13 @@ import dominosCaseStudyImage from '../assets/insights/dominos-india-centralise-a
 import dominosArchitectureImage from '../assets/insights/dominos-data-platform-architecture.png'
 
 const allInsightCategories = [
-  'Case Studies',
-  'Software Engineering',
-  'AI & Machine Learning',
-  'Web Development',
+  'Case studies',
+  'Software engineering',
+  'AI & machine learning',
+  'Web development',
   'Cloud & DevOps',
-  'Data & Analytics',
-  'Industry Perspectives',
+  'Data & analytics',
+  'Industry perspectives',
 ]
 
 // The articles array contains real published Incaendo articles and case study.
@@ -33,7 +33,7 @@ const allInsightCategories = [
 export const articles = [
   {
     slug: 'how-to-choose-the-right-software-development-company-in-noida-for-your-business',
-    category: 'Industry Perspectives',
+    category: 'Industry perspectives',
     author: 'Abhay Srivastava',
     publishedAt: '2026-08-24T05:50:07.000Z',
     dateFormatted: 'August 24, 2026',
@@ -48,7 +48,7 @@ export const articles = [
       'Choosing the right technology partner is an important decision for any growing business. In this guide, we explain what businesses should consider when choosing a software development company in Noida.',
     tags: [
       'Custom Software Development',
-      'Software Engineering',
+      'Software engineering',
       'Noida',
       'Tech Partner',
       'Scalability',
@@ -263,7 +263,7 @@ export const articles = [
   },
   {
     slug: 'how-custom-software-development-empowers-your-business-to-automate-scale-and-grow-in-2026',
-    category: 'Software Engineering',
+    category: 'Software engineering',
     author: 'Abhay Srivastava',
     publishedAt: '2026-08-17T18:30:00.000Z',
     dateFormatted: 'August 18, 2026',
@@ -437,7 +437,7 @@ export const articles = [
   },
   {
     slug: 'choosing-the-right-tech-stack-for-your-startup-in-2025',
-    category: 'Web Development',
+    category: 'Web development',
     author: 'Santosh Singh',
     publishedAt: '2025-04-21T07:19:01.923Z',
     dateFormatted: 'April 21, 2025',
@@ -488,7 +488,7 @@ export const articles = [
           "Choosing technology isn't just about what\u2019s trending. It's about alignment with your startup's goals, constraints, and long-term vision. Here are the critical factors you must consider:",
         ],
         list: [
-          'Project Requirements: Define whether you need a mobile app, a web platform, an API, or a combination. Simpler MVPs might use fewer layers, while complex SaaS products demand a more robust stack.',
+          'Project Requirements: Define whether you need a mobile app, a web platform, an API, or a combination. Simpler MVPs might use fewer layers, while complex SaaS products demand a more resilient stack.',
           'Speed vs. Scalability: For early validation, speed often outweighs scalability. However, ensure the stack can scale if your MVP succeeds.',
           "Team Skillsets: Consider your founding team's technical skills. If you outsource, choose technologies your vendor specialises in.",
           'Community and Ecosystem: A vibrant community ensures faster problem-solving, ready-made libraries, and plugin availability.',
@@ -590,7 +590,7 @@ export const articles = [
   },
   {
     slug: 'case-study-how-we-helped-dominos-india-centralise-data-automate-settlements-and-refunds',
-    category: 'Case Studies',
+    category: 'Case studies',
     author: 'Pradeep Kumar',
     publishedAt: '2025-04-11T09:08:40.138Z',
     dateFormatted: 'April 11, 2025',
@@ -604,7 +604,7 @@ export const articles = [
     title:
       'Case study: How we helped Domino\u2019s India centralise data & automate settlements and refunds',
     excerpt:
-      "Discover how Incaendo Technologies helped Domino's India unify fragmented data systems across 1,100+ stores, eliminate data silos, and automate mission-critical financial workflows.",
+      "Discover how we helped Jubilant FoodWorks unify fragmented data systems for Domino's India, eliminate data silos, and automate mission-critical financial workflows.",
     tags: [
       'Custom Software Development',
       'Case Study',
@@ -727,7 +727,7 @@ export const articles = [
    *
      {
        slug: 'from-ai-experiments-to-production',
-       category: 'AI & Machine Learning',
+       category: 'AI & machine learning',
        feature: 'hero',
        variant: 'neural',
        image: {
@@ -772,7 +772,7 @@ export const articles = [
      },
      {
        slug: 'practical-ai-integration-existing-applications',
-       category: 'AI & Machine Learning',
+       category: 'AI & machine learning',
        feature: 'featured',
        variant: 'workflow',
        image: {
@@ -809,7 +809,7 @@ export const articles = [
      },
      {
        slug: 'designing-maintainable-apis-growing-products',
-       category: 'Software Engineering',
+       category: 'Software engineering',
        feature: 'featured',
        variant: 'api',
        image: {
@@ -847,7 +847,7 @@ export const articles = [
      },
      {
        slug: 'improving-web-application-performance',
-       category: 'Web Development',
+       category: 'Web development',
        feature: null,
        variant: 'web',
        image: {
@@ -961,7 +961,7 @@ export const articles = [
      },
      {
        slug: 'data-quality-foundation-business-analytics',
-       category: 'Data & Analytics',
+       category: 'Data & analytics',
        feature: null,
        variant: 'data',
        image: {
@@ -1002,7 +1002,7 @@ export const articles = [
      },
      {
        slug: 'accessible-responsive-interfaces-that-scale',
-       category: 'Web Development',
+       category: 'Web development',
        feature: null,
        variant: 'accessibility',
        image: {
@@ -1037,7 +1037,7 @@ export const articles = [
      },
      {
        slug: 'moving-machine-learning-models-into-production',
-       category: 'AI & Machine Learning',
+       category: 'AI & machine learning',
        feature: null,
        variant: 'model',
        image: {
@@ -1073,7 +1073,7 @@ export const articles = [
      },
      {
        slug: 'technology-decisions-digital-change',
-       category: 'Industry Perspectives',
+       category: 'Industry perspectives',
        feature: null,
        variant: 'perspectives',
        image: {

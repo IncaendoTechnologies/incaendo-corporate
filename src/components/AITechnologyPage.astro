@@ -7,7 +7,7 @@ import AIAssistedDevelopment from './AIAssistedDevelopment.astro'
 const capabilities = [
   {
     number: '01',
-    title: 'Intelligent Automation',
+    title: 'Intelligent automation',
     description:
       'Automate repeatable, rules-based steps and use language models where work depends on interpreting text or context.',
     includes: 'Workflow orchestration · Exception routes · Human approval',
@@ -15,7 +15,7 @@ const capabilities = [
   },
   {
     number: '02',
-    title: 'LLM-Powered Applications',
+    title: 'LLM-powered applications',
     description:
       'Design conversational and task-focused applications around a model chosen for the use case, constraints, and operating environment.',
     includes: 'Assistants · Structured outputs · Model integration',
@@ -23,7 +23,7 @@ const capabilities = [
   },
   {
     number: '03',
-    title: 'Knowledge Retrieval & RAG',
+    title: 'Knowledge retrieval & RAG',
     description:
       'Retrieve relevant material from approved information sources so answers can be grounded in business context and linked to evidence.',
     includes: 'Content preparation · Retrieval · Source references',
@@ -31,7 +31,7 @@ const capabilities = [
   },
   {
     number: '04',
-    title: 'AI Agents & Tool Integration',
+    title: 'AI agents & tool integration',
     description:
       'Connect bounded, task-oriented AI workflows to authorised tools and APIs, with permissions and confirmation around consequential actions.',
     includes: 'Scoped tools · API actions · Approval gates',
@@ -39,7 +39,7 @@ const capabilities = [
   },
   {
     number: '05',
-    title: 'AI in Existing Systems',
+    title: 'AI in existing systems',
     description:
       'Integrate AI into the software, data sources, and processes people already use instead of creating another disconnected destination.',
     includes: 'Business APIs · Existing products · Data flows',
@@ -47,7 +47,7 @@ const capabilities = [
   },
   {
     number: '06',
-    title: 'Evaluation & Governance',
+    title: 'Evaluation & governance',
     description:
       'Evaluate outputs against defined criteria and design for access control, monitoring, validation, and appropriate human review.',
     includes: 'Quality checks · Access controls · Monitoring',
@@ -64,61 +64,63 @@ const capabilities = [
 // around the open-view particle sphere, as a pentagon that keeps every card
 // clear of the "AI" letters. wx/wy place it on the desktop stage (1.1:1);
 // x/y on the square (stacked tablet) and 4:5 (small fields) stages.
+// Approved company facts (design system Company content); the AI figure is
+// the Spritz AI agent platform we built, launched July 2023.
 const heroStats = [
   {
-    value: '100+',
-    label: 'AI Agent Workflows',
-    icon: 'workflow',
+    value: '500+',
+    label: 'Projects delivered',
+    icon: 'grid',
     accent: 'orange',
     x: 50,
     y: 7.5,
     wx: 50,
     wy: 7.5,
-    confirmed: false,
+    confirmed: true,
   },
   {
-    value: '5+',
-    label: 'Business Use Cases',
-    icon: 'grid',
+    value: '2023',
+    label: 'AI agent platform launched',
+    icon: 'workflow',
     accent: 'blue',
     x: 19,
     y: 25,
     wx: 18.5,
     wy: 25,
-    confirmed: false,
+    confirmed: true,
   },
   {
-    value: '20+',
-    label: 'AI Live Deployments',
-    icon: 'cloud',
+    value: '50+',
+    label: 'Team of specialists',
+    icon: 'shield',
     accent: 'blue',
     x: 81,
     y: 25,
     wx: 81.5,
     wy: 25,
-    confirmed: false,
+    confirmed: true,
   },
   {
-    value: '24/7',
-    label: 'Workflow Availability',
+    value: '2012',
+    label: 'Building software since',
     icon: 'clock',
     accent: 'orange',
     x: 24,
     y: 76.5,
     wx: 25,
     wy: 77,
-    confirmed: false,
+    confirmed: true,
   },
   {
-    value: '92%',
-    label: 'AI Accuracy',
-    icon: 'shield',
+    value: '6',
+    label: 'Client markets',
+    icon: 'cloud',
     accent: 'green',
     x: 76,
     y: 78,
     wx: 75,
     wy: 78.5,
-    confirmed: false,
+    confirmed: true,
   },
 ]
 const statsProvisional = heroStats.some((stat) => !stat.confirmed)

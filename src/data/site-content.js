@@ -1,5 +1,5 @@
 import {
-  BrainCircuit,
+  Bot,
   Building2,
   Cloud,
   Code2,
@@ -33,7 +33,7 @@ export const services = [
     description:
       'A considered path from an emerging idea to a useful, responsible application of artificial intelligence.',
     href: '/ai-technology',
-    icon: BrainCircuit,
+    icon: Bot,
     detail: 'Current capabilities to confirm',
   },
   {
@@ -61,17 +61,17 @@ export const homepageServices = [
       'Let AI assist your team with everyday work',
     ],
     href: '/ai-technology',
-    icon: BrainCircuit,
+    icon: Bot,
   },
   {
     number: '02',
     id: 'custom-software-development',
     title: 'Custom software development',
     description:
-      'Build purpose-fit systems for business processes that off-the-shelf tools cannot support.',
+      'Build purpose-fit products and systems, including product development for startups from first version to launch.',
     points: [
-      'Product engineering',
-      'APIs & integrations',
+      'Product development for startups',
+      'API & third-party integrations',
       'Scalable architecture design',
       'Quality assurance & testing',
     ],
@@ -83,9 +83,9 @@ export const homepageServices = [
     id: 'web-application-development',
     title: 'Web application development',
     description:
-      'Create secure, responsive web applications for customers, staff, and business partners.',
+      'Design and develop websites and secure, responsive web applications for customers, staff and business partners.',
     points: [
-      'Web platforms & portals',
+      'Website design & development',
       'Responsive product interfaces',
       'Progressive web apps',
       'Performance optimisation',
@@ -98,7 +98,7 @@ export const homepageServices = [
     id: 'mobile-app-development',
     title: 'Mobile app development',
     description:
-      'Bring essential digital experiences to mobile with fast, intuitive apps for iOS and Android.',
+      'Bring essential digital experiences to mobile with fast, intuitive apps for iOS, Android and cross-platform.',
     points: [
       'iOS & Android apps',
       'Cross-platform experiences',
@@ -118,7 +118,7 @@ export const homepageServices = [
       'Enterprise integrations',
       'Modernisation & workflows',
       'HRM & CRM systems',
-      'Role-based access control',
+      'High-volume transactional platforms',
     ],
     href: '/services#enterprise-solutions',
     icon: Building2,

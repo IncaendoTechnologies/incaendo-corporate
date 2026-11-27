@@ -1,7 +1,8 @@
 ---
 import { homepageServices } from '../data/site-content.js'
 import { Image } from 'astro:assets'
-import servicesHeroImage from '../assets/Modern Cloud Developer Workspace.png'
+// Real product screenshot (HRMS we built), not a stock photo.
+import servicesHeroImage from '../assets/hrms-workforce-directory.jpg'
 import serviceAIAutomationImage from '../assets/service-ai-automation.webp'
 import serviceCustomSoftwareImage from '../assets/service-custom-software-visual.webp'
 import serviceWebApplicationsImage from '../assets/service-web-applications.webp'
@@ -152,6 +153,7 @@ const serviceDetails = [
 ]
 import Card from './ui/Card.astro'
 import CardIcon from './ui/CardIcon.astro'
+import TechStack from './TechStack.astro'
 ---
 
 <div class="services-page">
@@ -201,7 +203,7 @@ import CardIcon from './ui/CardIcon.astro'
         <div class="services-hero-visual">
           <Image
             src={servicesHeroImage}
-            alt="A developer workspace with a code editor, a cloud architecture diagram, and a business dashboard on a laptop"
+            alt="HRMS workforce directory showing active staff counts, departments and team status"
             width={1200}
             sizes="(max-width: 900px) 92vw, 52vw"
             loading="eager"
@@ -316,7 +318,7 @@ import CardIcon from './ui/CardIcon.astro'
                 <p>{service.challenge}</p>
               </div>
               <div class="service-detail-scope">
-                <h4>How We Can Help</h4>
+                <h4>How we can help</h4>
                 <ul>
                   {service.capabilities.map((capability) => (
                     <li>{capability}</li>
@@ -357,6 +359,28 @@ import CardIcon from './ui/CardIcon.astro'
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section
+    class="services-tech section"
+    id="technologies"
+    aria-labelledby="services-tech-title"
+  >
+    <div class="site-container">
+      <header class="services-section-heading reveal">
+        <div>
+          <p class="eyebrow">Technology stack</p>
+          <h2 id="services-tech-title">
+            Technologies <span>we work with.</span>
+          </h2>
+        </div>
+        <p>
+          The languages, frameworks and platforms behind our web, mobile and
+          enterprise work, grouped by where they sit in a product.
+        </p>
+      </header>
+      <TechStack class="services-tech-stack reveal" />
     </div>
   </section>
 
@@ -552,10 +576,10 @@ import CardIcon from './ui/CardIcon.astro'
   .services-hero-visual {
     position: relative;
     display: flex;
-    min-height: 410px;
     min-width: 0;
     overflow: hidden;
-    aspect-ratio: 1.27;
+    /* Framed at the screenshot's own ratio so the whole product shows. */
+    aspect-ratio: 1024 / 484;
     align-items: stretch;
     border-radius: var(--radius-large);
     background: var(--color-paper);
@@ -570,7 +594,7 @@ import CardIcon from './ui/CardIcon.astro'
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 48%;
+    object-position: center top;
   }
   .services-overview {
     padding-block: clamp(4.5rem, 7vw, 6.5rem);
@@ -1819,8 +1843,6 @@ import CardIcon from './ui/CardIcon.astro'
   }
   @media (max-width: 700px) {
     .services-hero-visual {
-      min-height: 0;
-      aspect-ratio: 1.27;
       border-radius: var(--radius-lg);
     }
     .services-section-heading {

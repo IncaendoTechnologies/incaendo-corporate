@@ -23,7 +23,7 @@ export const agentWorkflowClaim = {
 export const aiAgents = [
   {
     id: 'customer-support',
-    name: 'Customer Support Agent',
+    name: 'Customer support agent',
     capability: 'Customer experience',
     description:
       'Understands customer questions, retrieves relevant information, and helps resolve routine support requests, handing anything unusual to a person.',
@@ -109,8 +109,8 @@ export const aiAgents = [
       'Uses stated preferences and available application data to suggest useful next actions or content, and explains why each was suggested.',
     context: 'Consumer apps, learning platforms, and wellbeing products.',
     related: {
-      project: 'Tomo',
-      note: 'Tomo, an iOS habit app in our projects, is documented as offering personalised habit suggestions through a conversational experience.',
+      project: 'TOMO',
+      note: 'TOMO is a conversational iOS app we built in London that helps people build healthy daily habits, with personalised suggestions and progress tracking.',
     },
     image: personalizedRecommendation,
     alt: 'A mobile app showing suggested activities based on saved preferences, with a panel explaining why a suggestion was made.',
@@ -124,7 +124,7 @@ export const aiAgents = [
     context: 'In-app assistants for web and mobile products.',
     related: {
       project: 'Spritz',
-      note: 'Spritz, an AI platform concept in our projects, describes configurable agents used through a shared, task-oriented interface.',
+      note: 'Spritz is a platform we built in London that lets people and businesses set up and work with AI agents for specific tasks.',
     },
     image: conversationalProduct,
     alt: 'An in-app assistant helping a customer change a delivery address by asking which order to update.',

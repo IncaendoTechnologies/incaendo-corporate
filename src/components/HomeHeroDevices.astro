@@ -1,7 +1,11 @@
 ---
+// Approved company facts (design system Company content): 500+ projects,
+// since 2012, a team of 50+, clients in India, the UK, the UAE, Indonesia,
+// the US and Europe. `suffix` is the "+" after a figure; a year has none.
 const stats = [
   {
     value: 500,
+    suffix: '+',
     label: 'Projects delivered',
     icon: 'projects',
     tone: 'orange',
@@ -10,8 +14,9 @@ const stats = [
     floatDelay: '0s',
   },
   {
-    value: 14,
-    label: 'Years since 2012',
+    value: 2012,
+    suffix: '',
+    label: 'Building software since',
     icon: 'years',
     tone: 'blue',
     slot: 'top-right',
@@ -20,6 +25,7 @@ const stats = [
   },
   {
     value: 50,
+    suffix: '+',
     label: 'Team members',
     icon: 'experts',
     tone: 'blue',
@@ -29,6 +35,7 @@ const stats = [
   },
   {
     value: 10,
+    suffix: '+',
     label: 'Industries served',
     icon: 'industries',
     tone: 'orange',
@@ -488,10 +495,15 @@ const stats = [
                   {stat.value}
                 </span>
               </span>
-              <span class="home-stat-suffix">+</span>
+              {stat.suffix && (
+                <span class="home-stat-suffix">{stat.suffix}</span>
+              )}
             </span>
             <span class="home-stat-label">
-              <span class="visually-hidden">{stat.value}+ </span>
+              <span class="visually-hidden">
+                {stat.value}
+                {stat.suffix}{' '}
+              </span>
               {stat.label}
             </span>
           </span>
@@ -517,7 +529,7 @@ const stats = [
           </svg>
         </span>
         <span class="home-stat-copy">
-          <span class="home-stat-card-title">AI Automation</span>
+          <span class="home-stat-card-title">AI automation</span>
           <span class="home-stat-label">Integration</span>
         </span>
       </li>

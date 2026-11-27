@@ -5,10 +5,11 @@ export const SITE_NAME = 'Incaendo'
 
 export const ORGANIZATION = {
   name: 'Incaendo Technologies',
+  legalName: 'Incaendo Technologies Private Limited',
   alternateName: 'Incaendo',
   email: 'info@incaendo.com',
   address: {
-    streetAddress: 'TigerCubs, B-9, B Block, Sector 2',
+    streetAddress: 'First Floor, B-9, B Block, Sector 2',
     addressLocality: 'Noida',
     addressRegion: 'Uttar Pradesh',
     postalCode: '201301',
