@@ -57,15 +57,22 @@ function setupAiExperience(root) {
     },
     { threshold: 0.08 },
   )
+  const revealsInView = []
   root.querySelectorAll('.ai-reveal').forEach((element) => {
     const rect = element.getBoundingClientRect()
     if (rect.top < window.innerHeight && rect.bottom > 0) {
-      element.classList.add('is-visible')
+      revealsInView.push(element)
     } else {
       revealObserver.observe(element)
     }
   })
+  // Two frames so on-screen blocks render hidden once before their entry.
   root.dataset.motionReady = 'true'
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      revealsInView.forEach((element) => element.classList.add('is-visible'))
+    })
+  })
 
   const dispose = () => {
     observer.disconnect()

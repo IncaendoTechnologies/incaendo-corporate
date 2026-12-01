@@ -1,7 +1,6 @@
 ---
 import { homepageServices } from '../data/site-content.js'
 import { Image } from 'astro:assets'
-import servicesHeroImage from '../assets/Modern Cloud Developer Workspace.png'
 import serviceAIAutomationImage from '../assets/service-ai-automation.webp'
 import serviceCustomSoftwareImage from '../assets/service-custom-software-visual.webp'
 import serviceWebApplicationsImage from '../assets/service-web-applications.webp'
@@ -9,6 +8,7 @@ import serviceMobileApplicationsImage from '../assets/service-mobile-application
 import serviceEnterpriseSolutionsImage from '../assets/service-enterprise-solutions.webp'
 import serviceCloudDataImage from '../assets/service-cloud-data.webp'
 import DeliveryProcess from './DeliveryProcess.astro'
+import ServicesHeroEcosystem from './ServicesHeroEcosystem.astro'
 
 const serviceDetails = [
   {
@@ -152,6 +152,7 @@ const serviceDetails = [
 ]
 import Card from './ui/Card.astro'
 import CardIcon from './ui/CardIcon.astro'
+import TechExplorer from './TechExplorer.astro'
 ---
 
 <div class="services-page">
@@ -161,15 +162,15 @@ import CardIcon from './ui/CardIcon.astro'
   >
     <div class="site-container services-hero-grid hero-system__inner">
       <div class="services-hero-copy hero-system__copy reveal">
-        <p class="eyebrow hero-system__eyebrow">Our services</p>
         <h1 id="services-page-title" class="hero-system__title">
-          Technology that{' '}
-          <span class="hero-system__accent">works around your business.</span>
+          Software, apps and AI built around{' '}
+          <span class="hero-system__accent">how your business works.</span>
         </h1>
         <p class="services-hero-lead hero-system__description">
-          From AI and custom software to connected web, mobile, enterprise, and
-          cloud solutions, we help turn business requirements into thoughtful,
-          useful technology.
+          We design, build and support websites, mobile apps, enterprise
+          platforms, cloud systems and AI automation. We start from your
+          requirements and existing systems, and keep improving the product
+          after launch.
         </p>
         <div class="services-hero-actions hero-system__actions">
           <a class="button button-primary" href="#service-overview">
@@ -198,29 +199,7 @@ import CardIcon from './ui/CardIcon.astro'
       </div>
 
       <div class="services-hero-feature hero-system__visual reveal">
-        <div class="services-hero-visual">
-          <Image
-            src={servicesHeroImage}
-            alt="A developer workspace with a code editor, a cloud architecture diagram, and a business dashboard on a laptop"
-            width={1200}
-            sizes="(max-width: 900px) 92vw, 52vw"
-            loading="eager"
-            class="services-hero-image hero-system__image"
-          />
-        </div>
-        <nav class="services-hero-areas" aria-label="Service areas">
-          <span class="hero-system__support-label">Six service areas</span>
-          <ol>
-            {serviceDetails.map((service) => (
-              <li>
-                <a href={`#${service.id}`}>
-                  <span aria-hidden="true">{service.number}</span>
-                  {service.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <ServicesHeroEcosystem />
       </div>
     </div>
   </section>
@@ -231,7 +210,7 @@ import CardIcon from './ui/CardIcon.astro'
     aria-labelledby="service-overview-title"
   >
     <div class="site-container">
-      <header class="services-section-heading reveal">
+      <header class="services-section-heading section-header reveal">
         <div>
           <p class="eyebrow">A connected set of capabilities</p>
           <h2 id="service-overview-title">
@@ -245,19 +224,20 @@ import CardIcon from './ui/CardIcon.astro'
       </header>
 
       <div class="services-overview-grid reveal" data-reveal-stagger>
-        {homepageServices.map((service) => {
+        {homepageServices.map((service, index) => {
           const Icon = service.icon
           return (
             <Card
               as="a"
-              look="elevated"
+              look="navy"
               effect="lift"
-              class="service-overview-card"
+              class="service-overview-card card--role-effect"
               href={`#${service.id}`}
               data-reveal-item
+              style={`--order: ${index}`}
             >
+              <span class="inc-card-flash" aria-hidden="true"></span>
               <span class="overview-card-top">
-                <span>{service.number} / 06</span>
                 <CardIcon>
                   <Icon strokeWidth={1.7} />
                 </CardIcon>
@@ -279,7 +259,7 @@ import CardIcon from './ui/CardIcon.astro'
     aria-labelledby="service-details-title"
   >
     <div class="site-container">
-      <header class="services-section-heading services-detail-heading reveal">
+      <header class="services-section-heading services-detail-heading section-header reveal">
         <div>
           <p class="eyebrow">What the work can include</p>
           <h2 id="service-details-title">
@@ -300,11 +280,11 @@ import CardIcon from './ui/CardIcon.astro'
               index % 2 === 1 && 'service-detail-reverse',
             ]}
             data-accent-side={index % 2 === 1 ? 'left' : 'right'}
-            data-reveal-stagger
+            data-reveal-role="card"
             id={service.id}
             aria-labelledby={`${service.id}-title`}
           >
-            <div class="service-detail-copy" data-reveal-item>
+            <div class="service-detail-copy">
               <p class="service-detail-kicker">
                 <span>{service.number}</span>
                 {service.eyebrow}
@@ -316,7 +296,7 @@ import CardIcon from './ui/CardIcon.astro'
                 <p>{service.challenge}</p>
               </div>
               <div class="service-detail-scope">
-                <h4>How We Can Help</h4>
+                <h4>How we can help</h4>
                 <ul>
                   {service.capabilities.map((capability) => (
                     <li>{capability}</li>
@@ -344,7 +324,7 @@ import CardIcon from './ui/CardIcon.astro'
               </a>
             </div>
 
-            <div class="service-detail-visual" data-reveal-item>
+            <div class="service-detail-visual">
               <Image
                 src={service.image}
                 alt={service.imageAlt}
@@ -361,11 +341,33 @@ import CardIcon from './ui/CardIcon.astro'
   </section>
 
   <section
+    class="services-tech section"
+    id="technologies"
+    aria-labelledby="services-tech-title"
+  >
+    <div class="site-container">
+      <header class="services-section-heading section-header reveal">
+        <div>
+          <p class="eyebrow">Technology stack</p>
+          <h2 id="services-tech-title">
+            Technologies <span>we work with.</span>
+          </h2>
+        </div>
+        <p>
+          The languages, frameworks and platforms we use and work with across
+          web, mobile and enterprise products.
+        </p>
+      </header>
+      <TechExplorer />
+    </div>
+  </section>
+
+  <section
     class="services-experience section"
     aria-labelledby="services-experience-title"
   >
-    <div class="site-container experience-panel">
-      <div class="experience-number reveal">
+    <div class="site-container experience-panel inc-navy-panel reveal">
+      <div class="experience-number">
         <span>2012</span>
         <small>
           Building
@@ -374,8 +376,8 @@ import CardIcon from './ui/CardIcon.astro'
         </small>
         <i aria-hidden="true"></i>
       </div>
-      <div class="experience-message reveal">
-        <p class="eyebrow">Business context meets engineering</p>
+      <div class="experience-message">
+        <p class="eyebrow eyebrow-light">Business context meets engineering</p>
         <h2 id="services-experience-title">
           Good technology starts with <span>understanding the work.</span>
         </h2>
@@ -396,7 +398,7 @@ import CardIcon from './ui/CardIcon.astro'
           </span>
         </a>
       </div>
-      <div class="experience-principles reveal">
+      <div class="experience-principles">
         <div>
           <span>01</span>
           <b>Context before code</b>
@@ -439,7 +441,9 @@ import CardIcon from './ui/CardIcon.astro'
   .services-page h3 span {
     color: var(--color-orange-text);
   }
+  /* The ecosystem visual takes the wider column, as on the AI hero */
   .services-hero {
+    --hero-feature-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
   }
   .services-hero-actions .button {
     gap: 0.75rem;
@@ -477,100 +481,14 @@ import CardIcon from './ui/CardIcon.astro'
     font-size: 0.75rem;
   }
 
-  /* Hero visual wrapper: the framed image plus a service-areas card that
-     overlaps its lower-left corner (outside the image's clipped frame). */
+  /* Side by side, the copy sits a little below the visual's top edge */
+  @media (min-width: 901px) {
+    .services-hero-copy {
+      margin-top: var(--space-5);
+    }
+  }
   .services-hero-feature {
     position: relative;
-  }
-  .services-hero-areas {
-    position: absolute;
-    z-index: 2;
-    bottom: -1.75rem;
-    left: -1.75rem;
-    display: grid;
-    gap: 0.7rem;
-    width: min(17.5rem, 58%);
-    padding: 1rem 1.15rem 1.05rem;
-    border: 1px solid rgb(15 33 54 / 7%);
-    border-radius: var(--radius-lg);
-    background: rgb(255 255 255 / 93%);
-    box-shadow:
-      0 1px 0 #fff inset,
-      0 22px 44px -24px rgb(15 33 54 / 40%),
-      0 2px 6px -3px rgb(15 33 54 / 10%);
-    backdrop-filter: blur(6px);
-  }
-  .services-hero-areas .hero-system__support-label {
-    margin-bottom: 0;
-    color: var(--color-orange-text);
-  }
-  .services-hero-areas ol {
-    display: grid;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .services-hero-areas a {
-    display: grid;
-    grid-template-columns: 1.5rem minmax(0, 1fr);
-    align-items: baseline;
-    color: var(--color-ink);
-    font-size: 0.8rem;
-    font-weight: 600;
-    line-height: 1.3;
-    transition: color var(--duration-fast) ease;
-  }
-  .services-hero-areas a span {
-    color: var(--color-muted);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-  }
-  .services-hero-areas a:hover {
-    color: var(--color-orange-dark);
-  }
-  /* Stacked layouts: the card sits below the image at full width, with
-     the areas in two columns while there is room */
-  @media (max-width: 900px) {
-    .services-hero-areas {
-      position: static;
-      width: auto;
-      margin-top: 0.85rem;
-    }
-    .services-hero-areas ol {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 1rem;
-    }
-  }
-  @media (max-width: 480px) {
-    .services-hero-areas ol {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  .services-hero-visual {
-    position: relative;
-    display: flex;
-    min-height: 410px;
-    min-width: 0;
-    overflow: hidden;
-    aspect-ratio: 1.27;
-    align-items: stretch;
-    border-radius: var(--radius-large);
-    background: var(--color-paper);
-    box-shadow: var(--shadow-1);
-    color: var(--color-navy);
-    isolation: isolate;
-  }
-  .services-hero-image {
-    position: absolute;
-    z-index: -2;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 48%;
   }
   .services-overview {
     padding-block: clamp(4.5rem, 7vw, 6.5rem);
@@ -616,12 +534,6 @@ import CardIcon from './ui/CardIcon.astro'
     justify-content: space-between;
     margin-bottom: 1.1rem;
   }
-  .overview-card-top > span:first-child {
-    color: var(--color-muted);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.11em;
-  }
   .overview-card-title {
     margin-bottom: 0.45rem;
     color: var(--color-navy);
@@ -656,6 +568,77 @@ import CardIcon from './ui/CardIcon.astro'
   .service-overview-card:hover .overview-card-link b,
   .service-overview-card:focus-visible .overview-card-link b {
     transform: translate(2px, 2px);
+  }
+
+  /* Match the navy cards and orange hover treatment in AI capabilities. */
+  .services-overview-grid :global(.service-overview-card) {
+    border-color: rgb(255 255 255 / 14%);
+    background: var(--navy);
+    color: #e8eef5;
+    box-shadow: var(--shadow-1);
+  }
+  .services-overview-grid :global(.service-overview-card::before) {
+    background: linear-gradient(90deg, var(--orange), #f6a77c);
+  }
+  .services-overview-grid :global(.service-overview-card::after) {
+    background: radial-gradient(
+      closest-side,
+      rgb(238 93 16 / 28%),
+      rgb(238 93 16 / 8%) 48%,
+      transparent
+    );
+  }
+  .services-overview-grid :global(.service-overview-card .inc-card-icon) {
+    background: var(--surface);
+    color: var(--orange-text);
+  }
+  .services-overview-grid :global(.overview-card-title) {
+    color: #e8eef5;
+  }
+  .services-overview-grid :global(.overview-card-copy) {
+    color: #dce5ef;
+  }
+  .services-overview-grid :global(.overview-card-link) {
+    border-color: rgb(255 255 255 / 20%);
+    color: #e8eef5;
+  }
+  .services-overview-grid :global(.overview-card-link b) {
+    color: var(--orange);
+  }
+  .services-overview-grid :global(.service-overview-card > .inc-card-flash) {
+    --card-flash-opacity: 22%;
+    --card-flash-duration: 16s;
+  }
+  @media (hover: hover) {
+    .services-overview-grid :global(.service-overview-card:hover),
+    .services-overview-grid :global(.service-overview-card:focus-within) {
+      border-color: rgb(238 93 16 / 58%);
+      background: var(--navy);
+      box-shadow:
+        var(--shadow-2),
+        0 22px 38px -18px rgb(194 76 18 / 38%);
+      transform: translateY(-8px);
+    }
+    .services-overview-grid
+      :global(.service-overview-card:hover .overview-card-title),
+    .services-overview-grid
+      :global(.service-overview-card:focus-within .overview-card-title) {
+      color: #e8eef5;
+    }
+    .services-overview-grid
+      :global(.service-overview-card:hover .overview-card-link),
+    .services-overview-grid
+      :global(.service-overview-card:focus-within .overview-card-link) {
+      color: var(--orange);
+    }
+    .services-overview-grid
+      :global(.service-overview-card:hover .inc-card-icon),
+    .services-overview-grid
+      :global(.service-overview-card:focus-within .inc-card-icon) {
+      background: var(--surface);
+      color: var(--orange-text);
+      transform: none;
+    }
   }
 
   .service-details {
@@ -1671,18 +1654,13 @@ import CardIcon from './ui/CardIcon.astro'
     align-items: center;
     gap: clamp(1.5rem, 4vw, 4rem);
     padding: clamp(2rem, 4vw, 3.5rem);
-    border: 0;
-    border-radius: var(--radius-large);
-    background: var(--surface); /* Card, elevated */
-    box-shadow: var(--shadow-1);
-    color: var(--ink);
   }
   .experience-number {
     display: grid;
     justify-items: start;
   }
   .experience-number > span {
-    color: var(--ink);
+    color: var(--on-navy);
     font-family: var(--font-heading);
     font-size: clamp(4.5rem, 7vw, 6.8rem);
     font-weight: 600;
@@ -1692,7 +1670,8 @@ import CardIcon from './ui/CardIcon.astro'
   }
   .experience-number small {
     margin-top: 0.6rem;
-    color: var(--orange-text);
+    color: var(--on-navy);
+    opacity: 0.76;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -1710,7 +1689,7 @@ import CardIcon from './ui/CardIcon.astro'
   }
   .experience-message h2 {
     margin-bottom: 0.85rem;
-    color: var(--ink);
+    color: var(--on-navy);
     font-size: var(--type-section-size);
     font-weight: var(--type-section-weight);
     letter-spacing: -0.01em;
@@ -1718,50 +1697,57 @@ import CardIcon from './ui/CardIcon.astro'
     line-height: 1.1;
   }
   .services-page .experience-message h2 span {
-    color: var(--orange-text);
+    color: var(--orange);
   }
   .experience-message > p:not(.eyebrow) {
     max-width: 620px;
     margin-bottom: 1rem;
-    color: var(--ink-muted);
+    color: var(--on-navy);
     font-size: var(--type-intro-size);
     line-height: 1.65;
+    opacity: 0.84;
   }
   .experience-message .text-link {
+    color: var(--on-navy);
     font-size: 0.76rem;
+  }
+  .experience-message .text-link .link-arrow {
+    color: var(--orange);
   }
   .experience-principles {
     display: grid;
     gap: 0.35rem;
     padding-left: 1.2rem;
-    border-left: 1px solid var(--line);
+    border-left: 1px solid rgb(255 255 255 / 18%);
   }
   .experience-principles > div {
     display: grid;
     grid-template-columns: 1.8rem minmax(0, 1fr);
     gap: 0.15rem 0.5rem;
     padding-block: 0.7rem;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid rgb(255 255 255 / 18%);
   }
   .experience-principles > div:last-child {
     border-bottom: 0;
   }
   .experience-principles > div > span {
     grid-row: span 2;
-    color: var(--orange-text);
+    color: var(--on-navy);
+    opacity: 0.76;
     font-size: 0.75rem;
     font-weight: 700;
   }
   .experience-principles b {
-    color: var(--ink);
+    color: var(--on-navy);
     font-family: var(--font-heading);
     font-size: 0.75rem;
     font-weight: 600;
   }
   .experience-principles small {
-    color: var(--ink-muted);
+    color: var(--on-navy);
     font-size: 0.75rem;
     line-height: 1.45;
+    opacity: 0.82;
   }
 
   @keyframes service-flow {
@@ -1792,7 +1778,7 @@ import CardIcon from './ui/CardIcon.astro'
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.5rem;
       padding: 1rem 0 0;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid rgb(255 255 255 / 18%);
       border-left: 0;
     }
     .experience-principles > div {
@@ -1818,11 +1804,6 @@ import CardIcon from './ui/CardIcon.astro'
     }
   }
   @media (max-width: 700px) {
-    .services-hero-visual {
-      min-height: 0;
-      aspect-ratio: 1.27;
-      border-radius: var(--radius-lg);
-    }
     .services-section-heading {
       margin-bottom: 2rem;
       text-align: left;

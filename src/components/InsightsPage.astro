@@ -35,7 +35,6 @@ const filterItems = [
         class="insights-hero-copy hero-system__copy reveal"
         data-reveal-stagger
       >
-        <p class="eyebrow hero-system__eyebrow">Insights</p>
         <h1
           id="insights-page-heading"
           class="hero-system__title"
@@ -49,7 +48,9 @@ const filterItems = [
         >
           Explore practical insights, emerging technologies, and proven
           approaches to building digital products that solve real business
-          challenges and create lasting value.
+          challenges and create lasting value. Written by the engineers and
+          leads who build our clients’ products, with guides, case studies and
+          lessons from real projects.
         </p>
         <div
           class="insights-hero-actions hero-system__actions"
@@ -98,7 +99,7 @@ const filterItems = [
     data-insight-featured-section
   >
     <div class="site-container">
-      <header class="insights-section-heading reveal">
+      <header class="insights-section-heading section-header reveal">
         <div>
           <p class="eyebrow">Featured insights</p>
           <h2 id="featured-insights-heading">
@@ -115,6 +116,7 @@ const filterItems = [
           <InsightCard
             article={article}
             variant={index === 0 ? 'lead' : 'featured'}
+            target="_blank"
           />
         ))}
       </div>
@@ -127,7 +129,7 @@ const filterItems = [
     aria-labelledby="latest-insights-heading"
   >
     <div class="site-container">
-      <header class="insights-section-heading insights-archive-heading reveal">
+      <header class="insights-section-heading insights-archive-heading section-header reveal">
         <div>
           <p class="eyebrow">The article archive</p>
           <h2 id="latest-insights-heading">
@@ -154,7 +156,7 @@ const filterItems = [
           data-insights-latest
         >
           {articles.map((article) => (
-            <InsightCard article={article} variant="standard" />
+            <InsightCard article={article} variant="standard" target="_blank" />
           ))}
         </div>
         <p class="insights-empty-state" data-insights-empty hidden>
@@ -378,6 +380,16 @@ const filterItems = [
   .insights-hero-inner {
     position: relative;
     z-index: 1;
+  }
+  /* Side by side, the copy sits a little below the visual's top edge */
+  @media (min-width: 901px) {
+    .insights-hero-copy {
+      margin-top: var(--space-7);
+    }
+    /* The latest-post card lines up with the bottom of the copy */
+    .insights-hero-inner > :global(.insights-hero-latest) {
+      align-self: end;
+    }
   }
 
   .insights-hero h1 span,

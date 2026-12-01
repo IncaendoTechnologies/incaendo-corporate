@@ -4,7 +4,7 @@ import { reviews } from '../data/reviews.js'
 
 <section class="review-section" aria-labelledby="reviews-heading">
   <div class="site-container review-layout">
-    <div class="review-intro reveal" data-review-intro>
+    <div class="review-intro section-header reveal" data-review-intro>
       <p class="eyebrow">The people we work with</p>
       <h2 id="reviews-heading">
         Trust is earned one{' '}
@@ -39,27 +39,6 @@ import { reviews } from '../data/reviews.js'
                   role="listitem"
                   tabindex={copy === 0 ? '0' : undefined}
                 >
-                  <div class="review-card-logo" aria-hidden="true">
-                    {review.logo ? (
-                      <span
-                        class="review-card-logo-frame"
-                        style={`--logo-w: ${review.logoWidth ?? '7rem'}`}
-                      >
-                        <img
-                          class="review-card-logo-mark"
-                          src={review.logo.src}
-                          width={review.logo.width}
-                          height={review.logo.height}
-                          alt=""
-                          loading="eager"
-                          decoding="async"
-                          style={`width: ${review.logoWidth ?? '7rem'}; height: ${review.logoHeight ?? '1.8rem'}`}
-                        />
-                      </span>
-                    ) : (
-                      <span class="review-card-logo-empty"></span>
-                    )}
-                  </div>
                   <blockquote class="review-quote">“{review.quote}”</blockquote>
                   <div class="review-attribution">
                     <strong>{review.name}</strong>

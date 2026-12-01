@@ -79,6 +79,69 @@ const relatedArticles = articles
         </p>
       )}
 
+      {article.caseStudy && (
+        <section
+          class="case-glance reveal"
+          aria-labelledby="case-glance-heading"
+        >
+          <p class="eyebrow" id="case-glance-heading">
+            Case study at a glance
+          </p>
+          {/* Case study template order: client, sector, location,
+              challenge, what we did, outcome. Missing fields are left out. */}
+          <dl class="case-glance-facts">
+            {article.caseStudy.client && (
+              <div>
+                <dt>Client</dt>
+                <dd>{article.caseStudy.client}</dd>
+              </div>
+            )}
+            {article.caseStudy.sector && (
+              <div>
+                <dt>Sector</dt>
+                <dd>
+                  <span class="inc-badge inc-badge-brand">
+                    {article.caseStudy.sector}
+                  </span>
+                </dd>
+              </div>
+            )}
+            {article.caseStudy.location && (
+              <div>
+                <dt>Location</dt>
+                <dd>{article.caseStudy.location}</dd>
+              </div>
+            )}
+          </dl>
+          <dl class="case-glance-story">
+            {article.caseStudy.challenge && (
+              <div>
+                <dt>Challenge</dt>
+                <dd>{article.caseStudy.challenge}</dd>
+              </div>
+            )}
+            {article.caseStudy.whatWeDid && (
+              <div>
+                <dt>What we did</dt>
+                <dd>{article.caseStudy.whatWeDid}</dd>
+              </div>
+            )}
+            {article.caseStudy.outcome?.length > 0 && (
+              <div class="case-glance-outcome">
+                <dt>Outcome</dt>
+                <dd>
+                  <ul>
+                    {article.caseStudy.outcome.map((line) => (
+                      <li>{line}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
+          </dl>
+        </section>
+      )}
+
       <div class="article-reading-layout">
         <aside class="article-toc" aria-labelledby="article-toc-heading">
           <p class="eyebrow" id="article-toc-heading">
@@ -102,6 +165,7 @@ const relatedArticles = articles
         <article class="article-body">
           {article.sections.map((section) => (
             <section
+              class="reveal"
               id={slugify(section.heading)}
               aria-labelledby={`${slugify(section.heading)}-heading`}
             >
@@ -241,7 +305,7 @@ const relatedArticles = articles
       <div class="article-related-heading reveal">
         <div>
           <p class="eyebrow">Keep exploring</p>
-          <h2 id="related-insights-heading">More Ideas to Consider.</h2>
+          <h2 id="related-insights-heading">More ideas to consider.</h2>
         </div>
         <a class="article-back-link" href="/insights/">
           Browse all insights{' '}
@@ -263,7 +327,7 @@ const relatedArticles = articles
       <div>
         <p class="eyebrow eyebrow-light">Put an idea into context</p>
         <h2 id="article-closing-heading">
-          Have a Challenge You’re Working Through?
+          Have a challenge you’re working through?
         </h2>
       </div>
       <a class="button button-light" href="/contact">
@@ -405,6 +469,101 @@ const relatedArticles = articles
     color: var(--color-orange-text);
     font-size: 0.75rem;
     font-weight: 600;
+  }
+
+  /* Case study at a glance: the case study template fields, in order */
+  .case-glance {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-6) 0 0;
+    padding: var(--space-6);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-1);
+  }
+  .case-glance .eyebrow {
+    margin: 0;
+  }
+  .case-glance dl {
+    margin: 0;
+  }
+  .case-glance dt {
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 16px;
+    text-transform: uppercase;
+  }
+  .case-glance dd {
+    margin: var(--space-1) 0 0;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .case-glance-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) 0;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+  .case-glance-facts > div {
+    padding: 0 var(--space-6);
+    border-left: 1px solid var(--line);
+  }
+  .case-glance-facts > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .case-glance-facts dd {
+    font-weight: 600;
+  }
+  .case-glance-story {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-6);
+  }
+  .case-glance-story dd {
+    color: var(--color-body);
+  }
+  .case-glance-outcome {
+    grid-column: 1 / -1;
+    padding: var(--space-3) var(--space-4);
+    border-left: 3px solid var(--orange);
+    border-radius: var(--radius-sm);
+    background: var(--orange-soft);
+  }
+  .case-glance-outcome dt {
+    color: var(--orange-text);
+  }
+  .case-glance-outcome ul {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .case-glance-outcome li {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  @media (max-width: 700px) {
+    .case-glance {
+      padding: var(--space-5);
+    }
+    .case-glance-story {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .case-glance-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3) var(--space-4);
+    }
+    .case-glance-facts > div {
+      padding: 0;
+      border-left: 0;
+    }
   }
 
   .article-body {

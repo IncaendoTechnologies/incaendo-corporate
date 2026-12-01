@@ -15,7 +15,10 @@ const {
 ---
 
 <div
-  class:list={[`section-heading section-heading-${tone}`, reveal && 'reveal']}
+  class:list={[
+    `section-heading section-heading-${tone} section-header`,
+    reveal && 'reveal',
+  ]}
   data-services-intro={reveal ? '' : undefined}
 >
   <div>

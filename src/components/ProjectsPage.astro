@@ -1,15 +1,34 @@
 ---
 import { Image } from 'astro:assets'
 import { projects, projectCategories } from '../data/projects.js'
+import { articles } from '../data/articles.js'
 import FilterBar from './FilterBar.astro'
-import IndustryChips from './IndustryChips.astro'
 import Pagination from './Pagination.astro'
 
-const tomo = projects.find((project) => project.name === 'Tomo') ?? projects[0]
-const dominos =
-  projects.find((project) => project.name === "Domino's") ?? projects[1]
-const zeeMedia =
-  projects.find((project) => project.name === 'Zee Media') ?? projects[2]
+// Hero collage: four different case studies, no repeats.
+const heroShots = ['Domino’s', 'TOMO', 'The Seam', 'Spritz'].flatMap((name) => {
+  const project = projects.find((item) => item.name === name)
+  return project ? [project] : []
+})
+const [heroMain, heroLeft, heroRight, heroTop] = heroShots
+
+// Portfolio order: case studies with a measured outcome first, Domino’s
+// leading; the rest keep their order from the data file.
+const portfolio = [...projects].sort((a, b) => {
+  const rank = (project) =>
+    project.name === 'Domino’s' ? 0 : project.outcome ? 1 : 2
+  return rank(a) - rank(b)
+})
+
+// Case-study articles, by the project they cover (article.project)
+const caseStudyFor = (project) =>
+  articles.find(
+    (article) => article.isCaseStudy && article.project === project.name,
+  )
+
+// The client's name for the facts row: the part before ", which …", whose
+// explanation is already in the card's note (Jubilant FoodWorks).
+const clientName = (project) => project.client.split(', which')[0]
 
 const filterItems = projectCategories.map((category, index) => ({
   label: category,
@@ -23,7 +42,6 @@ const filterItems = projectCategories.map((category, index) => ({
 >
   <div class="site-container projects-hero-layout hero-system__inner">
     <div class="projects-hero-copy hero-system__copy reveal">
-      <p class="eyebrow hero-system__eyebrow">Our work</p>
       <h1 id="projects-page-heading" class="hero-system__title">
         A portfolio of <span class="hero-system__accent">digital work</span>,
         shaped around what matters.
@@ -31,7 +49,9 @@ const filterItems = projectCategories.map((category, index) => ({
       <p class="projects-hero-description hero-system__description">
         Explore products, platforms, and digital experiences from across
         Incaendo’s project portfolio. Each reflects a different audience,
-        challenge, and role for technology.
+        challenge, and role for technology. The work spans startups and
+        enterprises across retail, healthcare, fintech, media, logistics and
+        education.
       </p>
       <div class="projects-hero-actions hero-system__actions">
         <a
@@ -59,39 +79,49 @@ const filterItems = projectCategories.map((category, index) => ({
       class="projects-hero-visual hero-system__visual reveal"
       aria-hidden="true"
     >
-      <figure class="hero-screen hero-screen-main">
+      <figure class="hero-shot hero-shot-top">
         <Image
-          src={dominos.image}
+          src={heroTop.image}
           alt=""
-          width={640}
-          sizes="(max-width: 900px) 80vw, 40vw"
+          width={420}
+          sizes="(max-width: 900px) 40vw, 20vw"
+          loading="eager"
+        />
+        <figcaption>{heroTop.name}</figcaption>
+      </figure>
+      <figure class="hero-shot hero-shot-main">
+        <Image
+          src={heroMain.image}
+          alt=""
+          width={820}
+          sizes="(max-width: 900px) 80vw, 42vw"
           loading="eager"
           fetchpriority="high"
         />
         <figcaption>
-          {dominos.name}
-          <span>Commerce</span>
+          {heroMain.name}
+          <span>{heroMain.sector}</span>
         </figcaption>
       </figure>
-      <figure class="hero-screen hero-screen-left">
+      <figure class="hero-shot hero-shot-left">
         <Image
-          src={tomo.image}
+          src={heroLeft.image}
           alt=""
-          width={360}
-          sizes="(max-width: 700px) 36vw, 18vw"
+          width={460}
+          sizes="(max-width: 900px) 44vw, 22vw"
           loading="eager"
         />
-        <figcaption>{tomo.name}</figcaption>
+        <figcaption>{heroLeft.name}</figcaption>
       </figure>
-      <figure class="hero-screen hero-screen-right">
+      <figure class="hero-shot hero-shot-right">
         <Image
-          src={zeeMedia.image}
+          src={heroRight.image}
           alt=""
-          width={380}
-          sizes="(max-width: 700px) 38vw, 19vw"
+          width={460}
+          sizes="(max-width: 900px) 44vw, 22vw"
           loading="eager"
         />
-        <figcaption>{zeeMedia.name}</figcaption>
+        <figcaption>{heroRight.name}</figcaption>
       </figure>
     </div>
   </div>
@@ -103,7 +133,7 @@ const filterItems = projectCategories.map((category, index) => ({
   aria-labelledby="portfolio-heading"
 >
   <div class="site-container">
-    <div class="portfolio-intro reveal">
+    <div class="portfolio-intro section-header reveal">
       <div>
         <p class="eyebrow">Project portfolio</p>
         <h2 id="portfolio-heading">
@@ -127,7 +157,7 @@ const filterItems = projectCategories.map((category, index) => ({
     />
 
     <div class="project-list reveal" data-reveal-stagger>
-      {projects.map((project, index) => (
+      {portfolio.map((project, index) => (
         <article
           class="project-row accent-card"
           data-accent-side="right"
@@ -148,12 +178,84 @@ const filterItems = projectCategories.map((category, index) => ({
             />
           </figure>
           <div class="project-row-copy">
+            <div class="project-row-top">
+              <span class="inc-badge inc-badge-brand">{project.sector}</span>
+              <span class="project-row-place">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                {project.location}
+              </span>
+            </div>
             <h3 id={`project-${index + 1}-heading`}>{project.name}</h3>
-            <IndustryChips
-              industries={project.industries}
-              class="project-row-chips"
-            />
             <p class="project-row-overview">{project.description}</p>
+            {(project.outcome || project.impact) && (
+              <p class="project-row-outcome">
+                <span class="project-row-label">Outcome</span>
+                {project.outcome ?? project.impact}
+              </p>
+            )}
+            {(clientName(project) !== project.name ||
+              project.platforms ||
+              project.launched) && (
+              <dl class="project-row-facts">
+                {clientName(project) !== project.name && (
+                  <div>
+                    <dt class="project-row-label">Client</dt>
+                    <dd>{clientName(project)}</dd>
+                  </div>
+                )}
+                {project.platforms && (
+                  <div>
+                    <dt class="project-row-label">Platforms</dt>
+                    <dd>{project.platforms}</dd>
+                  </div>
+                )}
+                {project.launched && (
+                  <div>
+                    <dt class="project-row-label">Launched</dt>
+                    <dd>{project.launched}</dd>
+                  </div>
+                )}
+              </dl>
+            )}
+            {project.technologies && (
+              <div class="project-row-stack">
+                <span class="project-row-label">Built with</span>
+                <ul aria-label="Technologies">
+                  {project.technologies.map((technology) => (
+                    <li class="inc-badge">{technology}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {project.note && (
+              <div class="inc-callout inc-callout-info project-row-note">
+                <span class="inc-callout-dot" aria-hidden="true" />
+                <p>{project.note}</p>
+              </div>
+            )}
+            {caseStudyFor(project) && (
+              <a
+                class="project-row-case"
+                href={`/insights/${caseStudyFor(project)?.slug}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Read the ${project.name} case study (opens in a new tab)`}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+                </svg>
+                <span>
+                  Read the {project.name} case study
+                  <small>{caseStudyFor(project)?.readMinutes} min read</small>
+                </span>
+                <span class="link-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            )}
           </div>
         </article>
       ))}
@@ -347,98 +449,142 @@ const filterItems = projectCategories.map((category, index) => ({
     content: '';
   }
 
-  /* Collage frame at the shared hero visual ratio (same size as the other
-     feature heroes); the screens are placed in percentages of it. Smaller
-     breakpoints below set min-heights for narrow columns. */
+  /* The collage takes the wider column, as on the AI hero */
+  .projects-hero {
+    --hero-feature-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  }
+  /* Side by side, the copy sits a little below the visual's top edge */
+  @media (min-width: 901px) {
+    .projects-hero-copy {
+      margin-top: var(--space-5);
+    }
+  }
+  /* Four screens from four different projects, layered with depth */
   .projects-hero-visual {
     position: relative;
     min-width: 0;
-    aspect-ratio: var(--hero-visual-ratio);
+    aspect-ratio: 1.25;
     isolation: isolate;
   }
-
-  .hero-screen {
+  /* Soft warm light behind the collage */
+  .projects-hero-visual::before {
     position: absolute;
-    z-index: 1;
-    overflow: hidden;
-    margin: 0;
-    border-radius: var(--radius-lg);
-    background: var(--color-white);
-    box-shadow: var(--shadow-1);
-    transform: translateZ(0);
+    z-index: -1;
+    inset: 10% 8%;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(253 222 200 / 85%),
+      rgb(253 237 227 / 0%)
+    );
+    content: '';
+    filter: blur(12px);
   }
-
-  .hero-screen img {
+  .hero-shot {
+    position: absolute;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 90%);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    /* Layered shadow: a soft wide one for depth, a tight one for edge */
+    box-shadow:
+      0 34px 60px -30px rgb(15 33 54 / 50%),
+      0 14px 28px -16px rgb(15 33 54 / 28%),
+      0 2px 6px -2px rgb(15 33 54 / 12%);
+    transition:
+      transform 400ms var(--ease-out),
+      box-shadow 400ms ease;
+  }
+  .hero-shot img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top left;
   }
-
-  .hero-screen-main {
-    top: 12%;
-    right: 1%;
-    width: 77%;
-    height: 69%;
-    transform: rotate(2deg);
+  .hero-shot:hover {
+    z-index: 5;
+    box-shadow:
+      0 44px 70px -30px rgb(15 33 54 / 55%),
+      0 18px 34px -16px rgb(15 33 54 / 30%),
+      0 0 0 3px rgb(238 93 16 / 25%);
   }
-
-  .hero-screen-left {
+  .hero-shot-main {
     z-index: 2;
-    bottom: 4%;
-    left: 1%;
-    width: 41%;
-    height: 43%;
-    transform: rotate(-5deg);
+    top: 14%;
+    left: 12%;
+    width: 76%;
+    aspect-ratio: 1.72;
+    transform: rotate(-1deg);
   }
-
-  .hero-screen-right {
-    z-index: 3;
+  .hero-shot-main:hover {
+    transform: rotate(-1deg) translateY(-6px);
+  }
+  .hero-shot-top {
+    z-index: 1;
+    top: 0;
     right: 0;
-    bottom: 2%;
-    width: 42%;
-    height: 37%;
+    width: 40%;
+    aspect-ratio: 1.72;
     transform: rotate(5deg);
   }
-
-  .hero-screen figcaption {
+  .hero-shot-top:hover {
+    transform: rotate(5deg) translateY(-6px);
+  }
+  .hero-shot-left {
+    z-index: 3;
+    bottom: 3%;
+    left: 0;
+    width: 44%;
+    aspect-ratio: 1.72;
+    transform: rotate(-5deg);
+  }
+  .hero-shot-left:hover {
+    transform: rotate(-5deg) translateY(-6px);
+  }
+  .hero-shot-right {
+    z-index: 4;
+    right: 1%;
+    bottom: 0;
+    width: 44%;
+    aspect-ratio: 1.72;
+    transform: rotate(4deg);
+  }
+  /* The main and top screens' lower corners sit under other screens, so
+     their labels go in a top corner */
+  .hero-shot.hero-shot-main figcaption,
+  .hero-shot.hero-shot-top figcaption {
+    top: var(--space-2);
+    right: var(--space-2);
+    bottom: auto;
+    left: auto;
+  }
+  .hero-shot-right:hover {
+    transform: rotate(4deg) translateY(-6px);
+  }
+  .hero-shot figcaption {
     position: absolute;
-    right: 0.55rem;
-    bottom: 0.55rem;
-    left: 0.55rem;
+    bottom: var(--space-2);
+    left: var(--space-2);
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.55rem 0.7rem;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding: 6px 10px;
     border: 1px solid rgb(255 255 255 / 80%);
     border-radius: var(--radius-md);
-    background: rgb(255 255 255 / 92%);
-    color: var(--color-navy);
-    font-size: 0.75rem;
+    background: rgb(255 255 255 / 94%);
+    box-shadow: var(--shadow-1);
+    color: var(--ink);
+    font-size: 13px;
     font-weight: 700;
-    line-height: 1.25;
-    backdrop-filter: blur(10px);
+    line-height: 18px;
   }
-
-  .hero-screen figcaption span {
-    color: var(--color-muted);
-    font-size: 0.75rem;
+  .hero-shot figcaption span {
+    color: var(--ink-muted);
+    font-size: 12px;
     font-weight: 600;
   }
-
-  /* Top-right, above the main screen: at the bottom it sat under the
-     Zee Media screen. */
-  .hero-visual-index {
-    position: absolute;
-    top: 0.25rem;
-    right: 0.2rem;
-    color: #8e9298;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.17em;
-  }
-
   .portfolio-section {
     padding-block: 70px;
   }
@@ -483,6 +629,8 @@ const filterItems = projectCategories.map((category, index) => ({
     /* Border, hover lift and orange edge: shared .accent-card
        (src/styles/accent-card.css). */
     border-radius: var(--radius-large);
+    /* White, elevated card (inc-card-elevated) so the badges read clearly */
+    background: var(--surface);
     box-shadow: var(--shadow-1);
   }
 
@@ -528,18 +676,41 @@ const filterItems = projectCategories.map((category, index) => ({
     min-width: 0;
   }
 
+  /* Top line: sector badge (inc-badge-brand) and location */
+  .project-row-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+  .project-row-place {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--ink-muted);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+  .project-row-place svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--orange-text);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.75;
+  }
+
   .project-row h3 {
-    margin: 0 0 0.8rem;
+    margin: 0 0 var(--space-2);
     color: var(--color-navy);
-    font-size: clamp(1.8rem, 2.7vw, 2.55rem);
+    font-size: clamp(1.6rem, 2.3vw, 2.1rem);
     font-weight: var(--type-heading-weight);
     letter-spacing: var(--type-section-letter-spacing);
     word-spacing: var(--type-section-word-spacing);
-    line-height: 1.12;
-  }
-
-  .project-row :global(.project-row-chips) {
-    margin-bottom: 0.9rem;
+    line-height: 1.15;
   }
 
   .project-row-overview {
@@ -550,11 +721,206 @@ const filterItems = projectCategories.map((category, index) => ({
     line-height: var(--type-body-line-height);
   }
 
-  @media (max-width: 1050px) {
-    .projects-hero-visual {
-      min-height: 420px;
-    }
+  /* Small uppercase labels for the case-study fields */
+  .project-row-label {
+    display: block;
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 16px;
+    text-transform: uppercase;
+  }
 
+  /* Outcome: the project's result, highlighted */
+  .project-row-outcome {
+    max-width: 620px;
+    margin: var(--space-4) 0 0;
+    padding: var(--space-3) var(--space-4);
+    border-left: 3px solid var(--orange);
+    border-radius: var(--radius-sm);
+    background: var(--orange-soft);
+    color: var(--ink);
+    font-size: var(--type-body-size);
+    font-weight: 600;
+    line-height: var(--type-body-line-height);
+  }
+  .project-row-outcome .project-row-label {
+    margin-bottom: 2px;
+    color: var(--orange-text);
+  }
+
+  /* Facts in one row, separated by hairlines */
+  .project-row-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) 0;
+    max-width: 620px;
+    margin: var(--space-4) 0 0;
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .project-row-facts > div {
+    min-width: 0;
+    padding: 0 var(--space-5);
+    border-left: 1px solid var(--line);
+  }
+  .project-row-facts > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .project-row-facts dd {
+    margin: 2px 0 0;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  /* Technologies as badges (navy, by choice; the guide's neutral
+     inc-badge is surface-sunk) */
+  .project-row-stack {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-4);
+  }
+  .project-row-stack ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Technology badges in navy with on-navy text */
+  .project-row-stack .inc-badge {
+    background: var(--navy);
+    color: var(--on-navy);
+  }
+
+  /* Phones: facts in a simple two-column grid, without dividers */
+  @media (max-width: 600px) {
+    .project-row-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3) var(--space-4);
+    }
+    .project-row-facts > div {
+      padding: 0;
+      border-left: 0;
+    }
+  }
+
+  /* Link to the project's case-study article, when there is one */
+  .project-row-case {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+    border: 1px solid rgb(238 93 16 / 25%);
+    border-radius: var(--radius-md);
+    background: var(--orange-soft);
+    color: var(--orange-text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    text-decoration: none;
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease,
+      transform 200ms var(--ease-out);
+  }
+  .project-row-case svg {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+    padding: 0.5rem;
+    border-radius: 50%;
+    background: var(--surface);
+    fill: none;
+    stroke: var(--orange-text);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.75;
+  }
+  .project-row-case > span:first-of-type {
+    display: grid;
+  }
+  .project-row-case small {
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+  }
+  .project-row-case .link-arrow {
+    transition: transform 200ms var(--ease-out);
+  }
+  .project-row-case:hover {
+    border-color: var(--orange-text);
+    box-shadow: 0 10px 22px -14px rgb(194 76 18 / 55%);
+    transform: translateY(-2px);
+  }
+  .project-row-case:hover .link-arrow {
+    transform: translateX(3px);
+  }
+  .project-row-case:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-row-case,
+    .project-row-case .link-arrow {
+      transition: none;
+    }
+    .project-row-case:hover,
+    .project-row-case:hover .link-arrow {
+      transform: none;
+    }
+  }
+
+  /* The note as the design system info callout, as on the home page's
+     client section */
+  .project-row-note {
+    width: fit-content;
+    max-width: 620px;
+    margin: var(--space-4) 0 0;
+    padding: var(--space-3) var(--space-4);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .project-row-note p {
+    margin: 0;
+  }
+  .project-row-note .inc-callout-dot {
+    margin-top: 5px;
+  }
+
+  @media (max-width: 560px) {
+    .hero-shot {
+      border-radius: var(--radius-md);
+    }
+    .hero-shot figcaption {
+      bottom: 6px;
+      left: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      line-height: 15px;
+    }
+    .hero-shot figcaption span {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-shot {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 1050px) {
     .project-row {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 2rem;
@@ -564,31 +930,6 @@ const filterItems = projectCategories.map((category, index) => ({
   @media (max-width: 760px) {
     .projects-hero-meta {
       margin-top: 1.5rem;
-    }
-
-    .projects-hero-visual {
-      min-height: clamp(320px, 69vw, 420px);
-    }
-
-    .hero-screen-main {
-      top: 9%;
-      right: 3%;
-      width: 76%;
-      height: 70%;
-    }
-
-    .hero-screen-left {
-      bottom: 4%;
-      left: 1%;
-      width: 40%;
-      height: 41%;
-    }
-
-    .hero-screen-right {
-      right: 1%;
-      bottom: 2%;
-      width: 40%;
-      height: 36%;
     }
 
     .portfolio-intro {
@@ -609,26 +950,6 @@ const filterItems = projectCategories.map((category, index) => ({
   }
 
   @media (max-width: 560px) {
-    .projects-hero-visual {
-      min-height: 310px;
-    }
-
-    .hero-screen {
-      border-radius: var(--radius-md);
-    }
-
-    .hero-screen figcaption {
-      right: 0.35rem;
-      bottom: 0.35rem;
-      left: 0.35rem;
-      padding: 0.4rem 0.5rem;
-      font-size: 0.75rem;
-    }
-
-    .hero-screen figcaption span {
-      display: none;
-    }
-
     .project-row-media {
       border-radius: var(--radius-medium);
     }

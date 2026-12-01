@@ -188,7 +188,7 @@
   gap: clamp(1.75rem, 3.5vw, 2.75rem);
 }
 .awards-intro {
-  max-width: 790px;
+  max-width: 1000px;
   margin-inline: 0;
   text-align: left;
 }
@@ -201,7 +201,7 @@
   font-family: var(--font-heading);
 }
 .awards-intro-copy {
-  max-width: 700px;
+  max-width: 1000px;
   margin: 0 0;
   color: var(--color-body);
   font-size: var(--type-intro-size);
@@ -324,39 +324,12 @@
   box-shadow: var(--shadow-1);
   transition: box-shadow var(--motion-fast) var(--ease-out);
 }
-.review-card-logo {
-  display: flex;
-  align-items: center;
-  height: 3.3rem;
-  margin-bottom: 0.9rem;
-  flex: 0 0 auto;
-}
 /* Every logo sits on the same light-ivory chip: one fixed height, background,
    and radius across every card, so the containers read as a consistent set
    even though each logo's own width/height (set inline per review, in
    reviews.js) differs. The chip centres whatever size mark it holds, which
    is how CarDekho/Jubilant can render visibly larger than the others while
    every chip still lines up at the same height. */
-.review-card-logo-frame {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: calc(var(--logo-w, 7rem) + 1.3rem);
-  height: 2.85rem;
-  border-radius: var(--radius-md);
-  background: var(--color-paper);
-}
-.review-card-logo-mark {
-  display: block;
-  object-fit: contain;
-}
-.review-card-logo-empty {
-  display: block;
-  width: 6.5rem;
-  height: 1.7rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-}
 /* Hovered cards take shadow-2 (design system). */
 .review-card:hover {
   box-shadow: var(--shadow-2);

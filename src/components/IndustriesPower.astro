@@ -1,5 +1,8 @@
 ---
 // Each industry's glow tints the light flash behind its icon on hover.
+// The illustrated, multi-colour icons are a deliberate choice over the
+// design system's Lucide industry icons ("No clip-art or 3D illustrations,
+// including for industries"), kept because they read better on this page.
 const industries = [
   {
     name: 'Retail & E-commerce',
@@ -14,7 +17,7 @@ const industries = [
     glow: '30 200 200',
   },
   {
-    name: 'FinTech',
+    name: 'Fintech',
     description: 'Reliable financial platforms and payment solutions.',
     icon: 'fintech',
     glow: '242 182 50',
@@ -26,25 +29,25 @@ const industries = [
     glow: '22 169 196',
   },
   {
-    name: 'Food & Hospitality',
+    name: 'Food & hospitality',
     description: 'Booking, ordering and customer experience solutions.',
     icon: 'hospitality',
     glow: '84 123 157',
   },
   {
-    name: 'Media & Entertainment',
+    name: 'Media & entertainment',
     description: 'Content platforms and audience engagement.',
     icon: 'media',
     glow: '194 76 18',
   },
   {
-    name: 'Logistics & Transport',
+    name: 'Logistics & transport',
     description: 'Operational visibility and process optimisation.',
     icon: 'logistics',
     glow: '20 163 168',
   },
   {
-    name: 'Startups & Enterprises',
+    name: 'Startups & enterprises',
     description: 'Scalable products and enterprise modernisation.',
     icon: 'enterprise',
     glow: '108 191 74',
@@ -61,7 +64,7 @@ const displayName = (name) => name.replace('-', '‑')
   aria-labelledby="industries-heading"
 >
   <div class="site-container industries-content">
-    <header class="industries-intro reveal">
+    <header class="industries-intro section-header reveal">
       <p class="eyebrow">Industries we power</p>
       <h2 id="industries-heading">
         Different industries. <span>One technology partner.</span>
@@ -483,7 +486,7 @@ const displayName = (name) => name.replace('-', '‑')
         target="_blank"
         rel="noopener noreferrer"
       >
-        Explore Our Work{' '}
+        Explore our work{' '}
         <span class="link-arrow" aria-hidden="true">
           →
         </span>
@@ -538,7 +541,7 @@ const displayName = (name) => name.replace('-', '‑')
 
   .industries-cta {
     margin: clamp(2rem, 3.5vw, 2.75rem) 0 0;
-    text-align: left;
+    text-align: center;
   }
 
   .industry-item {

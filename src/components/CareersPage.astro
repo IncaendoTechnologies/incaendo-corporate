@@ -1,66 +1,5 @@
 ---
 import ReviewNotice from './ReviewNotice.astro'
-import aws from '../assets/tech/amazonwebservices.svg'
-import azure from '../assets/tech/azure.svg'
-import googleCloud from '../assets/tech/googlecloud.svg'
-import docker from '../assets/tech/docker.svg'
-import kubernetes from '../assets/tech/kubernetes.svg'
-import java from '../assets/tech/java.svg'
-import python from '../assets/tech/python.svg'
-import javascript from '../assets/tech/javascript.svg'
-import typescript from '../assets/tech/typescript.svg'
-import nodejs from '../assets/tech/nodejs.svg'
-import react from '../assets/tech/react.svg'
-import angular from '../assets/tech/angularjs.svg'
-import flutter from '../assets/tech/flutter.svg'
-import mongodb from '../assets/tech/mongodb.svg'
-import mysql from '../assets/tech/mysql.svg'
-import postgresql from '../assets/tech/postgresql.svg'
-
-// Technology logos: Devicon (MIT licence), https://devicon.dev
-// Shown as moving rows so the board reads as a sample, not a full list.
-const stackRows = [
-  {
-    direction: 'left',
-    duration: '34s',
-    items: [
-      { name: 'AWS', logo: aws },
-      { name: 'Java', logo: java },
-      { name: 'React', logo: react },
-      { name: 'MongoDB', logo: mongodb },
-    ],
-  },
-  {
-    direction: 'right',
-    duration: '40s',
-    items: [
-      { name: 'Python', logo: python },
-      { name: 'Azure', logo: azure },
-      { name: 'MySQL', logo: mysql },
-      { name: 'Node.js', logo: nodejs },
-    ],
-  },
-  {
-    direction: 'left',
-    duration: '37s',
-    items: [
-      { name: 'JavaScript', logo: javascript },
-      { name: 'Docker', logo: docker },
-      { name: 'Angular', logo: angular },
-      { name: 'PostgreSQL', logo: postgresql },
-    ],
-  },
-  {
-    direction: 'right',
-    duration: '43s',
-    items: [
-      { name: 'Google Cloud', logo: googleCloud },
-      { name: 'TypeScript', logo: typescript },
-      { name: 'Flutter', logo: flutter },
-      { name: 'Kubernetes', logo: kubernetes },
-    ],
-  },
-]
 
 const listingIncludes = [
   'Role and responsibilities',
@@ -68,6 +7,7 @@ const listingIncludes = [
   'How to apply and who to contact',
   'How applicant information is handled',
 ]
+import TechStack from './TechStack.astro'
 ---
 
 <section
@@ -76,7 +16,6 @@ const listingIncludes = [
 >
   <div class="site-container hero-system__inner">
     <div class="careers-hero-copy hero-system__copy reveal">
-      <p class="eyebrow hero-system__eyebrow">Careers</p>
       <h1 id="careers-page-heading" class="hero-system__title">
         Do thoughtful work{' '}
         <span class="hero-system__accent">with good people.</span>
@@ -123,44 +62,7 @@ const listingIncludes = [
           </span>
         </div>
 
-        <ul class="visually-hidden" aria-label="Technologies we work with">
-          {stackRows
-            .flatMap((row) => row.items)
-            .map((tech) => (
-              <li>{tech.name}</li>
-            ))}
-        </ul>
-
-        <div class="careers-stack-rows" aria-hidden="true">
-          {stackRows.map((row) => (
-            <div
-              class:list={['careers-stack-row', `is-${row.direction}`]}
-              data-marquee-drag
-              data-direction={row.direction}
-              style={`--row-duration: ${row.duration}`}
-            >
-              <div class="careers-stack-track" data-marquee-track>
-                {[0, 1].map(() => (
-                  <div class="careers-stack-group">
-                    {[...row.items, ...row.items].map((tech) => (
-                      <span class="careers-tech">
-                        <img
-                          src={tech.logo.src}
-                          width="38"
-                          height="38"
-                          alt=""
-                          loading="eager"
-                          decoding="async"
-                        />
-                        {tech.name}
-                      </span>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+        <TechStack class="careers-stack-list" />
 
         <p class="careers-stack-note">
           <span aria-hidden="true">+</span> and the tools each project needs
@@ -262,6 +164,10 @@ const listingIncludes = [
   }
 
   /* Tech stack board */
+  .careers-stack :global(.careers-stack-list) {
+    padding: var(--space-5);
+  }
+
   .careers-stack {
     position: relative;
     overflow: hidden;
@@ -305,7 +211,7 @@ const listingIncludes = [
   .careers-stack-title {
     flex: 1;
     color: #7a8492;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
   }
 
@@ -336,91 +242,6 @@ const listingIncludes = [
     }
   }
 
-  /* Moving rows: each row is a seamless marquee (two identical groups,
-     moved by 50%), faded at both edges so the list never looks "complete". */
-  .careers-stack-rows {
-    display: grid;
-    gap: clamp(0.6rem, 1.1vw, 0.85rem);
-    padding-block: clamp(1.2rem, 2.4vw, 1.8rem) 0.4rem;
-    mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      black 14%,
-      black 86%,
-      transparent 100%
-    );
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      black 14%,
-      black 86%,
-      transparent 100%
-    );
-  }
-
-  .careers-stack-row {
-    overflow: hidden;
-    padding-block: 4px;
-  }
-
-  .careers-stack-track {
-    display: flex;
-    width: max-content;
-    will-change: transform;
-  }
-
-  .careers-stack-row.is-left .careers-stack-track {
-    animation: marquee-left var(--row-duration, 36s) linear infinite;
-  }
-
-  .careers-stack-row.is-right .careers-stack-track {
-    animation: marquee-right var(--row-duration, 36s) linear infinite;
-  }
-
-  @media (hover: hover) {
-    .careers-stack-row:hover .careers-stack-track {
-      animation-play-state: paused;
-    }
-  }
-
-  .careers-stack-group {
-    display: flex;
-    gap: 0.85rem;
-    padding-right: 0.85rem;
-  }
-
-  .careers-tech {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.8rem 1.35rem 0.8rem 0.85rem;
-    border-radius: 999px;
-    box-shadow: var(--shadow-1);
-    color: var(--color-navy);
-    font-size: 0.98rem;
-    font-weight: 600;
-    white-space: nowrap;
-    transition:
-      border-color 300ms var(--ease-out),
-      box-shadow 300ms var(--ease-out),
-      transform 300ms var(--ease-out);
-  }
-
-  .careers-tech img {
-    width: 38px;
-    height: 38px;
-    object-fit: contain;
-  }
-
-  @media (hover: hover) {
-    .careers-tech:hover {
-      border-color: rgba(238, 93, 16, 0.4);
-      box-shadow: var(--shadow-2);
-      transform: none;
-    }
-  }
-
   .careers-stack-note {
     display: flex;
     align-items: center;
@@ -429,7 +250,7 @@ const listingIncludes = [
     margin: 0;
     padding: 0.9rem 1rem 1.2rem;
     color: #7a8492;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
   }
 
@@ -590,39 +411,15 @@ const listingIncludes = [
       font-size: 0.75rem;
     }
 
-    .careers-tech {
-      gap: 0.55rem;
-      padding: 0.6rem 1rem 0.6rem 0.65rem;
-      font-size: 0.84rem;
-    }
-
-    .careers-tech img {
-      width: 30px;
-      height: 30px;
-    }
-
     .careers-stack-live {
       display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .careers-stack-row .careers-stack-track,
     .careers-stack-live-dot,
     .careers-status-dot::after {
       animation: none !important;
-    }
-
-    .careers-stack-row {
-      overflow-x: auto;
-    }
-
-    .careers-tech {
-      transition: none;
-    }
-
-    .careers-tech:hover {
-      transform: none;
     }
   }
 </style>

@@ -44,9 +44,9 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
   data-ai-experience
 >
   <div class="site-container">
-    <header class="ai-experience-intro ai-reveal">
+    <header class="ai-experience-intro">
       <div class="ai-intro-copy">
-        <div class="ai-intro-title">
+        <div class="ai-intro-title ai-reveal">
           <p class="eyebrow">AI THAT WORKS FOR BUSINESS</p>
           <h2 id="ai-experience-title">
             AI is powerful.
@@ -54,12 +54,12 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
             <span>We make it work for your business.</span>
           </h2>
         </div>
-        <p class="ai-intro-description">
+        <p class="ai-intro-description ai-reveal" style="--ai-d: 120ms">
           From intelligent automation to custom AI agents, we help businesses
           simplify operations, improve customer experiences, and unlock new
           opportunities for growth.
         </p>
-        <div class="ai-apps-head">
+        <div class="ai-apps-head ai-reveal" style="--ai-d: 240ms">
           <span class="ai-apps-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="6.5" />
@@ -81,7 +81,8 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
         </div>
 
         <a
-          class="text-link ai-intro-cta"
+          class="text-link ai-intro-cta ai-reveal"
+          style="--ai-d: 360ms"
           href="/ai-technology#ai-practical-path"
           target="_blank"
           rel="noopener noreferrer"
@@ -93,7 +94,7 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
         </a>
       </div>
 
-      <section class="ai-apps-panel" aria-labelledby="ai-apps-title">
+      <section class="ai-apps-panel ai-reveal" aria-labelledby="ai-apps-title">
         <div class="ai-apps-stage">
           <ul class="ai-apps-grid">
             {appCards.map((card, index) => (
@@ -191,11 +192,17 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
 
   /* AI applications network */
   .ai-apps-panel {
-    --apps-orange: #e05a2f;
-    --apps-blue: #3f80c4;
+    --apps-orange: var(--action);
+    --apps-blue: var(--blue);
     position: relative;
     width: 100%;
     min-width: 0;
+    padding: clamp(1.25rem, 2.2vw, 2rem);
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: var(--radius-lg);
+    background: var(--color-navy);
+    box-shadow: var(--shadow-1);
   }
   .ai-apps-head {
     position: relative;
@@ -287,7 +294,7 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
   }
   .ai-app {
     --tone: var(--apps-orange);
-    --tone-rgb: 224 90 47;
+    --tone-rgb: 194 76 18;
     position: absolute;
     top: var(--y);
     left: var(--x);
@@ -298,8 +305,14 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
     align-items: start;
     gap: 0.85rem;
     padding: 1rem 1.05rem;
+    border: 1px solid rgb(255 255 255 / 16%);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-1);
+    background: rgb(255 255 255 / 7%);
+    overflow: hidden;
+    box-shadow:
+      var(--shadow-1),
+      0 12px 26px rgb(0 0 0 / 38%),
+      inset 0 1px 0 rgb(255 255 255 / 6%);
     animation: ai-app-float var(--float-duration, 7s) ease-in-out
       var(--float-delay, 0s) infinite alternate;
     transition:
@@ -307,49 +320,75 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
       box-shadow 220ms ease,
       transform 220ms ease;
   }
+  .ai-app::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 35%,
+      rgb(255 255 255 / 70%) 50%,
+      transparent 65%
+    );
+    content: '';
+    pointer-events: none;
+    translate: -100% 0;
+    animation: ai-app-flash 8s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 1.25s);
+    animation-play-state: paused;
+  }
+  [data-ai-experience]:not([data-ai-paused='true'])
+    .ai-apps-panel.is-visible
+    .ai-app::after {
+    animation-play-state: running;
+  }
+  .ai-app > * {
+    position: relative;
+    z-index: 1;
+  }
   .ai-app.is-blue {
     --tone: var(--apps-blue);
-    --tone-rgb: 63 128 196;
+    --tone-rgb: 20 90 168;
   }
   /* Out-of-sync drift; small enough that neighbours never touch */
   .ai-app:nth-child(1) {
     --float-x: 0px;
-    --float-y: -5px;
-    --float-duration: 7s;
+    --float-y: -7px;
+    --float-duration: 6.8s;
     --float-delay: -1s;
     --pulse-delay: 0.4s;
   }
   .ai-app:nth-child(2) {
-    --float-x: -2px;
-    --float-y: -4px;
-    --float-duration: 8.4s;
+    --float-x: 0px;
+    --float-y: -6px;
+    --float-duration: 7.2s;
     --float-delay: -3s;
     --pulse-delay: 7.1s;
   }
   .ai-app:nth-child(3) {
-    --float-x: 2px;
-    --float-y: -4px;
+    --float-x: 0px;
+    --float-y: -8px;
     --float-duration: 7.8s;
     --float-delay: -5s;
     --pulse-delay: 3.25s;
   }
   .ai-app:nth-child(4) {
     --float-x: 0px;
-    --float-y: -5px;
+    --float-y: -7px;
     --float-duration: 6.6s;
     --float-delay: -2s;
     --pulse-delay: 6.25s;
   }
   .ai-app:nth-child(5) {
-    --float-x: 2px;
-    --float-y: -4px;
+    --float-x: 0px;
+    --float-y: -6px;
     --float-duration: 9s;
     --float-delay: -4s;
     --pulse-delay: 2.1s;
   }
   .ai-app:nth-child(6) {
-    --float-x: -2px;
-    --float-y: -5px;
+    --float-x: 0px;
+    --float-y: -8px;
     --float-duration: 7.3s;
     --float-delay: -6s;
     --pulse-delay: 5.4s;
@@ -390,7 +429,7 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
     min-width: 0;
   }
   .ai-app-copy strong {
-    color: var(--color-navy);
+    color: var(--on-navy);
     font-family: var(--font-heading);
     font-size: var(--type-card-title-size);
     font-weight: var(--type-heading-weight);
@@ -399,17 +438,18 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
     line-height: 1.25;
   }
   .ai-app-copy span {
-    color: var(--color-body);
+    color: rgb(255 255 255 / 82%);
     font-size: var(--type-card-text-size);
     line-height: 1.45;
   }
   @media (hover: hover) {
     .ai-app:hover {
-      border-color: rgb(var(--tone-rgb) / 30%);
+      border-color: var(--action);
       box-shadow:
-        0 22px 40px -22px rgb(var(--tone-rgb) / 55%),
-        0 0 0 4px rgb(var(--tone-rgb) / 7%);
-      transform: translateY(-3px);
+        var(--shadow-2),
+        0 18px 34px rgb(0 0 0 / 52%),
+        0 16px 28px -20px rgb(var(--tone-rgb) / 55%);
+      transform: translateY(-4px);
     }
     .ai-app:hover .ai-app-icon {
       background: var(--tone);
@@ -419,7 +459,7 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
   [data-ai-experience][data-motion-ready] .ai-reveal.is-visible .ai-app {
     /* backwards fill releases transform after the reveal so hover lift works */
     animation:
-      ai-app-in 520ms var(--ease-out) calc(160ms + var(--i) * 80ms) backwards,
+      ai-app-in 520ms var(--ease-out) calc(160ms + var(--i) * 150ms) backwards,
       ai-app-float var(--float-duration, 7s) ease-in-out var(--float-delay, 0s)
         infinite alternate;
   }
@@ -435,14 +475,17 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
     opacity: 1;
     transform: none;
   }
-  [data-ai-experience][data-motion-ready] .ai-reveal {
+  /* Only the entry is animated; hiding is instant so a block never fades
+     out first (e.g. when the page reloads scrolled to this section). */
+  [data-ai-experience][data-motion-ready] .ai-reveal.is-visible {
     transition:
-      opacity 550ms var(--ease-out),
-      transform 550ms var(--ease-out);
+      opacity 950ms var(--ease-out) var(--ai-d, 0ms),
+      transform 950ms var(--ease-out) var(--ai-d, 0ms),
+      color var(--duration-fast) ease;
   }
   [data-ai-experience][data-motion-ready] .ai-reveal:not(.is-visible) {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(26px);
   }
 
   @keyframes ai-app-float {
@@ -467,11 +510,20 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
   @keyframes ai-app-in {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(12px) scale(0.96);
     }
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes ai-app-flash {
+    0% {
+      translate: -100% 0;
+    }
+    18%,
+    100% {
+      translate: 100% 0;
     }
   }
 
@@ -512,6 +564,18 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ai-app,
+    .ai-app::after,
+    .ai-app-icon::after {
+      animation: none !important;
+    }
+    [data-ai-experience][data-motion-ready] .ai-reveal,
+    [data-ai-experience][data-motion-ready] .ai-reveal:not(.is-visible),
+    [data-ai-experience][data-motion-ready] .ai-reveal.is-visible {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
     .ai-intro-cta:hover .link-arrow,
     .ai-intro-cta:focus-visible .link-arrow {
       transform: none;

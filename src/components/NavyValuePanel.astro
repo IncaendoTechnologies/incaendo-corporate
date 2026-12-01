@@ -1,0 +1,69 @@
+---
+interface Point {
+  number: string
+  title: string
+  description: string
+}
+
+interface Props {
+  stat: string
+  eyebrow: string
+  eyebrowClass?: string
+  titleId: string
+  href: string
+  actionLabel: string
+  openContactModal?: boolean
+  points: Point[]
+}
+
+const {
+  stat,
+  eyebrow,
+  eyebrowClass = 'eyebrow-light',
+  titleId,
+  href,
+  actionLabel,
+  openContactModal = false,
+  points = [],
+} = Astro.props
+---
+
+<div class="value-panel inc-navy-panel reveal">
+  <div class="value-panel-stat">
+    <span>{stat}</span>
+    <small>
+      <slot name="stat-label" />
+    </small>
+    <i aria-hidden="true"></i>
+  </div>
+
+  <div class="value-panel-message">
+    <p class:list={['eyebrow', eyebrowClass]}>{eyebrow}</p>
+    <h2 id={titleId}>
+      <slot name="title" />
+    </h2>
+    <p>
+      <slot name="description" />
+    </p>
+    <a
+      class="text-link"
+      href={href}
+      data-open-contact-modal={openContactModal ? '' : undefined}
+    >
+      {actionLabel}
+      <span class="link-arrow" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+  </div>
+
+  <div class="value-panel-points">
+    {points.map((point) => (
+      <div>
+        <span>{point.number}</span>
+        <b>{point.title}</b>
+        <small>{point.description}</small>
+      </div>
+    ))}
+  </div>
+</div>

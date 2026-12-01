@@ -102,13 +102,14 @@ import CardIcon from './ui/CardIcon.astro'
   aria-labelledby="saas-products-title"
 >
   <div class="site-container">
-    <div class="saas-intro reveal">
+    <div class="saas-intro section-header reveal">
       <p class="eyebrow">
         Software as a Service <span class="saas-eyebrow-case">(SaaS)</span>
       </p>
       <h2 id="saas-products-title">
-        <span>Grow your business</span> with software built for the way you
-        work.
+        <span>Grow your business</span> with software built
+        <br class="saas-title-break" />
+        for the way you work.
       </h2>
       <p class="saas-lead">
         From managing people and operations to centralising healthcare and
@@ -335,7 +336,7 @@ import CardIcon from './ui/CardIcon.astro'
     text-align: left;
   }
   .saas-intro h2 {
-    max-width: 820px;
+    max-width: 1100px;
     margin-bottom: 1rem;
     color: var(--color-ink);
     text-wrap: balance;
@@ -348,7 +349,7 @@ import CardIcon from './ui/CardIcon.astro'
     text-transform: none;
   }
   .saas-lead {
-    max-width: 680px;
+    max-width: 1050px;
     margin-bottom: 1.5rem;
     color: var(--color-body);
     font-size: var(--type-intro-size);
@@ -763,6 +764,10 @@ import CardIcon from './ui/CardIcon.astro'
   }
 
   @media (max-width: 640px) {
+    .saas-title-break {
+      display: none;
+    }
+
     .carousel-nav-btn {
       width: 28px;
       height: 28px;

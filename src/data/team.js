@@ -8,7 +8,7 @@ export const teamMembers = [
     designation: 'Software Engineer',
     group: 'engineering',
     description:
-      'Programs robust backend services and data workflows, writing clean, tested server-side logic and database queries that power high-availability business applications.',
+      'Programs reliable backend services and data workflows, writing clean, tested server-side logic and database queries that power high-availability business applications.',
     image: '/team/photos/amit-kumar-yadav.webp',
     avatar: '/team/avatars/amit-kumar-yadav.svg',
     objectPosition: '46% 26%',
@@ -68,7 +68,7 @@ export const teamMembers = [
     designation: 'System Architect',
     group: 'engineering',
     description:
-      'Architects scalable system topologies and data integrations, defining robust technical frameworks that ensure enterprise applications remain reliable, performant, and maintainable under growing operational scale.',
+      'Architects scalable system topologies and data integrations, defining sound technical frameworks that ensure enterprise applications remain reliable, performant, and maintainable under growing operational scale.',
     image: '/team/photos/divaker-singh.webp',
     avatar: '/team/avatars/divaker-singh.svg',
     objectPosition: '48% 38%',
@@ -168,7 +168,7 @@ export const teamMembers = [
     designation: 'Tech Lead',
     group: 'engineering',
     description:
-      'Leads engineering teams in delivering robust application features, overseeing implementation standards, technical feasibility assessments, and smooth integration between disparate software services.',
+      'Leads engineering teams in delivering dependable application features, overseeing implementation standards, technical feasibility assessments, and smooth integration between disparate software services.',
     image: '/team/photos/pradeep-gururani.webp',
     avatar: '/team/avatars/pradeep-gururani.svg',
     objectPosition: '50% 34%',

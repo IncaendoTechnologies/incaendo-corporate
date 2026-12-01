@@ -1,4 +1,12 @@
 ---
+/**
+ * Insights hero visual: the latest article, on its own.
+ *
+ * The full cover image sits in a framed panel; a white panel overlaps its
+ * lower edge with the category, title, author, date and reading time, and a
+ * round arrow button. On hover the cover zooms a little, the panel lifts and
+ * the arrow turns orange.
+ */
 import { Image } from 'astro:assets'
 import InsightArtwork from './InsightArtwork.astro'
 import { latestArticle as article } from '../data/articles.js'
@@ -6,17 +14,15 @@ import { latestArticle as article } from '../data/articles.js'
 const href = `/insights/${article.slug}/`
 ---
 
-<div
-  class="insights-hero-latest hero-system__visual reveal"
-  data-reveal-stagger
->
+<div class="insights-hero-latest hero-system__visual reveal">
   <a
-    class="insights-latest-preview"
+    class="latest-post"
     href={href}
+    target="_blank"
+    rel="noopener noreferrer"
     aria-labelledby="insights-latest-title"
-    data-reveal-item
   >
-    <span class="insights-latest-media">
+    <span class="latest-post-cover">
       {article.image ? (
         <Image
           src={article.image.src}
@@ -33,21 +39,26 @@ const href = `/insights/${article.slug}/`
           prefix={`hero-${article.slug}`}
         />
       )}
-    </span>
-    <span class="insights-latest-body">
-      <span class="insights-latest-top">
-        <span class="insights-latest-badge">
-          <span aria-hidden="true"></span> Latest insight
-        </span>
-        <span class="insights-latest-time">{article.readMinutes} min read</span>
+      <span class="latest-post-badge">
+        <span aria-hidden="true"></span> Latest insight
       </span>
-      <span class="insights-latest-kicker">{article.category}</span>
+    </span>
+
+    <span class="latest-post-panel">
+      <span class="latest-post-kicker">{article.category}</span>
       <h2 id="insights-latest-title">{article.title}</h2>
-      <span class="insights-latest-excerpt">{article.excerpt}</span>
-      <span class="insights-latest-link">
-        Read the article{' '}
-        <span class="link-arrow" aria-hidden="true">
-          →
+      <span class="latest-post-foot">
+        <span class="latest-post-meta">
+          {article.author && <b>{article.author}</b>}
+          <span>
+            {article.dateFormatted && `${article.dateFormatted} · `}
+            {article.readMinutes} min read
+          </span>
+        </span>
+        <span class="latest-post-go" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9"></path>
+          </svg>
         </span>
       </span>
     </span>
@@ -55,207 +66,209 @@ const href = `/insights/${article.slug}/`
 </div>
 
 <style>
-  /* The card spans the shared hero visual column (same width and edges as
-     the approved hero images); the tilted sheet behind it sits just outside
-     the card instead of padding it in. */
   .insights-hero-latest {
     position: relative;
     min-width: 0;
   }
 
-  .insights-hero-latest::before {
-    position: absolute;
-    inset: 7% -1.5% -2.5% 9%;
-    transform: rotate(3deg);
-    border: 1px solid rgb(84 123 157 / 15%);
-    border-radius: var(--radius-large);
-    background: rgb(255 255 255 / 42%);
-    content: '';
-  }
-
-  .insights-latest-preview {
+  .latest-post {
     position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid rgb(15 33 54 / 9%);
-    border-radius: var(--radius-large);
-    background: linear-gradient(145deg, #fff 0%, #f7f6f2 100%);
-    box-shadow: 0 24px 60px rgb(15 33 54 / 10%);
+    display: block;
+    padding-bottom: clamp(7.5rem, 22%, 9.5rem);
     color: inherit;
-    transition:
-      transform 280ms var(--ease-out),
-      border-color 280ms ease,
-      box-shadow 280ms ease;
+    text-decoration: none;
   }
 
-  .insights-latest-preview:hover {
-    transform: translateY(-4px);
-    border-color: rgb(168 65 33 / 32%);
-    box-shadow: 0 28px 64px rgb(15 33 54 / 14%);
-  }
-
-  .insights-latest-preview:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 4px;
-  }
-
-  .insights-latest-media {
+  /* Cover: the whole banner, framed */
+  .latest-post-cover {
     position: relative;
     display: block;
     overflow: hidden;
     aspect-ratio: 3 / 2;
-    background: #edf1f2;
+    border: 1px solid rgb(15 33 54 / 8%);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: 0 30px 60px -34px rgb(15 33 54 / 45%);
   }
-
-  .insights-latest-media > :global(img),
-  .insights-latest-media > :global(.insight-art) {
+  .latest-post-cover > :global(img),
+  .latest-post-cover > :global(.insight-art) {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 450ms var(--ease-out);
+    transition: transform 600ms var(--ease-out);
   }
 
-  .insights-latest-preview:hover .insights-latest-media > :global(img),
-  .insights-latest-preview:hover
-    .insights-latest-media
-    > :global(.insight-art) {
-    transform: scale(1.025);
+  /* "Latest insight" on the cover's top-right corner */
+  .latest-post-badge {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--navy);
+    box-shadow: 0 8px 18px -10px rgb(15 33 54 / 60%);
+    color: var(--on-navy);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 16px;
+    text-transform: uppercase;
+  }
+  .latest-post-badge span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 0 3px rgb(238 93 16 / 35%);
+    animation: latest-post-pulse 2.4s ease-in-out infinite;
   }
 
-  /* Badge row above the text, clear of the cover image (the banners carry
-     their own logo and title, so nothing sits on top of them). */
-  .insights-latest-top {
+  /* White panel overlapping the cover's lower edge */
+  .latest-post-panel {
+    position: absolute;
+    right: 6%;
+    bottom: 0;
+    left: 6%;
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--orange);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow:
+      0 30px 50px -28px rgb(15 33 54 / 45%),
+      0 6px 14px -8px rgb(15 33 54 / 14%);
+    transition:
+      transform 400ms var(--ease-out),
+      box-shadow 400ms ease;
+  }
+  .latest-post-kicker {
+    color: var(--orange-text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 16px;
+    text-transform: uppercase;
+  }
+  .latest-post-panel h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(1.1rem, 1.55vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    transition: color 200ms ease;
+  }
+  .latest-post-foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.85rem;
-    border-bottom: 1px solid #ece9e4;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
   }
-
-  .insights-latest-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.38rem 0.75rem;
-    border-radius: 999px;
-    background: var(--success-soft, #e3f3ea);
-    color: var(--success, #1d7446);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  .latest-post-meta {
+    display: grid;
+    gap: 2px;
+    font-size: 12px;
+    line-height: 16px;
   }
-
-  .insights-latest-badge span {
-    width: 0.45rem;
-    height: 0.45rem;
+  .latest-post-meta b {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+  .latest-post-meta span {
+    color: var(--ink-muted);
+  }
+  .latest-post-go {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    place-items: center;
     border-radius: 50%;
-    background: var(--success, #1d7446);
-    box-shadow: 0 0 0 3px rgb(29 116 70 / 22%);
-    animation: insights-latest-pulse 2.4s ease-in-out infinite;
+    background: var(--orange-soft);
+    color: var(--orange-text);
+    transition:
+      background 250ms ease,
+      color 250ms ease,
+      transform 300ms var(--ease-out);
+  }
+  .latest-post-go svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
   }
 
-  @keyframes insights-latest-pulse {
+  @media (hover: hover) {
+    .latest-post:hover .latest-post-cover > :global(img),
+    .latest-post:hover .latest-post-cover > :global(.insight-art) {
+      transform: scale(1.04);
+    }
+    .latest-post:hover .latest-post-panel {
+      box-shadow:
+        0 36px 60px -28px rgb(15 33 54 / 50%),
+        0 8px 18px -8px rgb(15 33 54 / 16%);
+      transform: translateY(-6px);
+    }
+    .latest-post:hover h2 {
+      color: var(--orange-text);
+    }
+    .latest-post:hover .latest-post-go {
+      background: var(--action);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+  }
+  .latest-post:focus-visible {
+    border-radius: var(--radius-lg);
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+  }
+
+  @keyframes latest-post-pulse {
     50% {
-      box-shadow: 0 0 0 6px rgb(29 116 70 / 0%);
+      box-shadow: 0 0 0 6px rgb(238 93 16 / 0%);
     }
   }
 
-  .insights-latest-time {
-    color: #8a929d;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
-  .insights-latest-body {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(1.1rem, 2.2vw, 1.5rem);
-  }
-
-  .insights-latest-kicker {
-    color: var(--color-orange-text);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-  }
-
-  .insights-latest-body h2 {
-    margin: 0.7rem 0 0.55rem;
-    color: var(--color-ink);
-    font-size: clamp(1.15rem, 1.6vw, 1.45rem);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    word-spacing: normal;
-    line-height: 1.25;
-    transition: color 180ms ease;
-  }
-
-  .insights-latest-preview:hover h2 {
-    color: var(--color-orange-dark);
-  }
-
-  .insights-latest-excerpt {
-    display: -webkit-box;
-    overflow: hidden;
-    color: var(--color-body);
-    font-size: 0.82rem;
-    line-height: 1.6;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  .insights-latest-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-top: 1rem;
-    padding-top: 0.9rem;
-    border-top: 1px solid #ece9e4;
-    color: var(--color-orange-text);
-    font-size: 0.75rem;
-    font-weight: 600;
-    transition: color 180ms ease;
-  }
-
-  .insights-latest-link span {
-    color: inherit;
-  }
-
-  /* Links are orange-text; pressed, they turn ink. */
-  .insights-latest-preview:active .insights-latest-link {
-    color: var(--color-ink);
-  }
-
+  /* Phones: the panel sits under the cover, overlapping it a little */
   @media (max-width: 600px) {
-    .insights-hero-latest {
-      padding: 0.6rem 0.25rem 0.8rem;
+    .latest-post {
+      padding-bottom: 0;
+    }
+    .latest-post-panel {
+      position: relative;
+      right: auto;
+      left: auto;
+      margin: -2.5rem var(--space-3) 0;
+      padding: var(--space-4);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .insights-latest-preview,
-    .insights-latest-media > :global(img),
-    .insights-latest-media > :global(.insight-art),
-    .insights-latest-link,
-    .insights-latest-link span,
-    .insights-latest-badge span {
+    .latest-post-cover > :global(img),
+    .latest-post-panel,
+    .latest-post-go,
+    .latest-post-badge span {
       transition: none;
       animation: none;
     }
-
-    .insights-latest-preview:hover,
-    .insights-latest-preview:hover .insights-latest-media > :global(img),
-    .insights-latest-preview:hover
-      .insights-latest-media
-      > :global(.insight-art),
-    .insights-latest-preview:hover .insights-latest-link span {
+    .latest-post:hover .latest-post-panel,
+    .latest-post:hover .latest-post-go,
+    .latest-post:hover .latest-post-cover > :global(img) {
       transform: none;
     }
   }

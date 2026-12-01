@@ -1,0 +1,293 @@
+---
+/**
+ * Technologies we work with (Services page): the approved technology stack
+ * (src/data/tech-stack.js) as animated name cards, with category filters.
+ * The guide asks for technologies by category and never vendor logos, so
+ * each card carries the name only.
+ *
+ * Filters show one category or all of them; the cards come in with a short
+ * stagger, a soft light passes across them in a wave, and they lift on
+ * hover. Without JavaScript every card shows. Motion stops with reduced
+ * motion.
+ */
+import { techStack } from '../data/tech-stack.js'
+
+const slug = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+
+const groups = techStack.map((group) => ({
+  name: group.group,
+  id: slug(group.group),
+}))
+const cards = techStack.flatMap((group) =>
+  group.items.map((name) => ({ name, group: slug(group.group) })),
+)
+---
+
+<div class="tech-cards" data-tech-cards>
+  <div class="tc-filters reveal" role="group" aria-label="Filter by category">
+    <button
+      type="button"
+      class="tc-filter"
+      data-filter="all"
+      aria-pressed="true"
+    >
+      All
+    </button>
+    {groups.map((group) => (
+      <button
+        type="button"
+        class="tc-filter"
+        data-filter={group.id}
+        aria-pressed="false"
+      >
+        {group.name}
+      </button>
+    ))}
+  </div>
+
+  <ul class="tc-grid" aria-live="polite" data-reveal-stagger>
+    {cards.map((card, index) => (
+      <li class="tc-card" data-group={card.group} style={`--i: ${index}`}>
+        <span>{card.name}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(
+    '[data-tech-cards]',
+  )) {
+    const filters = [...root.querySelectorAll<HTMLButtonElement>('.tc-filter')]
+    const cards = [...root.querySelectorAll<HTMLElement>('.tc-card')]
+
+    const show = (filter: string) => {
+      for (const button of filters) {
+        button.setAttribute(
+          'aria-pressed',
+          String(button.dataset.filter === filter),
+        )
+      }
+      let n = 0
+      for (const card of cards) {
+        const on = filter === 'all' || card.dataset.group === filter
+        card.hidden = !on
+        if (on) {
+          // Restart the entrance so the chosen cards come in one by one
+          card.style.setProperty('--i', String(n++))
+          card.classList.remove('is-in')
+          void card.offsetWidth
+          card.classList.add('is-in')
+        }
+      }
+    }
+    filters.forEach((button) =>
+      button.addEventListener('click', () =>
+        show(button.dataset.filter ?? 'all'),
+      ),
+    )
+  }
+</script>
+
+<style>
+  .tech-cards {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  /* Category filters */
+  .tc-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    /* A divider between the filters and the cards */
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid rgb(15 33 54 / 14%);
+  }
+  .tc-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 8px 14px;
+    /* Light orange (orange-soft with orange-text); the chosen one turns
+       to the action orange */
+    border: 1px solid rgb(238 93 16 / 22%);
+    border-radius: var(--radius-md);
+    background: var(--orange-soft);
+    box-shadow: 0 6px 14px -10px rgb(194 76 18 / 45%);
+    color: var(--orange-text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    cursor: pointer;
+    transition:
+      background 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+  .tc-filter:hover {
+    border-color: rgb(238 93 16 / 55%);
+  }
+  .tc-filter[aria-pressed='true'] {
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--on-action, #fff);
+  }
+  .tc-filter:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  /* Name cards */
+  .tc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tc-card {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    min-height: 5.5rem;
+    place-items: center;
+    padding: var(--space-4);
+    /* Design system navy card (inc-card-navy): navy with on-navy text, a
+       touch of blue light in one corner, and a deeper navy shadow */
+    border: 1px solid rgb(255 255 255 / 8%);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(
+        120% 90% at 100% 100%,
+        rgb(20 90 168 / 45%) 0%,
+        transparent 60%
+      ),
+      var(--navy);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 8%) inset,
+      0 14px 28px -12px rgb(15 33 54 / 55%),
+      0 4px 10px -4px rgb(15 33 54 / 30%);
+    color: var(--on-navy);
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: center;
+    transition:
+      transform 220ms var(--ease-out),
+      box-shadow 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease;
+  }
+  .tc-card[hidden] {
+    display: none;
+  }
+  /* A thin orange line grows along the top on hover */
+  .tc-card::before {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--orange);
+    content: '';
+    transition:
+      width 260ms var(--ease-out),
+      left 260ms var(--ease-out);
+  }
+  /* A light flash passes across the navy cards in a wave */
+  .tc-card::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgb(110 165 236 / 18%) 42%,
+        rgb(255 255 255 / 30%) 50%,
+        rgb(110 165 236 / 18%) 58%,
+        transparent 70%
+      )
+      no-repeat;
+    background-position: 200% 0;
+    background-size: 300% 100%;
+    content: '';
+    pointer-events: none;
+    animation: tc-sweep 7s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.15s);
+  }
+  .tc-card span {
+    position: relative;
+    z-index: 1;
+  }
+  .tc-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(238 93 16 / 55%);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 10%) inset,
+      0 22px 36px -14px rgb(15 33 54 / 65%),
+      0 0 0 1px rgb(238 93 16 / 25%);
+    /* Readable orange on navy (the design system's dark-theme orange-text) */
+    color: #ff9a62;
+  }
+  .tc-card:hover::before {
+    left: 20%;
+    width: 60%;
+  }
+  .tc-card.is-in {
+    animation: tc-in 420ms var(--ease-out) both;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+
+  @keyframes tc-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+    }
+  }
+  @keyframes tc-sweep {
+    0% {
+      background-position: 200% 0;
+    }
+    12%,
+    100% {
+      background-position: -100% 0;
+    }
+  }
+
+  /* Phones: three smaller cards a row keeps the list short */
+  @media (max-width: 600px) {
+    .tc-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+    .tc-card {
+      min-height: 3.75rem;
+      padding: var(--space-2);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      line-height: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tc-card,
+    .tc-card::before {
+      transition: none;
+    }
+    .tc-card::after,
+    .tc-card.is-in {
+      animation: none;
+    }
+    .tc-card:hover {
+      transform: none;
+    }
+  }
+</style>
