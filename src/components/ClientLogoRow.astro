@@ -30,13 +30,18 @@ const logos = [
   { src: vmc, alt: 'Vidyamandir Classes (VMC)', height: 62 },
   { src: activate, alt: 'Activate Studio', height: 70 },
 ]
-// Two rows moving in opposite directions; each carries every approved logo,
-// the second in a different order, so neither row runs short on wide screens.
+// Two rows moving in opposite directions. Each row has its own logos (the
+// first five, then the other four), so as the rows pass each other the
+// same logo never sits above or below itself. Each set repeats to fill its
+// row so neither runs short on wide screens.
+const ROW_ITEMS = 10
+const fill = (set) =>
+  Array.from({ length: ROW_ITEMS }, (_, i) => set[i % set.length])
 const logoRows = [
-  { id: 'client-row-one', logos, direction: 'left' },
+  { id: 'client-row-one', logos: fill(logos.slice(0, 5)), direction: 'left' },
   {
     id: 'client-row-two',
-    logos: [...logos.slice(5), ...logos.slice(0, 5)],
+    logos: fill(logos.slice(5)),
     direction: 'right',
   },
 ]
@@ -46,17 +51,22 @@ const logoRows = [
   <div class="site-container client-row-inner inc-shell">
     <!-- Design system SectionHeader (web): eyebrow, takeaway title with one
          highlighted phrase, one-sentence lead; left-aligned. -->
-    <div class="inc-section inc-section-web client-row-header">
+    <div class="inc-section inc-section-web client-row-header section-header reveal">
       <p class="inc-eyebrow">Our clients</p>
-      <h2 id="client-row-title" class="inc-section-title">
-        Trusted by teams <span class="inc-highlight">across six markets.</span>
+      <h2
+        id="client-row-title"
+        class="inc-section-title"
+        data-reveal-role="heading"
+      >
+        Trusted by clients to turn{' '}
+        <span class="inc-highlight">complex needs into useful products.</span>
       </h2>
       <p class="inc-section-lead">
         A few of the businesses we have built websites, mobile apps and
         platforms for – from startups to enterprises.
       </p>
     </div>
-    <div class="client-row-marquees" aria-label="Client logos">
+    <div class="client-row-marquees reveal" aria-label="Client logos">
       {logoRows.map((row, rowIndex) => (
         <div
           class="client-row-viewport"
@@ -100,7 +110,7 @@ const logoRows = [
         </div>
       ))}
     </div>
-    <div class="inc-callout inc-callout-info client-row-note">
+    <div class="inc-callout inc-callout-info client-row-note reveal">
       <span class="inc-callout-dot" aria-hidden="true"></span>
       <p>
         <strong>Domino’s and Dunkin’</strong> were delivered through Jubilant
@@ -125,9 +135,10 @@ const logoRows = [
     padding-block: clamp(2.25rem, 4vw, 3.75rem);
   }
 
-  /* The grid gap already separates the header from the logos. */
+  /* Header to logos: the shared section header gap (section-rhythm.css),
+     less the grid gap that already sits between them. */
   .client-row-header.inc-section-web {
-    margin-bottom: 0;
+    margin-bottom: calc(var(--section-header-gap) - var(--space-6));
   }
 
   .client-row-viewport {

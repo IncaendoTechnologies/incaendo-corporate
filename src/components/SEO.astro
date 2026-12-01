@@ -44,7 +44,7 @@ const robots =
     ? 'noindex, follow'
     : 'index, follow, max-image-preview:large'
 
-let socialImage
+let socialImage: { src: string; width?: number; height?: number }
 if (typeof image === 'string') {
   socialImage = { src: absoluteUrl(image, site) }
 } else {
@@ -130,7 +130,7 @@ graph.push(...schema)
 // Let page-level nodes reference shared entities without knowing their URLs.
 const jsonLd = JSON.stringify(
   { '@context': 'https://schema.org', '@graph': graph },
-  (key, value) =>
+  (_key, value) =>
     value && typeof value === 'object' && typeof value.$ref === 'string'
       ? { '@id': ids[value.$ref] }
       : value,

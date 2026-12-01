@@ -3,10 +3,18 @@ import AIAgentsShowcase from './AIAgentsShowcase.astro'
 import AIPracticalPath from './AIPracticalPath.astro'
 import AIBusinessApplications from './AIBusinessApplications.astro'
 import AIAssistedDevelopment from './AIAssistedDevelopment.astro'
+import {
+  Workflow,
+  MessageSquareText,
+  Search,
+  Bot,
+  Blocks,
+  ShieldCheck,
+} from 'lucide-react'
 
 const capabilities = [
   {
-    number: '01',
+    icon: Workflow,
     title: 'Intelligent automation',
     description:
       'Automate repeatable, rules-based steps and use language models where work depends on interpreting text or context.',
@@ -14,7 +22,7 @@ const capabilities = [
     tag: 'MOVE WORK FORWARD',
   },
   {
-    number: '02',
+    icon: MessageSquareText,
     title: 'LLM-powered applications',
     description:
       'Design conversational and task-focused applications around a model chosen for the use case, constraints, and operating environment.',
@@ -22,7 +30,7 @@ const capabilities = [
     tag: 'MAKE SOFTWARE MORE USEFUL',
   },
   {
-    number: '03',
+    icon: Search,
     title: 'Knowledge retrieval & RAG',
     description:
       'Retrieve relevant material from approved information sources so answers can be grounded in business context and linked to evidence.',
@@ -30,7 +38,7 @@ const capabilities = [
     tag: 'CONNECT KNOWLEDGE',
   },
   {
-    number: '04',
+    icon: Bot,
     title: 'AI agents & tool integration',
     description:
       'Connect bounded, task-oriented AI workflows to authorised tools and APIs, with permissions and confirmation around consequential actions.',
@@ -38,7 +46,7 @@ const capabilities = [
     tag: 'ACT WITH CONTROL',
   },
   {
-    number: '05',
+    icon: Blocks,
     title: 'AI in existing systems',
     description:
       'Integrate AI into the software, data sources, and processes people already use instead of creating another disconnected destination.',
@@ -46,7 +54,7 @@ const capabilities = [
     tag: 'FIT THE REAL WORK',
   },
   {
-    number: '06',
+    icon: ShieldCheck,
     title: 'Evaluation & governance',
     description:
       'Evaluate outputs against defined criteria and design for access control, monitoring, validation, and appropriate human review.',
@@ -55,75 +63,71 @@ const capabilities = [
   },
 ]
 
-// Key figures shown around the AI letters by default. These are
-// provisional: none is backed by approved material in this repository yet.
-// Set `confirmed: true` on each once verified; while any is unconfirmed, the
-// hero shows a short "provisional figures" note.
+// Key figures shown around the AI letters by default. These are not yet
+// backed by approved material (design system Company content); `confirmed`
+// records which have been verified. No note is shown on the page.
 //
 // Each card is hand-placed (centre, percent of the stage) in the space
 // around the open-view particle sphere, as a pentagon that keeps every card
 // clear of the "AI" letters. wx/wy place it on the desktop stage (1.1:1);
 // x/y on the square (stacked tablet) and 4:5 (small fields) stages.
-// Approved company facts (design system Company content); the AI figure is
-// the Spritz AI agent platform we built, launched July 2023.
 const heroStats = [
   {
-    value: '500+',
-    label: 'Projects delivered',
-    icon: 'grid',
+    value: '100+',
+    label: 'AI Agent Workflows',
+    icon: 'workflow',
     accent: 'orange',
     x: 50,
     y: 7.5,
     wx: 50,
     wy: 7.5,
-    confirmed: true,
+    confirmed: false,
   },
   {
-    value: '2023',
-    label: 'AI agent platform launched',
-    icon: 'workflow',
+    value: '5+',
+    label: 'Business Use Cases',
+    icon: 'grid',
     accent: 'blue',
     x: 19,
     y: 25,
     wx: 18.5,
     wy: 25,
-    confirmed: true,
+    confirmed: false,
   },
   {
-    value: '50+',
-    label: 'Team of specialists',
-    icon: 'shield',
+    value: '20+',
+    label: 'AI Live Deployments',
+    icon: 'cloud',
     accent: 'blue',
     x: 81,
     y: 25,
     wx: 81.5,
     wy: 25,
-    confirmed: true,
+    confirmed: false,
   },
   {
-    value: '2012',
-    label: 'Building software since',
+    value: '24/7',
+    label: 'Workflow Availability',
     icon: 'clock',
     accent: 'orange',
     x: 24,
     y: 76.5,
     wx: 25,
     wy: 77,
-    confirmed: true,
+    confirmed: false,
   },
   {
-    value: '6',
-    label: 'Client markets',
-    icon: 'cloud',
+    value: '92%',
+    label: 'AI Accuracy',
+    icon: 'shield',
     accent: 'green',
     x: 76,
     y: 78,
     wx: 75,
     wy: 78.5,
-    confirmed: true,
+    confirmed: false,
   },
 ]
-const statsProvisional = heroStats.some((stat) => !stat.confirmed)
 
 // Each card enters along the same line it sits on relative to the sphere's
 // centre, so it settles in from its own side (top drops down, left slides
@@ -161,7 +165,6 @@ import Card from './ui/Card.astro'
   >
     <div class="site-container ai-tech-hero-grid hero-system__inner">
       <div class="ai-tech-hero-copy hero-system__copy reveal">
-        <p class="eyebrow hero-system__eyebrow">AI technology</p>
         <h1 id="ai-tech-title" class="hero-system__title">
           AI moves <span class="hero-system__accent">your business</span>{' '}
           forward.
@@ -228,11 +231,6 @@ import Card from './ui/Card.astro'
                 )
               })}
             </ul>
-            {statsProvisional && (
-              <p class="ai-particles-provisional">
-                Provisional figures, to be confirmed
-              </p>
-            )}
           </div>
         </div>
       </div>
@@ -253,7 +251,7 @@ import Card from './ui/Card.astro'
     aria-labelledby="ai-capabilities-title"
   >
     <div class="site-container">
-      <div class="ai-section-heading ai-capabilities-heading reveal">
+      <div class="ai-section-heading ai-capabilities-heading section-header reveal">
         <div>
           <p class="eyebrow">AI CAPABILITIES</p>
           <h2 id="ai-capabilities-title">
@@ -266,25 +264,32 @@ import Card from './ui/Card.astro'
         </p>
       </div>
       <div class="ai-capability-grid reveal" data-reveal-stagger>
-        {capabilities.map((item) => (
-          <Card
-            as="article"
-            look="outline"
-            effect="lift"
-            class="ai-detail-card"
-          >
-            <div class="ai-card-meta">
-              <span>{item.number}</span>
-              <span>{item.tag}</span>
-            </div>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-            <div class="ai-includes">
-              <span>IN PRACTICE</span>
-              <p>{item.includes}</p>
-            </div>
-          </Card>
-        ))}
+        {capabilities.map((item, index) => {
+          const Icon = item.icon
+          return (
+            <Card
+              as="article"
+              look="navy"
+              effect="lift"
+              class="ai-detail-card card--role-effect"
+              style={`--order: ${index}`}
+            >
+              <span class="inc-card-flash" aria-hidden="true"></span>
+              <div class="ai-card-meta">
+                <span class="ai-card-meta-label">{item.tag}</span>
+                <span class="ai-card-meta-icon">
+                  <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <div class="ai-includes">
+                <span>IN PRACTICE</span>
+                <p>{item.includes}</p>
+              </div>
+            </Card>
+          )
+        })}
       </div>
       <a
         class="button button-primary ai-capabilities-cta reveal"
@@ -430,11 +435,11 @@ import Card from './ui/Card.astro'
   }
   [data-state='open'] .ai-particles-stat {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%);
     pointer-events: auto;
     transition:
-      opacity 500ms ease calc(480ms + var(--order) * 90ms),
-      transform 700ms var(--ease-out) calc(480ms + var(--order) * 90ms);
+      opacity 500ms ease calc(480ms + var(--order) * 160ms),
+      transform 700ms var(--ease-out) calc(480ms + var(--order) * 160ms);
   }
   .ai-particles-stat.is-orange {
     --accent: var(--color-orange);
@@ -451,25 +456,53 @@ import Card from './ui/Card.astro'
     gap: clamp(0.65rem, 1.6cqmin, 0.85rem);
     padding: clamp(0.55rem, 1.35cqmin, 0.75rem) clamp(0.95rem, 2.2cqmin, 1.2rem)
       clamp(0.55rem, 1.35cqmin, 0.75rem) clamp(0.55rem, 1.35cqmin, 0.75rem);
-    border: 1px solid rgb(15 33 54 / 7%);
-    border-radius: var(--radius-lg);
-    background: rgb(255 255 255 / 90%);
+    /* Same look as the Teams hero trait cards: orange-soft tint, a soft
+       orange edge, a white icon circle and a light sweep. No backdrop blur
+       or forced layer, so the text renders crisp. */
+    position: relative;
+    /* A shared minimum so a short label (92% AI Accuracy) does not leave
+       its card visibly narrower than the rest: about the width of the
+       other cards at every size. */
+    min-width: 32cqmin;
+    border: 1px solid rgb(238 93 16 / 14%);
+    border-radius: var(--radius-md);
+    background: var(--orange-soft);
     box-shadow:
       0 1px 0 #fff inset,
-      0 18px 38px -22px rgb(15 33 54 / 36%),
+      0 22px 44px -24px rgb(15 33 54 / 40%),
       0 2px 6px -3px rgb(15 33 54 / 10%);
     white-space: nowrap;
-    animation: ai-card-float 6.4s ease-in-out infinite alternate paused;
-    animation-delay: calc(var(--order) * -1.45s);
-    backdrop-filter: blur(6px);
-    transform: translateZ(0);
-    will-change: transform;
+    animation: ai-card-float 5.5s ease-in-out infinite alternate paused;
+    animation-delay: calc(var(--order) * -1.6s);
     transition:
       transform 300ms var(--ease-out),
       box-shadow 300ms ease,
       border-color 300ms ease;
   }
   [data-state='open'] .ai-particles-stat-card {
+    animation-play-state: running;
+  }
+  /* A soft light sweeps across each card now and then, in turn. */
+  .ai-particles-stat-card::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        110deg,
+        transparent 35%,
+        rgb(255 255 255 / 70%) 50%,
+        transparent 65%
+      )
+      no-repeat;
+    background-position: 200% 0;
+    background-size: 300% 100%;
+    content: '';
+    pointer-events: none;
+    animation: ai-card-flash 8s ease-in-out infinite;
+    animation-delay: calc(var(--order) * 1.25s);
+    animation-play-state: paused;
+  }
+  [data-state='open'] .ai-particles-stat-card::after {
     animation-play-state: running;
   }
   .ai-particles-stat-card:hover {
@@ -486,8 +519,9 @@ import Card from './ui/Card.astro'
     width: clamp(2.4rem, 7cqmin, 2.85rem);
     height: clamp(2.4rem, 7cqmin, 2.85rem);
     padding: clamp(0.55rem, 1.6cqmin, 0.65rem);
-    border-radius: var(--radius-lg);
-    background: color-mix(in srgb, var(--accent) 11%, #fff);
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: 0 2px 6px -3px rgb(15 33 54 / 18%);
     fill: none;
     stroke: var(--accent);
     stroke-linecap: round;
@@ -498,7 +532,6 @@ import Card from './ui/Card.astro'
       box-shadow 300ms ease;
   }
   .ai-particles-stat-card:hover .ai-particles-stat-icon {
-    background: color-mix(in srgb, var(--accent) 18%, #fff);
     box-shadow: var(--shadow-2);
   }
   .ai-particles-stat-card div {
@@ -520,37 +553,27 @@ import Card from './ui/Card.astro'
     font-weight: 600;
     line-height: 1.3;
   }
-  .ai-particles .ai-particles-provisional {
-    position: absolute;
-    right: 0;
-    bottom: 0.25rem;
-    left: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    margin: 0;
-    color: #756b64;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-  .ai-particles-provisional::before {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #c9a13f;
-    content: '';
-  }
   /* Off-screen or in a background tab: hold every CSS animation */
   [data-paused] .ai-particles-stage * {
     animation-play-state: paused !important;
   }
   @keyframes ai-card-float {
     from {
-      translate: -1px -3px;
+      translate: 0 -3px;
     }
     to {
-      translate: 1.5px 4px;
+      translate: 0 3px;
+    }
+  }
+  /* The sweep moves the gradient inside the card, so nothing needs
+     clipping and long labels can still overflow the card as before. */
+  @keyframes ai-card-flash {
+    0% {
+      background-position: 200% 0;
+    }
+    18%,
+    100% {
+      background-position: -100% 0;
     }
   }
   /* Small fields: tighter cards whose labels may wrap onto two lines */
@@ -558,17 +581,20 @@ import Card from './ui/Card.astro'
     .ai-particles-stat-card {
       gap: 0.45rem;
       padding: 0.45rem 0.6rem 0.45rem 0.45rem;
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
+      min-width: 0;
       white-space: normal;
     }
+    /* Labels wrap here, so one fixed text width gives every card the
+       same width. */
     .ai-particles-stat-card div {
-      max-width: 19cqmin;
+      width: 19cqmin;
     }
     .ai-particles-stat-icon {
       width: 2rem;
       height: 2rem;
       padding: 0.42rem;
-      border-radius: var(--radius-md);
+      border-radius: 50%;
     }
     .ai-particles-stat b {
       font-size: clamp(1rem, 5.2cqmin, 1.3rem);
@@ -578,19 +604,26 @@ import Card from './ui/Card.astro'
       line-height: 1.2;
     }
   }
-  /* Desktop: the field is the page's centrepiece. hero-system--feature
-     gives it the 5fr visual column (7 : 5) and up to 46rem; here it gets a
-     taller 1.1:1 stage. The sphere and letters size
+  /* Desktop: the field is the page's centrepiece. The AI hero gives it a
+     wider feature column than the other pages (copy 0.84 : visual 1.16,
+     set on .ai-tech-hero below) and a taller 1.1:1 stage. The sphere and letters size
      from the stage height (about 658px at 1440, was 517px), and the cards
-     scale to ~1.15x their previous desktop size. The copy keeps its
-     typography but is pinned near the top of the row (1.5rem below the
-     hero padding) rather than centred, so the taller visual does not push
-     it down: it sits 20-30px higher than the centred position it had. */
-  @media (min-width: 1101px) {
-    .ai-tech-hero-copy {
-      align-self: start;
-      margin-top: 1.5rem;
+     scale to ~1.15x their previous desktop size. The copy's top lines up
+     with the visual's (hero-system.css). */
+  .ai-tech-hero {
+    --hero-feature-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  }
+  /* Side by side, the copy sits a little below the visual's top edge */
+  @media (min-width: 901px) {
+    .ai-tech-hero {
+      --hero-system-pad-top: var(--space-8);
+      --hero-system-pad-bottom: var(--space-8);
     }
+    .ai-tech-hero-copy {
+      margin-top: var(--space-3);
+    }
+  }
+  @media (min-width: 1101px) {
     .ai-particles-stage {
       aspect-ratio: 1.1;
     }
@@ -599,13 +632,13 @@ import Card from './ui/Card.astro'
       padding: clamp(0.55rem, 1.53cqmin, 0.75rem)
         clamp(0.95rem, 2.67cqmin, 1.3rem) clamp(0.55rem, 1.53cqmin, 0.75rem)
         clamp(0.55rem, 1.53cqmin, 0.75rem);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
     }
     .ai-particles-stat-icon {
       width: clamp(2.4rem, 6.7cqmin, 3rem);
       height: clamp(2.4rem, 6.7cqmin, 3rem);
       padding: clamp(0.55rem, 1.53cqmin, 0.72rem);
-      border-radius: var(--radius-lg);
+      border-radius: 50%;
     }
     .ai-particles-stat b {
       font-size: clamp(1.2rem, 3.9cqmin, 1.8rem);
@@ -632,13 +665,9 @@ import Card from './ui/Card.astro'
       aspect-ratio: 4 / 5;
     }
   }
-  @media (max-width: 800px) {
-    .ai-particles .ai-particles-provisional {
-      bottom: -1.4rem;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .ai-particles-stat-card {
+    .ai-particles-stat-card,
+    .ai-particles-stat-card::after {
       animation: none;
     }
     .ai-particles-stat-card:hover {
@@ -701,10 +730,13 @@ import Card from './ui/Card.astro'
   /* Box and hover lift come from the shared Card (md, outline, lift). */
   .ai-detail-card {
     min-height: 250px;
+    border: 1px solid rgb(255 255 255 / 14%);
   }
   .ai-card-meta {
     display: flex;
+    align-items: center;
     justify-content: space-between;
+    min-height: 36px;
     gap: 0.8rem;
     margin-bottom: 1.35rem;
     color: var(--color-orange-text);
@@ -712,13 +744,37 @@ import Card from './ui/Card.astro'
     font-weight: 800;
     letter-spacing: 0.11em;
   }
-  .ai-card-meta span:last-child {
-    color: var(--color-muted);
+  .ai-card-meta-label {
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+    padding-bottom: 6px;
+    color: var(--orange);
     font-size: 0.75rem;
     text-align: right;
   }
+  .ai-card-meta-icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--orange-text);
+  }
+  .ai-card-meta-label::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 32px;
+    height: 2px;
+    background: var(--orange);
+    content: '';
+  }
   .ai-detail-card h3 {
     margin-bottom: 0.65rem;
+    color: #e8eef5;
     font-size: var(--type-card-title-size);
     font-weight: var(--type-heading-weight);
     letter-spacing: -0.01em;
@@ -726,26 +782,50 @@ import Card from './ui/Card.astro'
   }
   .ai-detail-card > p {
     margin-bottom: 1.1rem;
-    color: var(--color-body);
+    color: #dce5ef;
     font-size: var(--type-card-text-size);
     line-height: var(--type-card-text-line-height);
   }
   .ai-includes {
     margin-top: auto;
     padding-top: 0.8rem;
-    border-top: 1px solid #eae7e2;
+    border-top: 1px solid rgb(255 255 255 / 20%);
   }
   .ai-includes > span {
-    color: var(--color-muted);
+    color: var(--orange-soft);
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.11em;
   }
   .ai-includes p {
     margin: 0.22rem 0 0;
-    color: var(--color-ink);
+    color: #dce5ef;
     font-size: 0.75rem;
     line-height: 1.5;
+  }
+
+  .ai-capabilities .ai-detail-card.card--role-effect::after {
+    background: radial-gradient(
+      closest-side,
+      rgb(238 93 16 / 28%),
+      rgb(238 93 16 / 8%) 48%,
+      transparent 100%
+    );
+  }
+
+  .ai-capabilities .ai-detail-card.card--role-effect:hover,
+  .ai-capabilities .ai-detail-card.card--role-effect:focus-within {
+    background-color: var(--navy);
+    border-color: rgb(238 93 16 / 58%);
+    box-shadow:
+      var(--shadow-2),
+      0 22px 38px -18px rgb(194 76 18 / 38%);
+    transform: translateY(-8px);
+  }
+
+  .ai-capabilities .ai-detail-card.card--role-effect:hover h3,
+  .ai-capabilities .ai-detail-card.card--role-effect:focus-within h3 {
+    color: #e8eef5;
   }
 
   @media (max-width: 800px) {

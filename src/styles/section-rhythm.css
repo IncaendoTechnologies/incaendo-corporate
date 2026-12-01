@@ -53,3 +53,38 @@
 .faq-content-section {
   background: var(--surface-raised);
 }
+
+/*
+ * Section header to content (design system inc-section-web): every section
+ * header (eyebrow, title, lead) sits 32px above the content that follows,
+ * and 48px from 1024px. Each header carries .section-header; the doubled
+ * class and main prefix let this win over the components' own spacing.
+ */
+:root {
+  --section-header-gap: var(--space-6);
+}
+@media (min-width: 1024px) {
+  :root {
+    --section-header-gap: var(--space-7);
+  }
+}
+main .section-header.section-header {
+  margin-bottom: var(--section-header-gap);
+}
+
+/* These sections lay out header and content as a two-row grid; the shared
+   gap above replaces the grid's own row gap. */
+main .review-layout.review-layout,
+main .awards-content.awards-content,
+main .home-insights-content.home-insights-content,
+main .home-projects-content.home-projects-content {
+  row-gap: 0;
+}
+
+/* Header beside its content on wide screens, stacked above it on narrow
+   ones: the grid's row gap is the header gap once they stack. */
+main .ai-experience-intro.ai-experience-intro,
+main .experience-panel.experience-panel,
+main .contact-value-panel.contact-value-panel {
+  row-gap: var(--section-header-gap);
+}

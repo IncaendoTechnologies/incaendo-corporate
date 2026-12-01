@@ -1,10 +1,10 @@
 ---
-import { Image } from 'astro:assets'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import ContactForm from '../components/ContactForm.astro'
 import { pages } from '../data/site-content.js'
 // Real product screenshot (NIRVAN appointments CRM we built).
-import contactHeroImage from '../assets/nirvan-appointments-crm.png'
+import ContactHeroBrief from '../components/ContactHeroBrief.astro'
+import NavyValuePanel from '../components/NavyValuePanel.astro'
 ---
 
 <BaseLayout
@@ -20,7 +20,6 @@ import contactHeroImage from '../assets/nirvan-appointments-crm.png'
     >
       <div class="site-container contact-hero-grid hero-system__inner">
         <div class="contact-hero-copy hero-system__copy reveal">
-          <p class="eyebrow hero-system__eyebrow">Contact</p>
           <h1 id="contact-hero-heading" class="hero-system__title">
             Let's turn your{' '}
             <span class="hero-system__accent">next big idea</span> into
@@ -62,73 +61,14 @@ import contactHeroImage from '../assets/nirvan-appointments-crm.png'
           </div>
         </div>
         <div class="contact-hero-feature hero-system__visual reveal">
-          <figure class="contact-hero-visual hero-system__motion">
-            <div class="contact-hero-stage">
-              <Image
-                src={contactHeroImage}
-                alt=""
-                aria-hidden="true"
-                widths={[560, 840, 1024, 1600]}
-                sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 48vw, 680px"
-                quality={92}
-                loading="eager"
-                class="contact-hero-backdrop"
-              />
-              <Image
-                src={contactHeroImage}
-                alt="NIRVAN appointments CRM showing the day's bookings, doctors and patient check-ins"
-                widths={[560, 840, 1024, 1600]}
-                sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 48vw, 680px"
-                quality={92}
-                loading="eager"
-                fetchpriority="high"
-                class="contact-hero-image hero-system__image"
-              />
-            </div>
-          </figure>
-          <a
-            class="contact-hero-card contact-hero-card--email"
-            href="mailto:info@incaendo.com"
-          >
-            <span class="contact-hero-card-icon" aria-hidden="true">
-              @
-            </span>
-            <span>
-              <small>General enquiries</small>
-              <strong>info@incaendo.com</strong>
-            </span>
-          </a>
-          <a
-            class="contact-hero-card contact-hero-card--office"
-            href="#our-office"
-          >
-            <span class="contact-hero-card-icon" aria-hidden="true">
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-            </span>
-            <span>
-              <small>Our office</small>
-              <strong>Sector 2, Noida</strong>
-            </span>
-          </a>
+          <ContactHeroBrief />
         </div>
       </div>
     </section>
 
     <section class="contact-workspace" aria-labelledby="contact-form-heading">
       <div
-        class="site-container contact-workspace-heading reveal"
+        class="site-container contact-workspace-heading section-header reveal"
         id="project-inquiry"
       >
         <p class="eyebrow">PROJECT INQUIRY</p>
@@ -228,65 +168,49 @@ import contactHeroImage from '../assets/nirvan-appointments-crm.png'
       aria-labelledby="contact-value-title"
     >
       <div class="site-container">
-        <div class="contact-value-panel reveal">
-          <div class="contact-value-stat">
-            <span>100%</span>
-            <small>
-              CONFIDENTIAL &amp;
-              <br />
-              ENGINEER-LED
-            </small>
-            <i aria-hidden="true"></i>
-          </div>
-
-          <div class="contact-value-message">
-            <p class="eyebrow">Direct engineering partnership</p>
-            <h2 id="contact-value-title">
-              Good <span>technology</span> starts with the{' '}
-              <span>right conversation</span>.
-            </h2>
-            <p>
-              We evaluate your business goals, technical constraints, and
-              existing systems before recommending an approach. In our first
-              conversation, you get honest architectural direction, realistic
-              timelines, and clear scoping – helping you de-risk decisions
-              before investing.
-            </p>
-            <a class="text-link" href="#project-inquiry">
-              Start your project inquiry{' '}
-              <span class="link-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-          </div>
-
-          <div class="contact-value-points">
-            <div>
-              <span>01</span>
-              <b>Senior Architects, Not Sales</b>
-              <small>
-                Direct technical discussions with practitioners who build and
-                scale production systems.
-              </small>
-            </div>
-            <div>
-              <span>02</span>
-              <b>Actionable Scope &amp; Estimates</b>
-              <small>
-                Receive clear architecture options, milestones, and honest cost
-                estimates within 24–48 hours.
-              </small>
-            </div>
-            <div>
-              <span>03</span>
-              <b>100% Confidential &amp; No Lock-In</b>
-              <small>
-                Mutual NDA upfront, full client code ownership, and zero
-                pressure or commitment required.
-              </small>
-            </div>
-          </div>
-        </div>
+        <NavyValuePanel
+          stat="100%"
+          eyebrow="Direct engineering partnership"
+          eyebrowClass="eyebrow"
+          titleId="contact-value-title"
+          href="#project-inquiry"
+          actionLabel="Start your project inquiry"
+          points={[
+            {
+              number: '01',
+              title: 'Senior Architects, Not Sales',
+              description:
+                'Direct technical discussions with practitioners who build and scale production systems.',
+            },
+            {
+              number: '02',
+              title: 'Actionable Scope & Estimates',
+              description:
+                'Receive clear architecture options, milestones, and honest cost estimates within 24–48 hours.',
+            },
+            {
+              number: '03',
+              title: '100% Confidential & No Lock-In',
+              description:
+                'Mutual NDA upfront, full client code ownership, and zero pressure or commitment required.',
+            },
+          ]}
+        >
+          <Fragment slot="stat-label">
+            Confidential &amp;
+            <br />
+            Engineer-led
+          </Fragment>
+          <Fragment slot="title">
+            Good <span>technology</span> starts with the{' '}
+            <span>right conversation</span>.
+          </Fragment>
+          <Fragment slot="description">
+            In our first conversation, we review your goals, constraints, and
+            existing systems, then share practical guidance on architecture,
+            timelines, and scope.
+          </Fragment>
+        </NavyValuePanel>
       </div>
     </section>
   </main>

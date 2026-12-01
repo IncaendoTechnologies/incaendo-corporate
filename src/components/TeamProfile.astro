@@ -1,8 +1,5 @@
 ---
-import { roleDescriptions } from '../data/team.js'
-
 const { member, index = 0 } = Astro.props
-const description = member.description ?? roleDescriptions[member.designation]
 const initials = member.name
   .trim()
   .split(/\s+/)
@@ -13,19 +10,6 @@ const initials = member.name
   .toUpperCase()
 const tones = ['clay', 'blue', 'navy', 'sage']
 const tone = tones[index % tones.length]
-let linkedinUrl = 'https://www.linkedin.com/'
-let hasConfirmedLinkedin = false
-try {
-  const candidate = new URL(member.linkedin)
-  if (
-    candidate.protocol === 'https:' &&
-    ['linkedin.com', 'www.linkedin.com'].includes(candidate.hostname) &&
-    candidate.pathname.startsWith('/in/')
-  ) {
-    linkedinUrl = candidate.href
-    hasConfirmedLinkedin = true
-  }
-} catch {}
 ---
 
 <article

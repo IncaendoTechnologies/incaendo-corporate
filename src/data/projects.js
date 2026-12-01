@@ -14,7 +14,9 @@ import fliplearnImage from '../assets/projects/fliplearn.png'
 // November 2026). Every entry follows the same fields, in this order, and
 // leaves a field out rather than leaving it blank:
 //   client, sector, location, description (what we did, in "we"),
-//   outcome (our project's result, with a number where we have one),
+//   outcome (our project's measured result, an approved number),
+//   impact (where there is no measured outcome: what the project delivered,
+//   drawn only from the approved facts above, never a new claim),
 //   technologies, platforms, launched, note.
 // Rules: describe what Incaendo built, never the client's own marketing
 // copy; never use a client's revenue, staff or outlet counts as our proof;
@@ -35,6 +37,7 @@ export const projects = [
     overview:
       'A conversational iOS app that helps people build healthy daily habits, with personalised suggestions and progress tracking. Live on the UK App Store.',
     technologies: ['React Native', 'Python', 'OrientDB'],
+    impact: 'Live on the UK App Store since 2018.',
     platforms: 'iOS (live on the UK App Store)',
     launched: '2018',
   },
@@ -51,6 +54,7 @@ export const projects = [
     overview:
       'Web development for Zee Media, one of India’s leading news broadcasters.',
     technologies: ['PHP'],
+    impact: 'A PHP web platform for one of India’s leading news broadcasters.',
     platforms: 'Web',
   },
   {
@@ -66,6 +70,8 @@ export const projects = [
     overview:
       'A reusable framework of components connected by REST APIs, used to launch curated-content social platforms for a London startup studio.',
     technologies: ['React', 'Node.js', 'React Native', 'MongoDB'],
+    impact:
+      'One reusable framework, used to launch curated-content social platforms for the studio’s startups.',
     platforms: 'Web, iOS, Android',
   },
   {
@@ -97,6 +103,8 @@ export const projects = [
     description: 'We designed the Jubilant FoodWorks website.',
     overview: 'The corporate website for Jubilant FoodWorks.',
     technologies: ['PHP'],
+    impact:
+      'The corporate website for the company behind Domino’s Pizza and Dunkin’ in India.',
     platforms: 'Web',
     note: 'Jubilant FoodWorks runs Domino’s Pizza in India and Indonesia and Dunkin’ in India.',
   },
@@ -129,6 +137,7 @@ export const projects = [
       'We worked on a news platform that delivers a daily briefing on the web, in an app and by email.',
     overview:
       'A news platform that delivers a daily briefing on the web, in an app and by email.',
+    impact: 'One daily briefing, delivered on the web, in an app and by email.',
     platforms: 'Web, app and email',
   },
   {
@@ -144,6 +153,8 @@ export const projects = [
     overview:
       'A platform that lets people and businesses set up and work with AI agents for specific tasks.',
     technologies: ['Node.js', 'Next.js', 'MongoDB', 'TypeScript'],
+    impact:
+      'Launched on the web in July 2023 for people and businesses working with AI agents.',
     platforms: 'Web',
     launched: 'July 2023',
   },

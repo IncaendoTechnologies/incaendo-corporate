@@ -27,14 +27,14 @@ const {
   <section class="inc-cta-band" aria-labelledby={headingId}>
     <div class="site-container">
       <div class="inc-cta-inner">
-        <div>
+        <div class="reveal">
           <h2 class="inc-cta-title" id={headingId}>
             {title}{' '}
             {highlight && <span class="inc-highlight">{highlight}</span>}
           </h2>
           <p class="inc-cta-text">{text}</p>
         </div>
-        <div class="inc-cta-actions">
+        <div class="inc-cta-actions reveal" data-reveal-role="cta">
           <a
             class="inc-btn inc-btn-primary"
             href="/contact#project-inquiry"

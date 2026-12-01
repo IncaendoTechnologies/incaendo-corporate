@@ -7,25 +7,26 @@ import { homepageServices } from '../data/site-content.js'
 ---
 
 <div class="service-grid service-grid-home reveal" data-reveal-stagger>
-  {homepageServices.map((service) => {
+  {homepageServices.map((service, index) => {
     const Icon = service.icon
     return (
       <Card
         as="article"
-        look="elevated"
+        look="tint"
         effect="lift"
-        class="service-card service-card-featured"
+        class="service-card service-card-featured card--role-effect"
         id={service.id ?? service.href.split('#')[1]}
         data-reveal-item
+        style={`--order: ${index}`}
       >
+        <span class="inc-card-flash" aria-hidden="true"></span>
         <div class="service-card-top">
-          <span class="service-number">{service.number}</span>
+          <h3>{service.title}</h3>
           <CardIcon>
             <Icon strokeWidth={1.6} />
           </CardIcon>
         </div>
         <div class="service-card-copy">
-          <h3>{service.title}</h3>
           <p>{service.description}</p>
           <ul class="service-points">
             {service.points.map((point) => (

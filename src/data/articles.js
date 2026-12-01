@@ -595,6 +595,9 @@ export const articles = [
     publishedAt: '2025-04-11T09:08:40.138Z',
     dateFormatted: 'April 11, 2025',
     isCaseStudy: true,
+    // The portfolio project this case study is about (name as in
+    // src/data/projects.js): its Projects page card links here.
+    project: 'Domino’s',
     isPublishedBlog: false,
     feature: 'featured',
     image: {
@@ -613,6 +616,23 @@ export const articles = [
       'For Enterprises',
     ],
     readMinutes: 2,
+    // Case study template fields (Company content), in template order. Each
+    // is taken word for word from this article or the approved project
+    // data; fields the article does not cover (technologies, platforms,
+    // launched) are left out.
+    caseStudy: {
+      client: 'Jubilant FoodWorks Limited',
+      sector: 'Food service',
+      location: 'India',
+      challenge:
+        'Operational inefficiencies due to fragmented data systems and manual financial workflows.',
+      whatWeDid:
+        'Incaendo Technologies partnered with the client to build a customised Management Information System (MIS) designed to eliminate inefficiencies and bring visibility, accuracy, and automation to mission-critical financial workflows.',
+      outcome: [
+        'Data reconciliation time: ~7 days before, less than 24 hours after.',
+        'Refund processing time: manual, 3\u20135 days before, automated, within 24 hours after.',
+      ],
+    },
     sections: [
       {
         heading: 'Client overview',

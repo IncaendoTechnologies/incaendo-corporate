@@ -53,7 +53,7 @@ export const homepageServices = [
     id: 'ai-automation',
     title: 'AI & automation',
     description:
-      "Use AI to handle repetitive tasks, save your team's time, and make everyday business work easier.",
+      "Use AI to handle repetitive tasks, save your team's time, and make everyday business work easier. We can connect workflows to your business data and keep people involved where review matters.",
     points: [
       'Automate repetitive office tasks',
       'Get quick answers from your business data',
@@ -68,7 +68,7 @@ export const homepageServices = [
     id: 'custom-software-development',
     title: 'Custom software development',
     description:
-      'Build purpose-fit products and systems, including product development for startups from first version to launch.',
+      'Build purpose-fit products and systems, including product development for startups from first version to launch. We can bring requirements, interfaces, APIs and testing together around how your business works.',
     points: [
       'Product development for startups',
       'API & third-party integrations',
@@ -83,7 +83,7 @@ export const homepageServices = [
     id: 'web-application-development',
     title: 'Web application development',
     description:
-      'Design and develop websites and secure, responsive web applications for customers, staff and business partners.',
+      'Design and develop websites and secure, responsive web applications for customers, staff and business partners. We shape each experience for its users and optimise it across screen sizes.',
     points: [
       'Website design & development',
       'Responsive product interfaces',
@@ -98,7 +98,7 @@ export const homepageServices = [
     id: 'mobile-app-development',
     title: 'Mobile app development',
     description:
-      'Bring essential digital experiences to mobile with fast, intuitive apps for iOS, Android and cross-platform.',
+      'Bring essential digital experiences to mobile with fast, intuitive apps for iOS, Android and cross-platform. We choose an approach around your product, users and the devices they rely on.',
     points: [
       'iOS & Android apps',
       'Cross-platform experiences',
@@ -113,7 +113,7 @@ export const homepageServices = [
     id: 'enterprise-solutions',
     title: 'Enterprise solutions',
     description:
-      'Connect teams and operations with scalable platforms designed for complex business environments.',
+      'Connect teams and operations with scalable platforms designed for complex business environments. We can link existing systems and workflows to support the way your teams work day to day.',
     points: [
       'Enterprise integrations',
       'Modernisation & workflows',
@@ -128,7 +128,7 @@ export const homepageServices = [
     id: 'cloud-data',
     title: 'Cloud & data',
     description:
-      'Build a reliable cloud foundation and turn well-governed data into clearer operational insight.',
+      'Build a reliable cloud foundation and turn well-governed data into clearer operational insight. We plan cloud architecture, migrations, data pipelines and DevOps around how your product is run.',
     points: [
       'Cloud architecture',
       'Data pipelines & analytics',

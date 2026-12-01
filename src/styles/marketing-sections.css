@@ -188,7 +188,7 @@
   gap: clamp(1.75rem, 3.5vw, 2.75rem);
 }
 .awards-intro {
-  max-width: 790px;
+  max-width: 1000px;
   margin-inline: 0;
   text-align: left;
 }
@@ -201,7 +201,7 @@
   font-family: var(--font-heading);
 }
 .awards-intro-copy {
-  max-width: 700px;
+  max-width: 1000px;
   margin: 0 0;
   color: var(--color-body);
   font-size: var(--type-intro-size);

@@ -58,18 +58,6 @@
   padding: 0;
 }
 
-/* inc-eyebrow; the hero copy stacks with 16px gaps (inc-hero-copy). */
-.hero-system__eyebrow {
-  margin: 0 0 var(--space-4);
-  color: var(--orange-text);
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 16px;
-  text-transform: uppercase;
-}
-
 .hero-system:is(
     .hero-system--split,
     .hero-system--center,
@@ -201,6 +189,14 @@
       --hero-feature-columns,
       minmax(0, 7fr) minmax(0, 5fr)
     );
+  }
+}
+
+/* Side by side (from 901px): the copy's top lines up with the visual's
+   top, rather than the two being centred on each other. */
+@media (min-width: 901px) {
+  .hero-system.hero-system--split .hero-system__inner {
+    align-items: start;
   }
 }
 

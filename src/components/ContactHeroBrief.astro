@@ -1,0 +1,555 @@
+---
+/**
+ * Contact hero visual: our own "get in touch" illustration, drawn in SVG in
+ * the brand colours: a soft blue envelope carrying the iN mark, a phone
+ * handset, an orange location pin, a notepad with a pencil and a few small
+ * balls on a warm ground. The approved contact block sits round it: general
+ * enquiries, proposals and the office. The scene stays straight; the
+ * envelope floats, the pin bobs, the pencil writes and the balls bounce.
+ * Motion stops off screen and with reduced motion.
+ */
+
+// The iN mark, on the logo's 760 x 668 grid (as on the Teams hero).
+const MARK_BLUE = [
+  'M40 153h137v145H40z',
+  'M45 393 177 306v319H45z',
+  'M212 230 305 300v325h-93z',
+  'M212 48 615 492V42h105v583H612L212 178z',
+]
+---
+
+<div class="cvisual" data-cvisual>
+  <span class="cvisual-glow" aria-hidden="true"></span>
+
+  <div class="cvisual-art">
+    <svg
+      viewBox="0 0 1180 780"
+      role="img"
+      aria-label="Illustration of a phone, an envelope with the Incaendo mark, a location pin and a notepad"
+    >
+      <defs>
+        <linearGradient id="cv-ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f3e2d1"></stop>
+          <stop offset="1" stop-color="#e9cfb6"></stop>
+        </linearGradient>
+        <linearGradient id="cv-env" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5aa6e0"></stop>
+          <stop offset="0.55" stop-color="#2f86cf"></stop>
+          <stop offset="1" stop-color="#1f6fb6"></stop>
+        </linearGradient>
+        <linearGradient id="cv-flap" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6db3e8"></stop>
+          <stop offset="1" stop-color="#3a8fd3"></stop>
+        </linearGradient>
+        <linearGradient id="cv-phone" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4cc38a"></stop>
+          <stop offset="1" stop-color="#1d7446"></stop>
+        </linearGradient>
+        <linearGradient id="cv-pin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffab66"></stop>
+          <stop offset="1" stop-color="#ee5d10"></stop>
+        </linearGradient>
+        <linearGradient id="cv-paper" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fffaf2"></stop>
+          <stop offset="1" stop-color="#f1e6d6"></stop>
+        </linearGradient>
+        <radialGradient id="cv-medal" cx="0.4" cy="0.35" r="0.7">
+          <stop offset="0" stop-color="#fffdf8"></stop>
+          <stop offset="1" stop-color="#efe5d6"></stop>
+        </radialGradient>
+        <filter id="cv-soft" x="-20%" y="-20%" width="140%" height="160%">
+          <feDropShadow
+            dx="0"
+            dy="18"
+            stdDeviation="16"
+            flood-color="#7a4a24"
+            flood-opacity="0.28"
+          ></feDropShadow>
+        </filter>
+      </defs>
+
+      <rect width="1180" height="780" fill="url(#cv-ground)"></rect>
+      <ellipse
+        cx="600"
+        cy="660"
+        rx="470"
+        ry="46"
+        fill="#d9b896"
+        opacity="0.45"
+      ></ellipse>
+
+      <g class="cv-env" filter="url(#cv-soft)">
+        <rect
+          x="215"
+          y="105"
+          width="680"
+          height="470"
+          rx="46"
+          fill="url(#cv-env)"
+        ></rect>
+        <path
+          d="M240 545 545 330 M870 545 565 330"
+          stroke="#1b64a8"
+          stroke-opacity="0.35"
+          stroke-width="10"
+          stroke-linecap="round"
+          fill="none"
+        ></path>
+        <path
+          d="M232 140c0-12 14-19 24-12l290 210c12 9 28 9 40 0l290-210c10-7 24 0 24 12"
+          fill="url(#cv-flap)"
+          stroke="#1b64a8"
+          stroke-opacity="0.25"
+          stroke-width="6"
+        ></path>
+        <g class="cv-medal">
+          <circle cx="555" cy="330" r="128" fill="url(#cv-medal)"></circle>
+          <circle
+            cx="555"
+            cy="330"
+            r="128"
+            fill="none"
+            stroke="#ffffff"
+            stroke-opacity="0.7"
+            stroke-width="6"
+          ></circle>
+          <svg x="475" y="262" width="160" height="141" viewBox="0 0 760 668">
+            {MARK_BLUE.map((d) => (
+              <path d={d} fill="#145aa8" />
+            ))}
+            <circle cx="107" cy="92" r="51" fill="#ee5d10"></circle>
+          </svg>
+        </g>
+      </g>
+
+      <g class="cv-phone" filter="url(#cv-soft)">
+        <path
+          d="M190 215c-55 18-85 70-78 150 8 92 52 190 120 262 46 49 96 70 136 58l32-10c22-7 30-30 18-50l-44-72c-10-17-31-22-48-13l-34 18c-30-30-62-110-66-160l36-12c18-6 28-26 22-44l-26-80c-7-20-28-31-48-25z"
+          fill="url(#cv-phone)"
+        ></path>
+        <path
+          d="M160 250c-20 30-24 70-18 120"
+          stroke="#ffffff"
+          stroke-opacity="0.35"
+          stroke-width="12"
+          stroke-linecap="round"
+          fill="none"
+        ></path>
+      </g>
+
+      <g class="cv-pin" filter="url(#cv-soft)">
+        <path
+          d="M985 140c-62 0-108 46-108 106 0 78 108 172 108 172s108-94 108-172c0-60-46-106-108-106z"
+          fill="url(#cv-pin)"
+        ></path>
+        <circle cx="985" cy="245" r="40" fill="#fff3e8"></circle>
+        <path
+          d="M935 190c10-14 26-22 42-24"
+          stroke="#ffffff"
+          stroke-opacity="0.55"
+          stroke-width="10"
+          stroke-linecap="round"
+          fill="none"
+        ></path>
+      </g>
+
+      <g class="cv-note" filter="url(#cv-soft)">
+        <g transform="rotate(5 935 530)">
+          <rect
+            x="820"
+            y="400"
+            width="230"
+            height="270"
+            rx="22"
+            fill="url(#cv-paper)"
+          ></rect>
+          <g fill="#5b8fbf">
+            <rect x="855" y="470" width="160" height="9" rx="4.5"></rect>
+            <rect x="855" y="512" width="160" height="9" rx="4.5"></rect>
+            <rect x="855" y="554" width="160" height="9" rx="4.5"></rect>
+            <rect x="855" y="596" width="110" height="9" rx="4.5"></rect>
+          </g>
+          <g
+            fill="none"
+            stroke="#3b7fc0"
+            stroke-width="10"
+            stroke-linecap="round"
+          >
+            <path d="M858 418v-26"></path>
+            <path d="M898 418v-26"></path>
+            <path d="M938 418v-26"></path>
+            <path d="M978 418v-26"></path>
+            <path d="M1018 418v-26"></path>
+          </g>
+        </g>
+        <g class="cv-pencil">
+          <path
+            d="M1120 470 980 660l-14 34 32-18 140-190z"
+            fill="#f6b13d"
+          ></path>
+          <path
+            d="M1120 470l18 16 10-14c4-6 3-13-3-17l-6-4c-6-4-13-3-17 3z"
+            fill="#ef7c8e"
+          ></path>
+          <path d="M1112 480l18 16" stroke="#cfd5db" stroke-width="10"></path>
+          <path d="M966 694l14-34 18 16z" fill="#f3d9b5"></path>
+          <path d="M966 694l5-12 7 6z" fill="#4b5563"></path>
+        </g>
+      </g>
+
+      <g class="cv-balls">
+        <circle cx="470" cy="690" r="22" fill="#f08a3e"></circle>
+        <circle cx="720" cy="652" r="22" fill="#6fa8c8"></circle>
+        <circle cx="840" cy="712" r="20" fill="#f4e7c8"></circle>
+      </g>
+    </svg>
+  </div>
+
+  <a class="cvisual-tag is-general" href="mailto:info@incaendo.com">
+    <span class="cvisual-tag-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+      </svg>
+    </span>
+    <span>
+      <small>General enquiries</small>
+      <strong>info@incaendo.com</strong>
+    </span>
+  </a>
+  <a class="cvisual-tag is-proposals" href="mailto:sales@incaendo.com">
+    <span class="cvisual-tag-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+        <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"></path>
+      </svg>
+    </span>
+    <span>
+      <small>Proposals</small>
+      <strong>sales@incaendo.com</strong>
+    </span>
+  </a>
+  <a class="cvisual-tag is-office" href="#our-office">
+    <span class="cvisual-tag-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+    </span>
+    <span>
+      <small>Our office</small>
+      <strong>Sector 2, Noida</strong>
+    </span>
+  </a>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cvisual]')
+  if (root) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        root.toggleAttribute('data-paused', !entry.isIntersecting)
+      }).observe(root)
+    }
+  }
+</script>
+
+<style>
+  .cvisual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.22;
+    isolation: isolate;
+  }
+  [data-paused] *,
+  [data-paused] *::before {
+    animation-play-state: paused !important;
+  }
+
+  /* Warm light behind the illustration */
+  .cvisual-glow {
+    position: absolute;
+    z-index: -1;
+    inset: 6% 4%;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        circle at 40% 45%,
+        rgb(253 222 200 / 80%),
+        transparent 60%
+      ),
+      radial-gradient(
+        circle at 65% 60%,
+        rgb(229 238 248 / 85%),
+        transparent 55%
+      );
+    filter: blur(18px);
+  }
+
+  /* The illustration in a soft frame */
+  .cvisual-art {
+    position: absolute;
+    top: 13%;
+    left: 50%;
+    width: 80%;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 80%);
+    border-radius: var(--radius-lg);
+    background: #efdac5;
+    box-shadow:
+      0 40px 70px -34px rgb(15 33 54 / 45%),
+      0 8px 18px -10px rgb(15 33 54 / 16%);
+    translate: -50% 0;
+    animation: cvisual-float 7s ease-in-out infinite alternate;
+  }
+  .cvisual-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Scene motion: envelope floats, pin bobs, pencil writes, balls bounce */
+  .cv-env {
+    animation: cv-env 6s ease-in-out infinite alternate;
+  }
+  .cv-pin {
+    animation: cv-pin 2.8s ease-in-out infinite;
+  }
+  .cv-pencil {
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+    animation: cv-pencil 2.2s ease-in-out infinite alternate;
+  }
+  .cv-balls circle {
+    animation: cv-ball 2.4s ease-in-out infinite alternate;
+  }
+  .cv-balls circle:nth-child(2) {
+    animation-delay: -0.8s;
+  }
+  .cv-balls circle:nth-child(3) {
+    animation-delay: -1.6s;
+  }
+  .cv-phone {
+    animation: cv-env 7s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes cv-env {
+    from {
+      translate: 0 -6px;
+    }
+    to {
+      translate: 0 6px;
+    }
+  }
+  @keyframes cv-pin {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -18px;
+    }
+  }
+  @keyframes cv-pencil {
+    from {
+      rotate: -2deg;
+    }
+    to {
+      rotate: 3deg;
+    }
+  }
+  @keyframes cv-ball {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 -10px;
+    }
+  }
+
+  /* Contact cards (approved contact block) */
+  .cvisual-tag {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3);
+    /* White, with an orange edge and a deeper shadow so they stand out */
+    border: 1px solid rgb(238 93 16 / 28%);
+    border-left: 4px solid var(--orange);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow:
+      0 26px 48px -22px rgb(15 33 54 / 45%),
+      0 4px 10px -4px rgb(15 33 54 / 14%);
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+    /* Cards arrive one by one (opacity and scale), then float */
+    animation:
+      cvisual-tag-in 650ms var(--ease-out) var(--tag-delay, 700ms) both,
+      cvisual-tag-float 5.5s ease-in-out infinite alternate;
+    transition:
+      border-color 250ms ease,
+      box-shadow 250ms ease,
+      transform 250ms var(--ease-out);
+  }
+  .cvisual-tag.is-general {
+    top: 2%;
+    left: 0;
+  }
+  .cvisual-tag.is-proposals {
+    right: 0;
+    bottom: 4%;
+    animation-delay:
+      var(--tag-delay),
+      -2s;
+  }
+  .cvisual-tag.is-office {
+    bottom: 4%;
+    left: 0;
+    animation-delay:
+      var(--tag-delay),
+      -3.6s;
+  }
+  .cvisual-tag-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 4px 10px -4px rgb(20 90 168 / 50%);
+    color: #fff;
+  }
+  .cvisual-tag.is-office .cvisual-tag-icon {
+    background: var(--orange);
+    box-shadow: 0 4px 10px -4px rgb(238 93 16 / 55%);
+  }
+  .cvisual-tag-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+  .cvisual-tag > span:last-child {
+    display: grid;
+    gap: 1px;
+  }
+  .cvisual-tag small {
+    color: var(--orange-text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 14px;
+    text-transform: uppercase;
+  }
+  .cvisual-tag strong {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 24px;
+    transition: color 200ms ease;
+  }
+  .cvisual-tag:hover {
+    border-color: var(--orange-text);
+    box-shadow:
+      0 1px 0 #fff inset,
+      0 26px 46px -22px rgb(194 76 18 / 45%);
+    transform: translateY(-4px);
+  }
+  .cvisual-tag:hover strong {
+    color: var(--orange-text);
+  }
+  .cvisual-tag:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  @keyframes cvisual-float {
+    from {
+      translate: -50% -5px;
+    }
+    to {
+      translate: -50% 5px;
+    }
+  }
+  .cvisual-tag.is-proposals {
+    --tag-delay: 860ms;
+  }
+  .cvisual-tag.is-office {
+    --tag-delay: 1020ms;
+  }
+  :global(:root[data-brand-intro='playing']) .cvisual-tag {
+    animation-play-state: paused;
+  }
+  @keyframes cvisual-tag-in {
+    from {
+      opacity: 0;
+      scale: 0.92;
+    }
+  }
+  @keyframes cvisual-tag-float {
+    from {
+      translate: 0 -3px;
+    }
+    to {
+      translate: 0 3px;
+    }
+  }
+
+  /* Narrower columns: smaller contact cards */
+  @media (max-width: 1100px) {
+    .cvisual-tag {
+      gap: var(--space-2);
+      padding: 6px var(--space-3) 6px 6px;
+    }
+    .cvisual-tag-icon {
+      width: 38px;
+      height: 38px;
+    }
+    .cvisual-tag strong {
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .cvisual-tag small {
+      font-size: 11px;
+    }
+  }
+
+  /* Phones: the illustration, then the contact cards in a list */
+  @media (max-width: 600px) {
+    .cvisual {
+      display: grid;
+      gap: var(--space-2);
+      aspect-ratio: auto;
+    }
+    .cvisual-art {
+      position: relative;
+      top: auto;
+      left: auto;
+      width: 100%;
+      margin-bottom: var(--space-3);
+      translate: none;
+      animation: none;
+    }
+    .cvisual-tag {
+      position: static;
+      animation: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cvisual-art,
+    .cvisual-art *,
+    .cvisual-tag {
+      animation: none;
+      transition: none;
+    }
+    .cvisual-tag:hover {
+      transform: none;
+    }
+  }
+</style>

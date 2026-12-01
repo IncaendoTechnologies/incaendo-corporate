@@ -16,7 +16,7 @@ const toolbarAttr = { [dataToolbar]: '' }
 const resetAttr = { [dataReset]: '' }
 ---
 
-<div class:list={['ui-filter-toolbar', className]} {...toolbarAttr}>
+<div class:list={['ui-filter-toolbar', 'reveal', className]} {...toolbarAttr}>
   <div class="ui-filter-chips" role="group" aria-label={ariaLabel}>
     {items.map((item, index) => {
       const filterAttr = { [dataFilter]: item.value }

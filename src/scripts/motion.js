@@ -46,6 +46,13 @@ const STAGGER_MS = 90
 // Never hold a unit more than this far behind "now", so fast scrolling and
 // large grids don't leave readable content waiting.
 const MAX_QUEUE_MS = 540
+// Cards (small or large) always enter one after another, with a longer step
+// than headings and copy. A batch of cards entering together shares this
+// budget, so a big grid still plays one by one without a long wait.
+const CARD_STAGGER_MS = 160
+const CARD_MIN_STAGGER_MS = 75
+const CARD_QUEUE_BUDGET_MS = 1800
+const CARD_ROLES = new Set(['card', 'showcase'])
 // The first-visit brand intro overlay starts fading out at ~1.1s.
 const BRAND_INTRO_HOLD_MS = 1100
 
@@ -59,6 +66,8 @@ const ROLES = {
   cta: { y: 24, scale: 0.96, duration: 850 },
   showcase: { y: 64, scale: 0.94, blur: 6, duration: 1150 },
 }
+
+const CARD = 'article, [class*="card"]'
 
 const VISUAL =
   'img, picture, video, svg, canvas, iframe, figure, [class*="visual"], [class*="photo"], [class*="image"], [class*="preview"], [class*="graphic"]'
@@ -143,7 +152,7 @@ function unitsOf(block) {
         item,
         roleOf(
           item,
-          item.matches('article, li, a, [class*="card"]') ? 'card' : 'text',
+          item.matches(`${CARD}, li, a`) || hasSurface(item) ? 'card' : 'text',
         ),
       ])
   }
@@ -152,7 +161,10 @@ function unitsOf(block) {
     (child) => !SKIP_TAGS.has(child.tagName),
   )
   if (children.length >= 2 && children.length <= 8 && !hasSurface(block)) {
-    return children.map((child) => [child, roleOf(child, 'text')])
+    return children.map((child) => [
+      child,
+      roleOf(child, child.matches(CARD) ? 'card' : 'text'),
+    ])
   }
 
   return [[block, roleOf(block, 'block')]]
@@ -162,13 +174,14 @@ function showInstantly(unit) {
   unit.dataset.motion = 'in'
 }
 
-function animateUnit(unit) {
+function animateUnit(unit, cardStep = CARD_STAGGER_MS) {
   const role = ROLES[unit.dataset.motionRole] ?? ROLES.block
+  const isCard = CARD_ROLES.has(unit.dataset.motionRole)
   const now = performance.now()
   const earliest = Math.max(now, holdUntil)
   const start = Math.min(
-    Math.max(earliest, lastStart + STAGGER_MS),
-    earliest + MAX_QUEUE_MS,
+    Math.max(earliest, lastStart + (isCard ? cardStep : STAGGER_MS)),
+    earliest + (isCard ? CARD_QUEUE_BUDGET_MS + MAX_QUEUE_MS : MAX_QUEUE_MS),
   )
   lastStart = start
 
@@ -194,6 +207,22 @@ function animateUnit(unit) {
 const documentOrder = (a, b) =>
   a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
 
+// Animate a batch in document order; cards in it share the card budget.
+function animateBatch(units) {
+  units.sort(documentOrder)
+  const cards = units.filter((unit) =>
+    CARD_ROLES.has(unit.dataset.motionRole),
+  ).length
+  const cardStep = Math.max(
+    CARD_MIN_STAGGER_MS,
+    Math.min(CARD_STAGGER_MS, CARD_QUEUE_BUDGET_MS / Math.max(cards, 1)),
+  )
+  units.forEach((unit) => {
+    observer.unobserve(unit)
+    animateUnit(unit, cardStep)
+  })
+}
+
 function onIntersect(entries) {
   const entering = []
   entries.forEach((entry) => {
@@ -214,10 +243,7 @@ function onIntersect(entries) {
     }
   })
 
-  entering.sort(documentOrder).forEach((unit) => {
-    observer.unobserve(unit)
-    animateUnit(unit)
-  })
+  animateBatch(entering)
 }
 
 // Scroll sweep (rAF-throttled) for cases IntersectionObserver cannot see:
@@ -251,10 +277,7 @@ function onScroll() {
         reachedBottom.push(unit)
       }
     })
-    reachedBottom.sort(documentOrder).forEach((unit) => {
-      observer.unobserve(unit)
-      animateUnit(unit)
-    })
+    animateBatch(reachedBottom)
   })
 }
 

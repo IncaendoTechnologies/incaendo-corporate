@@ -192,7 +192,7 @@
   grid-auto-flow: row;
   grid-auto-rows: 1fr;
   align-items: stretch;
-  gap: clamp(0.75rem, 1.1vw, 1rem);
+  gap: var(--space-4);
   border: 0;
 }
 
@@ -212,7 +212,8 @@
 }
 
 .service-card-featured h3 {
-  margin: 0 0 0.45rem;
+  min-width: 0;
+  margin: 0;
   color: var(--color-ink);
   font-size: var(--type-card-title-size);
   font-weight: var(--type-heading-weight);
@@ -226,10 +227,18 @@
   line-height: var(--type-card-text-line-height);
 }
 
+/* Keep each title alongside its icon; reserve a shared row for tidy copy alignment. */
+.section-services .service-card-featured .service-card-top {
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
 .service-points {
   display: grid;
-  gap: 0.3rem;
-  margin: 0.65rem 0 0;
+  gap: var(--space-1);
+  margin: var(--space-3) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -237,7 +246,7 @@
 .service-points li {
   display: flex;
   align-items: baseline;
-  gap: 0.55rem;
+  gap: var(--space-2);
   color: var(--color-navy-soft);
   font-size: var(--type-meta-size);
   font-weight: 500;
@@ -257,8 +266,8 @@
   display: inline-flex;
   width: fit-content;
   align-items: center;
-  gap: 0.55rem;
-  padding-top: 0.55rem;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
   border-top: 1px solid var(--color-line);
   color: var(--color-navy);
   font-size: var(--type-ui-size);
@@ -282,6 +291,66 @@
   transform: translateX(3px);
 }
 
+/* Keep the service-card accent visible at rest; hover adds only a gentle lift. */
+.section-services .service-card-featured.card--role-effect {
+  border-color: rgb(194 76 18 / 28%);
+}
+
+.section-services .service-card-featured.card--role-effect::before {
+  transform: scaleX(1);
+}
+
+.section-services .service-card-featured.card--role-effect::after {
+  top: -24%;
+  right: -20%;
+  bottom: auto;
+  width: 62%;
+  background: radial-gradient(
+    closest-side,
+    rgb(238 93 16 / 25%),
+    rgb(238 93 16 / 12%) 48%,
+    transparent 100%
+  );
+  opacity: 0.7;
+}
+
+.section-services .service-card-featured.card--role-effect .inc-card-icon {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.section-services .service-card-featured.card--role-effect h3 {
+  color: var(--orange-text);
+}
+
+.section-services
+  .service-card-featured.card--role-effect
+  .service-card-explore {
+  color: var(--orange-text);
+}
+
+.section-services .service-card-featured.card--role-effect:hover,
+.section-services .service-card-featured.card--role-effect:focus-within {
+  background-color: var(--orange-soft);
+  border-color: rgb(194 76 18 / 48%);
+  box-shadow:
+    var(--shadow-2),
+    0 22px 38px -18px rgb(194 76 18 / 38%);
+  transform: translateY(-8px);
+}
+
+.section-services .service-card-featured.card--role-effect:hover::after,
+.section-services .service-card-featured.card--role-effect:focus-within::after {
+  opacity: 1;
+}
+
+.section-services .service-card-featured.card--role-effect:hover .inc-card-icon,
+.section-services
+  .service-card-featured.card--role-effect:focus-within
+  .inc-card-icon {
+  transform: rotate(-8deg) scale(1.1);
+}
+
 @media (max-width: 899px) {
   .service-grid-home {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -295,7 +364,7 @@
 @media (max-width: 700px) {
   .service-grid-home {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.8rem;
+    gap: var(--space-3);
   }
 
   .service-card-featured {

@@ -44,7 +44,7 @@ const workflowSteps = [
 >
   <div class="ai-workflow ai-reveal" id="ai-practical-path">
     <div class="site-container">
-      <div class="ai-workflow-heading ai-workflow-heading-centered">
+      <div class="ai-workflow-heading ai-workflow-heading-centered section-header">
         <div class="ai-workflow-title-wrap">
           <p class="eyebrow">5-STEP IMPLEMENTATION ROADMAP</p>
           <h2 id="ai-practical-path-title">
@@ -418,7 +418,7 @@ const workflowSteps = [
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    margin: -0.5rem auto 1.6rem;
+    margin: 0 auto 1.6rem;
     color: var(--color-muted);
     font-size: 0.82rem;
     font-weight: 600;
@@ -442,8 +442,10 @@ const workflowSteps = [
     flex: 1 1 0;
     min-width: 0;
     max-width: 215px;
-    border: 1.5px solid rgba(226, 232, 240, 0.95);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
+    /* White on the section's surface-raised ground, so it reads as a card */
+    background: var(--surface);
     padding: 1.35rem 1rem 1.45rem;
     min-height: 162px;
     box-shadow: var(--shadow-1);
@@ -662,7 +664,7 @@ const workflowSteps = [
      and a tap visibly changes the panel. */
   @media (max-width: 640px) {
     .ai-cards-hint-wrap {
-      margin: -0.25rem 0 0.9rem;
+      margin: 0 0 0.9rem;
       justify-content: flex-start;
       font-size: 0.8rem;
       text-align: left;
@@ -895,7 +897,10 @@ const workflowSteps = [
     flex-direction: column;
     overflow: hidden;
     padding: clamp(1.6rem, 2.8vw, 2.5rem);
+    /* White panel with a hairline on the surface-raised section */
+    border: 1px solid var(--line);
     border-radius: var(--radius-large);
+    background: var(--surface);
     box-shadow: var(--shadow-1);
     container: ai-demo / inline-size;
   }
@@ -1126,7 +1131,9 @@ const workflowSteps = [
     opacity: 1;
     transform: none;
   }
-  [data-ai-experience][data-motion-ready] .ai-reveal {
+  /* Only the entry is animated; hiding is instant so a block never fades
+     out first (e.g. when the page reloads scrolled to this section). */
+  [data-ai-experience][data-motion-ready] .ai-reveal.is-visible {
     transition:
       opacity 550ms var(--ease-out),
       transform 550ms var(--ease-out);
