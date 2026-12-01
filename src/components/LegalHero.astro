@@ -47,9 +47,7 @@ const StatusIcon = doc.statusIcon
   <div class="site-container legal-hero-wrap hero-system__inner">
     <div class="legal-hero-copy hero-system__copy reveal">
       <h1 id={headingId} class="hero-system__title">
-        {titleLead}
-        <br />
-        <em class="hero-system__accent">{titleAccent}</em>
+        {titleLead} <em class="hero-system__accent">{titleAccent}</em>
       </h1>
 
       <p class="hero-system__description">{description}</p>
@@ -119,6 +117,14 @@ const StatusIcon = doc.statusIcon
 
 <style>
   /* ---------- Hero shell: warm paper with soft orange / blue light ---------- */
+  /* Title on one line where there is room */
+  @media (min-width: 1200px) {
+    .legal-hero :global(.hero-system__title) {
+      max-width: none;
+      white-space: nowrap;
+    }
+  }
+
   .legal-hero {
     position: relative;
     overflow: hidden;

@@ -1,7 +1,9 @@
 // Technology stack, grouped as in the approved Company content (design
-// system, November 2026). Show it as Badges by category, never as vendor
-// logos copied from other sites. `about` is a one-line description of
-// where the group sits in a product.
+// system, November 2026). In lists and filters, show it as Badges by
+// category. Approved exception: the Careers hero shows the original logos
+// of technologies we use (React, MongoDB, Python, AWS, PHP), taken from
+// Devicon (MIT licence) in public/assets/tech-logos/. `about` is a one-line
+// description of where the group sits in a product.
 export const techStack = [
   {
     group: 'Front end',

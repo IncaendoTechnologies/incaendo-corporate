@@ -150,45 +150,6 @@ const tone = tones[index % tones.length]
     line-height: 1.45;
   }
 
-  .team-profile .team-profile-description {
-    margin: 0.55rem 0.25rem 0.2rem;
-    color: var(--color-body);
-    font-size: 0.8rem;
-    line-height: 1.55;
-  }
-
-  .team-profile-linkedin {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.1rem;
-    height: 2.1rem;
-    flex: 0 0 auto;
-    border-radius: var(--radius-md);
-    background: transparent;
-    transition:
-      transform 200ms ease,
-      opacity 200ms ease;
-  }
-
-  .team-profile-linkedin svg {
-    width: 1.65rem;
-    height: 1.65rem;
-    display: block;
-    border-radius: var(--radius-sm);
-    transition:
-      transform 180ms ease,
-      filter 180ms ease;
-  }
-
-  .team-profile-linkedin:hover {
-    transform: translateY(-2px);
-  }
-
-  .team-profile-linkedin:hover svg {
-    filter: drop-shadow(0 3px 6px rgba(10, 102, 194, 0.4));
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .team-profile {
       transition: none;

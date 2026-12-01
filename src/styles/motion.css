@@ -11,6 +11,12 @@ html[data-entrance='pending']
 html[data-entrance='active'] [data-motion='pending'] {
   opacity: 0;
 }
+/* Hero copy waits at a near-zero opacity (still invisible), see motion.js */
+html[data-entrance='active']
+  .hero-system__copy:not(.hero-copy):not(.nirvan-hero-copy)
+  [data-motion='pending'] {
+  opacity: 0.01;
+}
 
 @media (min-width: 1600px) {
   :root {

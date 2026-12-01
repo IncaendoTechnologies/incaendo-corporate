@@ -386,14 +386,6 @@ const workflowSteps = [
   .ai-workflow-heading-break {
     display: none;
   }
-  .desktop-only {
-    display: block;
-  }
-  @media (max-width: 640px) {
-    .desktop-only {
-      display: none;
-    }
-  }
   @media (min-width: 680px) {
     .ai-workflow-heading-break {
       display: inline;
@@ -747,7 +739,6 @@ const workflowSteps = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bridge-dot,
     .ai-overview-card {
       animation: none !important;
       transform: none !important;
@@ -772,23 +763,6 @@ const workflowSteps = [
     border: 0;
     opacity: 0;
     pointer-events: none;
-  }
-  .ai-workflow-steps {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 0.3rem;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-  .ai-workflow-legend {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
   .ai-workflow-step {
     position: relative;
@@ -817,48 +791,6 @@ const workflowSteps = [
     height: 1px;
     opacity: 0;
   }
-  .ai-step-number {
-    display: grid;
-    width: 36px;
-    height: 36px;
-    place-items: center;
-    border: 1px solid rgb(15 33 54 / 12%);
-    border-radius: var(--radius-lg);
-    background: #fff;
-    color: var(--color-body);
-    font-size: 0.78rem;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    transition:
-      color 200ms ease,
-      background 200ms ease,
-      border-color 200ms ease;
-  }
-  .ai-step-copy {
-    display: grid;
-    gap: 0.2rem;
-    min-width: 0;
-  }
-  .ai-step-copy strong {
-    color: var(--color-ink);
-    font-size: 1.02rem;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-  .ai-step-copy small {
-    color: var(--color-body);
-    font-size: 0.87rem;
-    line-height: 1.45;
-  }
-  .ai-step-arrow {
-    align-self: start;
-    margin-top: 0.2rem;
-    color: #a8afb7;
-    font-size: 0.9rem;
-    transition:
-      color 200ms ease,
-      transform 200ms ease;
-  }
   .ai-workflow-step:has(input:checked) {
     border-color: rgb(194 76 18 / 24%);
     background: #fff;
@@ -873,15 +805,6 @@ const workflowSteps = [
     border-radius: 999px;
     background: var(--color-orange);
     content: '';
-  }
-  .ai-workflow-step:has(input:checked) .ai-step-number {
-    border-color: transparent;
-    background: var(--color-orange);
-    color: #fff;
-  }
-  .ai-workflow-step:has(input:checked) .ai-step-arrow {
-    color: var(--color-orange-text);
-    transform: translate(1px, -1px);
   }
   .ai-workflow-step:has(input:focus-visible) {
     outline: 2px solid var(--color-focus);
@@ -1161,39 +1084,18 @@ const workflowSteps = [
       gap: 0.65rem;
       padding: 0.85rem 0.75rem;
     }
-    .ai-step-number {
-      width: 34px;
-      height: 34px;
-      border-radius: var(--radius-md);
-    }
-    .ai-step-copy strong {
-      font-size: 0.95rem;
-    }
-    .ai-step-copy small {
-      font-size: 0.82rem;
-    }
-    .ai-step-arrow {
-      display: none;
-    }
     .ai-workflow-demo {
       padding: 1rem;
     }
   }
 
   @media (max-width: 560px) {
-    .ai-workflow-steps {
-      grid-template-columns: 1fr;
-    }
     .ai-workflow-step {
       grid-template-columns: 34px minmax(0, 1fr) 16px;
       align-items: center;
     }
     .ai-workflow-step:last-child {
       grid-column: auto;
-    }
-    .ai-step-arrow {
-      display: block;
-      margin-top: 0;
     }
   }
 

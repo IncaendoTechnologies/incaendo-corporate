@@ -1,0 +1,797 @@
+---
+/**
+ * Careers hero visual: a developer's desk, drawn in code.
+ *
+ * A tilted laptop on a soft platform shows a code editor whose lines type
+ * themselves in a loop (real, readable code). Around it float technology
+ * logo tiles, a plant, a stack of books and an Incaendo coffee mug. Loops pause off screen and with reduced motion.
+ *
+ * Technology logos: Devicon (MIT licence), public/assets/tech-logos/.
+ */
+
+const techTiles = [
+  { name: 'React', src: '/assets/tech-logos/react.svg', slot: 'a' },
+  { name: 'MongoDB', src: '/assets/tech-logos/mongodb.svg', slot: 'b' },
+  { name: 'Python', src: '/assets/tech-logos/python.svg', slot: 'c' },
+  { name: 'AWS', src: '/assets/tech-logos/aws.svg', slot: 'd' },
+  { name: 'PHP', src: '/assets/tech-logos/php.svg', slot: 'e' },
+]
+
+// Editor lines: indent level and [text, token] parts. Tokens: k keyword, s string,
+// f function, c comment, p punctuation, v plain.
+const code: { indent: number; parts: [string, string][] }[] = [
+  { indent: 0, parts: [['// careers.js', 'c']] },
+  {
+    indent: 0,
+    parts: [
+      ['import', 'k'],
+      [' { team } ', 'v'],
+      ['from', 'k'],
+      [" '@incaendo'", 's'],
+    ],
+  },
+  { indent: 0, parts: [] },
+  {
+    indent: 0,
+    parts: [
+      ['const', 'k'],
+      [' project ', 'v'],
+      ['= {', 'p'],
+    ],
+  },
+  {
+    indent: 1,
+    parts: [
+      ['stack: ', 'v'],
+      ["['React', 'Node.js', 'AWS']", 's'],
+      [',', 'p'],
+    ],
+  },
+  {
+    indent: 1,
+    parts: [
+      ['team: ', 'v'],
+      ["'good people'", 's'],
+      [',', 'p'],
+    ],
+  },
+  {
+    indent: 1,
+    parts: [
+      ['work: ', 'v'],
+      ["'thoughtful'", 's'],
+      [',', 'p'],
+    ],
+  },
+  { indent: 0, parts: [['}', 'p']] },
+  { indent: 0, parts: [] },
+  {
+    indent: 0,
+    parts: [
+      ['team', 'v'],
+      ['.build', 'f'],
+      ['(project)', 'p'],
+      ['.ship', 'f'],
+      ['()', 'p'],
+    ],
+  },
+]
+
+const files = ['src', 'app.tsx', 'api.js', 'careers.js', 'deploy.yml']
+---
+
+<div class="careers-desk" data-careers-desk aria-hidden="true">
+  <div class="cd-stage">
+    <span class="cd-backdrop"></span>
+    <span class="cd-glow"></span>
+    <span class="cd-platform"></span>
+
+    <!-- Technology logo tiles -->
+    {techTiles.map((tile, index) => (
+      <span class={`cd-tech cd-tech-${tile.slot}`} style={`--i: ${index}`}>
+        <img src={tile.src} alt="" width="64" height="64" loading="lazy" />
+      </span>
+    ))}
+
+    <!-- Plant -->
+    <svg class="cd-plant" viewBox="0 0 80 100">
+      <defs>
+        <linearGradient id="cd-pot" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#efe7e1"></stop>
+          <stop offset="0.55" stop-color="#ffffff"></stop>
+          <stop offset="1" stop-color="#e3d8cf"></stop>
+        </linearGradient>
+        <linearGradient id="cd-leaf" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#2f8f46"></stop>
+          <stop offset="1" stop-color="#86cf5f"></stop>
+        </linearGradient>
+      </defs>
+      <g class="cd-leaves">
+        <path
+          d="M40 60C28 50 13 46 3 49c7 10 22 15 37 11z"
+          fill="url(#cd-leaf)"
+        ></path>
+        <path
+          d="M40 60C52 47 68 42 78 45c-6 11-22 17-38 15z"
+          fill="url(#cd-leaf)"
+        ></path>
+        <path
+          d="M40 60C33 42 35 21 44 6c7 17 5 38-4 54z"
+          fill="url(#cd-leaf)"
+        ></path>
+        <path
+          d="M40 60c-10-12-14-29-9-44 10 13 13 30 9 44z"
+          fill="#3a9a4f"
+        ></path>
+        <path
+          d="M40 60c9-14 19-25 32-29-3 14-16 25-32 29z"
+          fill="#4fae52"
+        ></path>
+      </g>
+      <path
+        d="M21 58h38l-4 32a6 6 0 0 1-6 5H31a6 6 0 0 1-6-5z"
+        fill="url(#cd-pot)"
+      ></path>
+      <ellipse cx="40" cy="58" rx="19" ry="3.4" fill="#dcd0c6"></ellipse>
+    </svg>
+
+    <!-- Books -->
+    <span class="cd-books">
+      <i class="cd-book cd-book-top"></i>
+      <i class="cd-book cd-book-bottom"></i>
+    </span>
+
+    <!-- Laptop -->
+    <div class="cd-laptop">
+      <div class="cd-screen">
+        <div class="cd-editor">
+          <span class="cd-titlebar">
+            <i></i>
+            <i></i>
+            <i></i>
+            <b>careers.js — incaendo</b>
+          </span>
+          <span class="cd-files">
+            {files.map((file) => (
+              <span class:list={[file === 'careers.js' && 'is-open']}>
+                {file}
+              </span>
+            ))}
+          </span>
+          <span class="cd-code">
+            {code.map(({ indent, parts }, row) => (
+              <span
+                class="cd-line"
+                style={`--row: ${row}; --indent: ${indent}`}
+              >
+                <span class="cd-ln">{row + 1}</span>
+                <span class="cd-text">
+                  {parts.map(([text, token]) => (
+                    <span class={`t-${token}`}>{text}</span>
+                  ))}
+                </span>
+              </span>
+            ))}
+          </span>
+          <span class="cd-status">
+            <span>● main</span>
+            <span class="cd-pass">✓ Build passing</span>
+          </span>
+        </div>
+      </div>
+      <div class="cd-base"></div>
+    </div>
+
+    <!-- Mug -->
+    <span class="cd-mug">
+      <span class="cd-steam">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+      <svg class="cd-mug-svg" viewBox="0 0 120 112">
+        <defs>
+          <linearGradient id="cd-mug-side" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#d9d2cc"></stop>
+            <stop offset="0.18" stop-color="#f4efeb"></stop>
+            <stop offset="0.42" stop-color="#ffffff"></stop>
+            <stop offset="0.78" stop-color="#ece5df"></stop>
+            <stop offset="1" stop-color="#cfc6bf"></stop>
+          </linearGradient>
+          <linearGradient id="cd-mug-handle" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6f1ed"></stop>
+            <stop offset="1" stop-color="#cdc4bd"></stop>
+          </linearGradient>
+          <radialGradient id="cd-coffee" cx="0.42" cy="0.4" r="0.7">
+            <stop offset="0" stop-color="#9a5a32"></stop>
+            <stop offset="0.55" stop-color="#6b3a1f"></stop>
+            <stop offset="1" stop-color="#3d2010"></stop>
+          </radialGradient>
+        </defs>
+        <!-- shadow on the desk -->
+        <ellipse
+          cx="54"
+          cy="104"
+          rx="44"
+          ry="6"
+          fill="rgb(15 33 54 / 18%)"
+        ></ellipse>
+        <!-- handle -->
+        <path
+          d="M90 34c16 0 24 9 24 21s-8 22-24 22"
+          fill="none"
+          stroke="url(#cd-mug-handle)"
+          stroke-width="9"
+          stroke-linecap="round"
+        ></path>
+        <path
+          d="M90 38c12 0 19 7 19 17s-7 18-19 18"
+          fill="none"
+          stroke="rgb(15 33 54 / 10%)"
+          stroke-width="1.5"
+        ></path>
+        <!-- body -->
+        <path
+          d="M14 22v66c0 8 16 14 40 14s40-6 40-14V22z"
+          fill="url(#cd-mug-side)"
+        ></path>
+        <!-- rim and coffee -->
+        <ellipse cx="54" cy="22" rx="40" ry="11" fill="#f7f3f0"></ellipse>
+        <ellipse
+          cx="54"
+          cy="22.6"
+          rx="35"
+          ry="8.4"
+          fill="url(#cd-coffee)"
+        ></ellipse>
+        <ellipse
+          cx="47"
+          cy="20.4"
+          rx="12"
+          ry="2.6"
+          fill="rgb(255 220 180 / 30%)"
+        ></ellipse>
+        <!-- iN mark, slightly narrowed so it sits on the curve -->
+        <svg x="33" y="44" width="42" height="37" viewBox="0 0 760 668">
+          <path d="M40 153h137v145H40z" fill="#145aa8"></path>
+          <path d="M45 393 177 306v319H45z" fill="#145aa8"></path>
+          <path d="M212 230 305 300v325h-93z" fill="#145aa8"></path>
+          <path
+            d="M212 48 615 492V42h105v583H612L212 178z"
+            fill="#145aa8"
+          ></path>
+          <circle cx="107" cy="92" r="51" fill="#ee5d10"></circle>
+        </svg>
+      </svg>
+    </span>
+  </div>
+</div>
+
+<script>
+  // Loops run only while the visual is on screen.
+  document
+    .querySelectorAll<HTMLElement>('[data-careers-desk]')
+    .forEach((desk) => {
+      if (!('IntersectionObserver' in window)) return
+      new IntersectionObserver(([entry]) => {
+        desk.toggleAttribute('data-paused', !entry.isIntersecting)
+      }).observe(desk)
+    })
+</script>
+
+<style>
+  .careers-desk {
+    position: relative;
+    width: 100%;
+    container-type: inline-size;
+  }
+  .cd-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 640 / 500;
+    isolation: isolate;
+  }
+  [data-paused] .cd-stage *,
+  [data-paused] .cd-stage *::before,
+  [data-paused] .cd-stage *::after {
+    animation-play-state: paused !important;
+  }
+
+  /* Soft panel and warm glow behind the desk */
+  .cd-backdrop {
+    position: absolute;
+    z-index: -2;
+    top: 8%;
+    right: 0;
+    bottom: 20%;
+    left: 14%;
+    /* Brand blue to navy panel with a faint dot grid and an orange glow,
+       so the white tiles and the desk stand out */
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 6cqi;
+    background:
+      radial-gradient(
+        60% 55% at 85% 12%,
+        rgb(238 93 16 / 30%),
+        transparent 70%
+      ),
+      radial-gradient(rgb(255 255 255 / 10%) 1px, transparent 1.4px) 0 0 /
+        2.6cqi 2.6cqi,
+      linear-gradient(155deg, #1b62b5 0%, #12396b 55%, #0f2136 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 18%),
+      0 40px 70px -40px rgb(15 33 54 / 60%);
+    transform: perspective(1400px) rotateY(-10deg);
+    animation: cd-fade 900ms ease 150ms both;
+  }
+  .cd-glow {
+    position: absolute;
+    z-index: -3;
+    top: -6%;
+    right: -8%;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgb(238 93 16 / 22%),
+      rgb(238 93 16 / 6%) 45%,
+      transparent 68%
+    );
+    animation: cd-breathe 8s ease-in-out infinite alternate;
+  }
+
+  /* Desk platform: a white slab with a visible edge */
+  .cd-platform {
+    position: absolute;
+    z-index: 0;
+    top: 63%;
+    left: 12%;
+    width: 86%;
+    height: 24%;
+    border-radius: 4cqi;
+    background: linear-gradient(180deg, #fffaf6, #f9e9dd);
+    box-shadow:
+      0 2.6cqi 0 #ecd6c6,
+      0 2.9cqi 0 #dfc4b0,
+      0 7cqi 60px -10px rgb(15 33 54 / 35%);
+    transform: perspective(900px) rotateX(58deg) rotateZ(-5deg);
+    animation: cd-fade 900ms ease 250ms both;
+  }
+
+  /* Laptop */
+  .cd-laptop {
+    --tilt: perspective(1300px) rotateY(-20deg) rotateX(7deg) rotateZ(-2deg);
+    position: absolute;
+    z-index: 2;
+    top: 21%;
+    left: 25%;
+    width: 56%;
+    filter: drop-shadow(0 24px 26px rgb(15 33 54 / 24%));
+    transform: var(--tilt);
+    animation:
+      cd-rise 800ms var(--ease-out) 300ms both,
+      cd-laptop-float 9s ease-in-out 1.1s infinite;
+  }
+  /* Silver frame around a black bezel, so the screen separates from
+     the navy panel behind it */
+  .cd-screen {
+    padding: 2%;
+    border: 0.5cqi solid #d4dae1;
+    border-radius: 2.6cqi 2.6cqi 0.8cqi 0.8cqi;
+    background: linear-gradient(145deg, #2a3443, #0b111b 75%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 25%),
+      0 0 0 1px rgb(15 33 54 / 18%);
+  }
+  .cd-editor {
+    position: relative;
+    display: grid;
+    aspect-ratio: 1.6;
+    grid-template-columns: 27% minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+    border-radius: 1cqi;
+    background: #131d2c;
+    color: #cfd8e3;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: clamp(5px, 1.28cqi, 9.5px);
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    backface-visibility: hidden;
+  }
+  .cd-titlebar {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 0.7cqi;
+    padding: 1.2cqi 1.5cqi;
+    border-bottom: 1px solid rgb(255 255 255 / 7%);
+    background: #0f1724;
+  }
+  .cd-titlebar i {
+    width: 1cqi;
+    height: 1cqi;
+    border-radius: 50%;
+    background: #ef6a5a;
+  }
+  .cd-titlebar i:nth-child(2) {
+    background: #f2b84b;
+  }
+  .cd-titlebar i:nth-child(3) {
+    background: #4cc38a;
+  }
+  .cd-titlebar b {
+    margin-left: auto;
+    margin-right: auto;
+    color: rgb(255 255 255 / 45%);
+    font-weight: 500;
+  }
+  .cd-files {
+    display: grid;
+    align-content: start;
+    gap: 1.25cqi;
+    padding: 1.8cqi 1.4cqi;
+    border-right: 1px solid rgb(255 255 255 / 7%);
+    background: #0f1825;
+    color: rgb(255 255 255 / 50%);
+  }
+  .cd-files span {
+    overflow: hidden;
+    padding: 0.4cqi 0.6cqi;
+    border-radius: 0.5cqi;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cd-files span:not(:first-child) {
+    padding-left: 1.2cqi;
+  }
+  .cd-files .is-open {
+    background: rgb(238 93 16 / 18%);
+    color: #ffb48a;
+  }
+
+  /* Code: lines type in one after another, hold, clear and repeat */
+  .cd-code {
+    display: grid;
+    align-content: start;
+    gap: 1.05cqi;
+    padding: 1.8cqi 1.6cqi;
+  }
+  .cd-line {
+    display: flex;
+    gap: 1.4cqi;
+    white-space: pre;
+  }
+  .cd-ln {
+    width: 1.6cqi;
+    color: rgb(255 255 255 / 25%);
+    text-align: right;
+  }
+  .cd-text {
+    padding-left: calc(var(--indent) * 2.4cqi);
+    clip-path: inset(0 100% 0 0);
+    animation: cd-type 12s steps(18, end) calc(1.2s + var(--row) * 0.4s)
+      infinite both;
+  }
+  .t-k {
+    color: #ff9a5c;
+  }
+  .t-s {
+    color: #9ad48c;
+  }
+  .t-f {
+    color: #6cb6ff;
+  }
+  .t-c {
+    color: rgb(255 255 255 / 38%);
+    font-style: italic;
+  }
+  .t-p {
+    color: rgb(255 255 255 / 70%);
+  }
+  .t-v {
+    color: #e6edf5;
+  }
+  .cd-status {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    padding: 0.9cqi 1.5cqi;
+    background: #0c1420;
+    color: rgb(255 255 255 / 45%);
+  }
+  .cd-pass {
+    color: #6fd39a;
+    animation: cd-pass 12s ease infinite both;
+  }
+  .cd-base {
+    height: 3.2cqi;
+    margin-inline: -5%;
+    clip-path: polygon(4% 0, 96% 0, 100% 72%, 92% 100%, 8% 100%, 0 72%);
+    background: linear-gradient(180deg, #e8ecf0, #bcc5ce 60%, #f1f3f6);
+  }
+
+  /* Technology logo tiles: clean app-icon style. White tile, hairline
+     border, top sheen, layered neutral shadow and a faint brand-tinted
+     glow underneath. Logos are optically balanced: round marks smaller,
+     wide wordmarks larger. */
+  .cd-tech {
+    /* Brand orange glow and border tint on every tile */
+    --glow: 238 93 16;
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    width: 14.5%;
+    aspect-ratio: 1;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid rgb(var(--glow) / 30%);
+    border-radius: 22%;
+    background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 0 0 2px rgb(var(--glow) / 6%),
+      0 1px 2px rgb(15 33 54 / 6%),
+      0 14px 24px -8px rgb(15 33 54 / 22%),
+      0 30px 46px -16px rgb(var(--glow) / 55%),
+      0 0 3.6cqi 0.6cqi rgb(var(--glow) / 30%);
+    animation:
+      cd-pop 700ms var(--ease-out) calc(500ms + var(--i) * 140ms) both,
+      cd-float 7s ease-in-out calc(var(--i) * -1.4s) infinite alternate;
+  }
+  /* Glossy top sheen */
+  .cd-tech::after {
+    position: absolute;
+    inset: 0 0 50%;
+    background: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 70%),
+      rgb(255 255 255 / 0%)
+    );
+    content: '';
+    pointer-events: none;
+  }
+  .cd-tech img {
+    position: relative;
+    z-index: 1;
+    width: 50%;
+    height: auto;
+  }
+  .cd-tech-a {
+    top: 5%;
+    left: 15%;
+    rotate: -3deg;
+  }
+  .cd-tech-a img {
+    animation: cd-spin 18s linear infinite;
+  }
+  .cd-tech-b {
+    top: 0;
+    left: 46%;
+    rotate: 2deg;
+  }
+  .cd-tech-c {
+    top: 2.5%;
+    right: 1%;
+    rotate: 3deg;
+  }
+  .cd-tech-d {
+    top: 38%;
+    right: 0;
+    rotate: -2deg;
+  }
+  .cd-tech-e {
+    top: 71%;
+    right: 1%;
+    rotate: 2deg;
+  }
+  /* Wide wordmarks */
+  .cd-tech-d img {
+    width: 64%;
+  }
+  .cd-tech-e img {
+    width: 68%;
+  }
+
+  /* Plant */
+  .cd-plant {
+    position: absolute;
+    z-index: 2;
+    top: 44%;
+    left: 1%;
+    width: 15%;
+    overflow: visible;
+    filter: drop-shadow(0 12px 12px rgb(15 33 54 / 16%));
+    animation: cd-pop 700ms var(--ease-out) 800ms both;
+  }
+  .cd-leaves {
+    transform-box: view-box;
+    transform-origin: 40px 60px;
+    animation: cd-sway 6s ease-in-out infinite alternate;
+  }
+
+  /* Books */
+  .cd-books {
+    position: absolute;
+    z-index: 4;
+    top: 74%;
+    left: 1%;
+    display: grid;
+    width: 30%;
+    gap: 0.3cqi;
+    rotate: -7deg;
+    animation: cd-pop 700ms var(--ease-out) 900ms both;
+  }
+  .cd-book {
+    display: block;
+    height: 4cqi;
+    border: 1px solid #ead8ca;
+    border-radius: 1cqi;
+    box-shadow: 0 12px 18px -12px rgb(15 33 54 / 40%);
+  }
+  .cd-book-top {
+    width: 86%;
+    margin-left: 7%;
+    background: linear-gradient(180deg, #ff9550 0 58%, #fff7f1 58% 100%);
+  }
+  .cd-book-bottom {
+    background: linear-gradient(180deg, #fffaf6 0 32%, #ee5d10 32% 100%);
+  }
+
+  /* Mug with rising steam */
+  .cd-mug {
+    position: absolute;
+    z-index: 4;
+    top: 56%;
+    left: 14%;
+    width: 15%;
+    animation: cd-pop 700ms var(--ease-out) 1s both;
+  }
+  .cd-mug-svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 10px 12px rgb(15 33 54 / 14%));
+  }
+  .cd-steam {
+    position: absolute;
+    bottom: 86%;
+    left: 30%;
+    display: flex;
+    gap: 1.1cqi;
+  }
+  .cd-steam i {
+    width: 1.2cqi;
+    height: 7cqi;
+    border-radius: 50%;
+    background: linear-gradient(180deg, transparent, rgb(190 170 155 / 45%));
+    filter: blur(1.5px);
+    animation: cd-steam 3.4s ease-in-out infinite;
+  }
+  .cd-steam i:nth-child(2) {
+    animation-delay: -1.1s;
+  }
+  .cd-steam i:nth-child(3) {
+    animation-delay: -2.2s;
+  }
+
+  @keyframes cd-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes cd-rise {
+    from {
+      opacity: 0;
+      transform: var(--tilt) translateY(18px);
+    }
+  }
+  @keyframes cd-pop {
+    from {
+      opacity: 0;
+      scale: 0.85;
+    }
+  }
+  @keyframes cd-float {
+    to {
+      translate: 0 -8px;
+    }
+  }
+  @keyframes cd-laptop-float {
+    0%,
+    100% {
+      transform: var(--tilt);
+    }
+    50% {
+      transform: var(--tilt) translateY(-4px);
+    }
+  }
+  @keyframes cd-breathe {
+    to {
+      opacity: 0.75;
+      scale: 1.06;
+    }
+  }
+  @keyframes cd-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes cd-sway {
+    from {
+      transform: rotate(-2.5deg);
+    }
+    to {
+      transform: rotate(2.5deg);
+    }
+  }
+  @keyframes cd-type {
+    0% {
+      clip-path: inset(0 100% 0 0);
+    }
+    10%,
+    86% {
+      clip-path: inset(0 0 0 0);
+    }
+    95%,
+    100% {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+  /* "Build passing" appears once the last line is typed */
+  @keyframes cd-pass {
+    0%,
+    48% {
+      opacity: 0;
+    }
+    54%,
+    86% {
+      opacity: 1;
+    }
+    95%,
+    100% {
+      opacity: 0;
+    }
+  }
+  /* Steam drifts up with a slight sideways sway */
+  @keyframes cd-steam {
+    0% {
+      opacity: 0;
+      translate: 0 8px;
+      scale: 0.8 0.7;
+    }
+    35% {
+      opacity: 1;
+      translate: 3px -2px;
+    }
+    70% {
+      translate: -3px -10px;
+    }
+    100% {
+      opacity: 0;
+      translate: 2px -18px;
+      scale: 1.3 1.1;
+    }
+  }
+
+  /* Hold the entrance while the first-visit brand intro covers the page */
+  :global(:root[data-brand-intro='playing']) .cd-stage *,
+  :global(:root[data-brand-intro='playing']) .cd-stage *::before {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cd-stage *,
+    .cd-stage *::before,
+    .cd-stage *::after {
+      animation: none !important;
+    }
+    .cd-text {
+      clip-path: none;
+    }
+    .cd-laptop {
+      transform: var(--tilt);
+    }
+  }
+</style>

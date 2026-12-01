@@ -1,13 +1,11 @@
 ---
-import ReviewNotice from './ReviewNotice.astro'
-
 const listingIncludes = [
   'Role and responsibilities',
   'Location and work model',
   'How to apply and who to contact',
   'How applicant information is handled',
 ]
-import TechStack from './TechStack.astro'
+import CareersHeroDesk from './CareersHeroDesk.astro'
 import HeroHighlights from './HeroHighlights.astro'
 import { Code2, Compass, MapPin } from 'lucide-react'
 ---
@@ -65,29 +63,7 @@ import { Code2, Compass, MapPin } from 'lucide-react'
       class="careers-hero-visual hero-system__visual reveal"
       data-reveal-role="stage"
     >
-      <div class="careers-stack">
-        <div class="careers-stack-bar" aria-hidden="true">
-          <span class="careers-stack-dots">
-            <i></i>
-            <i></i>
-            <i></i>
-          </span>
-          <span class="careers-stack-title">incaendo / tech-stack</span>
-          <span class="careers-stack-live">
-            <span class="careers-stack-live-dot"></span>
-            Always evolving
-          </span>
-        </div>
-
-        <TechStack class="careers-stack-list" />
-
-        <p class="careers-stack-note">
-          <span aria-hidden="true">+</span> and the tools each project needs
-        </p>
-      </div>
-      <span class="careers-hero-index" aria-hidden="true">
-        INCAENDO / CAREERS
-      </span>
+      <CareersHeroDesk />
     </div>
   </div>
 </section>
@@ -124,16 +100,14 @@ import { Code2, Compass, MapPin } from 'lucide-react'
         </ul>
       </div>
     </div>
-    <ReviewNotice title="Careers information to confirm">
-      Add current openings, location and work model, hiring contact, and a clear
-      applicant privacy process before inviting applications.
-    </ReviewNotice>
   </div>
 </section>
 
 <style>
   /* Hero */
+  /* The desk visual takes the wider column, as on the other heroes */
   .careers-hero {
+    --hero-feature-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
   }
 
   .careers-hero::after {
@@ -143,120 +117,6 @@ import { Code2, Compass, MapPin } from 'lucide-react'
   .careers-hero-visual {
     position: relative;
     min-width: 0;
-    padding-bottom: 2.4rem;
-  }
-
-  .careers-hero-index {
-    position: absolute;
-    right: 0.1rem;
-    bottom: 0.8rem;
-    color: var(--color-muted);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-  }
-
-  /* Tech stack board */
-  .careers-stack :global(.careers-stack-list) {
-    padding: var(--space-5);
-  }
-
-  .careers-stack {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgb(15 33 54 / 10%);
-    border-radius: var(--radius-large);
-    background:
-      radial-gradient(ellipse at 85% 0%, rgb(232 93 38 / 10%), transparent 45%),
-      linear-gradient(145deg, #fffdfb 0%, #f6f1eb 100%);
-    box-shadow: 0 24px 60px rgb(15 33 54 / 11%);
-  }
-
-  .careers-stack-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 0.85rem 1.1rem;
-    border-bottom: 1px solid rgb(15 33 54 / 8%);
-    background: rgb(255 255 255 / 70%);
-  }
-
-  .careers-stack-dots {
-    display: flex;
-    gap: 0.35rem;
-  }
-
-  .careers-stack-dots i {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #f0a07a;
-  }
-
-  .careers-stack-dots i:nth-child(2) {
-    background: #f5c86b;
-  }
-
-  .careers-stack-dots i:nth-child(3) {
-    background: #8fc79a;
-  }
-
-  .careers-stack-title {
-    flex: 1;
-    color: #7a8492;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-  }
-
-  .careers-stack-live {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.25rem 0.65rem;
-    border: 1px solid rgb(194 76 18 / 24%);
-    border-radius: 999px;
-    background: #fff6f0;
-    color: var(--color-orange-text);
-    font-size: 0.75rem;
-    font-weight: 700;
-  }
-
-  .careers-stack-live-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #ee5d10;
-    animation: careers-blink 1.6s ease-in-out infinite;
-  }
-
-  @keyframes careers-blink {
-    50% {
-      opacity: 0.25;
-    }
-  }
-
-  .careers-stack-note {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0.9rem 1rem 1.2rem;
-    color: #7a8492;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-  }
-
-  .careers-stack-note span {
-    display: inline-grid;
-    place-items: center;
-    width: 1.3rem;
-    height: 1.3rem;
-    border-radius: 50%;
-    background: #ee5d10;
-    color: #fff;
-    font-family: inherit;
-    font-weight: 700;
   }
 
   /* Openings status */
@@ -375,10 +235,6 @@ import { Code2, Compass, MapPin } from 'lucide-react'
     letter-spacing: 0.08em;
   }
 
-  .careers-openings :global(.review-notice) {
-    margin-top: 1.25rem;
-  }
-
   /* Responsive */
   @media (max-width: 899px) {
     .careers-openings-card {
@@ -393,24 +249,7 @@ import { Code2, Compass, MapPin } from 'lucide-react'
     }
   }
 
-  @media (max-width: 600px) {
-    .careers-hero-visual {
-      padding-bottom: 1.7rem;
-    }
-
-    .careers-hero-index {
-      right: 0;
-      bottom: 0.45rem;
-      font-size: 0.75rem;
-    }
-
-    .careers-stack-live {
-      display: none;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .careers-stack-live-dot,
     .careers-status-dot::after {
       animation: none !important;
     }

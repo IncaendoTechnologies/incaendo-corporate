@@ -62,7 +62,8 @@ export function articleSeo(article) {
   const image = article.image?.src
 
   return {
-    title: `${article.title} | Incaendo`,
+    // A shorter `seoTitle` keeps long article titles readable in search
+    title: `${article.seoTitle ?? article.title} | Incaendo`,
     description: article.excerpt,
     canonicalPath,
     noindex: draft,

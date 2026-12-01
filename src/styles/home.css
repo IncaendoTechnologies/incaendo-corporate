@@ -294,6 +294,7 @@
 /* Keep the service-card accent visible at rest; hover adds only a gentle lift. */
 .section-services .service-card-featured.card--role-effect {
   border-color: rgb(194 76 18 / 28%);
+  background-color: color-mix(in srgb, var(--orange-soft) 55%, var(--surface));
 }
 
 .section-services .service-card-featured.card--role-effect::before {
@@ -331,7 +332,7 @@
 
 .section-services .service-card-featured.card--role-effect:hover,
 .section-services .service-card-featured.card--role-effect:focus-within {
-  background-color: var(--orange-soft);
+  background-color: color-mix(in srgb, var(--orange-soft) 55%, var(--surface));
   border-color: rgb(194 76 18 / 48%);
   box-shadow:
     var(--shadow-2),

@@ -52,41 +52,6 @@ const stats = [
       <!-- Soft platform the devices stand on -->
       <span class="home-platform" aria-hidden="true"></span>
 
-      <!-- Floating glass tiles behind the devices -->
-      <div class="home-glass-tiles" aria-hidden="true">
-        <span class="home-glass-tile is-code tone-teal" style="--t: 0">
-          <svg viewBox="0 0 24 24">
-            <rect x="3" y="4.5" width="18" height="15" rx="3" class="duo" />
-            <path d="m7.5 10 2.75 2.25L7.5 14.5M12.5 15h4" />
-          </svg>
-        </span>
-        <span class="home-glass-tile is-cloud tone-blue" style="--t: 1">
-          <svg viewBox="0 0 24 24">
-            <path d="M6.5 7.7v8.6M17.5 10.2v.8a4.5 4.5 0 0 1-4.5 4.5H8.6" />
-            <circle cx="6.5" cy="5.5" r="2.2" class="duo" />
-            <circle cx="6.5" cy="18.5" r="2.2" class="duo" />
-            <circle cx="17.5" cy="8" r="2.2" class="solid" />
-          </svg>
-        </span>
-        <span class="home-glass-tile is-chart tone-gold" style="--t: 3">
-          <svg viewBox="0 0 24 24">
-            <path d="M7.6 7.6 10.4 10.4M16.4 7.6l-2.8 2.8M7.6 16.4l2.8-2.8M16.4 16.4l-2.8-2.8M8 6h8M6 8v8" />
-            <circle cx="6" cy="6" r="2.1" class="duo" />
-            <circle cx="18" cy="6" r="2.1" class="duo" />
-            <circle cx="6" cy="18" r="2.1" class="duo" />
-            <circle cx="18" cy="18" r="2.1" class="duo" />
-            <circle cx="12" cy="12" r="2.4" class="solid" />
-          </svg>
-        </span>
-        <span class="home-glass-tile is-gear tone-orange" style="--t: 4">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" class="duo" />
-            <path d="M12 9.6V6M14.1 13.2l3.1 1.8M9.9 13.2l-3.1 1.8" />
-            <circle cx="12" cy="12" r="2.4" class="solid" />
-          </svg>
-        </span>
-      </div>
-
       <!-- Laptop Mockup -->
       <figure class="home-laptop">
         <div class="home-laptop-screen">
@@ -477,26 +442,25 @@ const stats = [
     inset: 4% 3% 6%;
     z-index: -1;
     border-radius: 46%;
+    /* Soft orange light behind the devices */
     background:
+      radial-gradient(circle at 62% 42%, rgb(238 93 16 / 34%), transparent 50%),
       radial-gradient(
-        circle at 74% 36%,
-        rgb(248 221 209 / 36%),
-        transparent 48%
+        circle at 82% 30%,
+        rgb(248 180 140 / 55%),
+        transparent 46%
       ),
       radial-gradient(
-        circle at 32% 64%,
-        rgb(225 237 249 / 24%),
-        transparent 52%
-      ),
-      radial-gradient(
-        circle at 50% 50%,
-        rgb(255 255 255 / 85%),
-        transparent 60%
+        circle at 50% 55%,
+        rgb(253 237 227 / 90%),
+        transparent 64%
       );
     content: '';
     pointer-events: none;
-    filter: blur(24px);
-    animation: home-glow-arrive 800ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+    filter: blur(22px);
+    animation:
+      home-glow-arrive 800ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both,
+      home-glow-breathe 8s ease-in-out 1s infinite alternate;
   }
 
   .home-visual-scene {
@@ -522,99 +486,6 @@ const stats = [
     );
     box-shadow: 0 30px 50px -30px rgb(194 76 18 / 22%);
     animation: home-glow-arrive 900ms ease 250ms both;
-  }
-
-  /* Glass tiles: light orange glass with two-tone icons, floating slowly */
-  .home-glass-tiles {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    pointer-events: none;
-  }
-  .home-glass-tile {
-    position: absolute;
-    display: grid;
-    width: 12.5%;
-    aspect-ratio: 1;
-    place-items: center;
-    border: 1px solid rgb(255 255 255 / 90%);
-    border-radius: 24%;
-    background: linear-gradient(150deg, #ffffff 0%, #fff3ea 55%, #fde3d2 100%);
-    box-shadow:
-      inset 0 1px 0 #fff,
-      inset 0 -6px 12px rgb(238 93 16 / 7%),
-      0 18px 30px -16px rgb(194 76 18 / 30%);
-    color: var(--color-blue, #145aa8);
-    animation:
-      home-tile-arrive 700ms var(--ease-out) calc(300ms + var(--t) * 120ms) both,
-      home-tile-float 7s ease-in-out calc(var(--t) * -1.2s) infinite alternate;
-  }
-  .home-glass-tile svg {
-    width: 46%;
-    height: 46%;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.7;
-  }
-  /* Two-tone icons in the same colours as the Services hero cards */
-  .home-glass-tile svg .duo {
-    fill: var(--duo);
-  }
-  .home-glass-tile svg .solid {
-    fill: currentColor;
-  }
-  .home-glass-tile.tone-teal {
-    --duo: #b9e9e5;
-    color: #0b7f82;
-  }
-  .home-glass-tile.tone-blue {
-    --duo: #d7e5fa;
-    color: #2f6fd6;
-  }
-  .home-glass-tile.tone-gold {
-    --duo: #fae7a8;
-    color: #996800;
-  }
-  .home-glass-tile.tone-gold svg .solid {
-    fill: #e09b16;
-  }
-  .home-glass-tile.tone-orange {
-    --duo: #f5d4c2;
-    color: var(--color-orange-text, #b5450b);
-  }
-  .home-glass-tile.tone-orange svg .solid {
-    fill: var(--color-orange, #ee5d10);
-  }
-
-  .home-glass-tile.is-code {
-    top: 27%;
-    left: 3%;
-    rotate: -8deg;
-  }
-  .home-glass-tile.is-cloud {
-    top: 42%;
-    left: 1%;
-    width: 11%;
-    rotate: 6deg;
-  }
-  /* The two top tiles sit centred in the gap between the 500+ and
-     2012 cards (31.5% to 68.5%), clear of both. */
-  .home-glass-tile.is-chart {
-    top: 4%;
-    left: 37%;
-    width: 11%;
-    rotate: 5deg;
-  }
-  .home-glass-tile.is-gear {
-    top: 2%;
-    left: 52%;
-    width: 11%;
-    rotate: -6deg;
-  }
-  .home-glass-tile.is-gear svg {
-    animation: home-gear-spin 14s linear infinite;
   }
 
   /* Laptop Styling */
@@ -762,19 +633,6 @@ const stats = [
     font-size: clamp(5px, 1.05cqi, 6.5px);
     font-weight: 750;
     letter-spacing: 0.12em;
-  }
-
-  .home-dashboard-info {
-    display: grid;
-    width: 11px;
-    height: 11px;
-    place-items: center;
-    border-radius: 50%;
-    background: #e1ebf5;
-    color: var(--color-blue);
-    font-size: 7px;
-    font-style: normal;
-    font-weight: 700;
   }
 
   .dashboard-title {
@@ -1305,20 +1163,10 @@ const stats = [
     }
   }
 
-  @keyframes home-tile-arrive {
-    from {
-      opacity: 0;
-      scale: 0.8;
-    }
-  }
-  @keyframes home-tile-float {
+  @keyframes home-glow-breathe {
     to {
-      translate: 0 -7px;
-    }
-  }
-  @keyframes home-gear-spin {
-    to {
-      rotate: 360deg;
+      opacity: 0.8;
+      scale: 1.04;
     }
   }
   @keyframes home-row-in {
@@ -1428,21 +1276,20 @@ const stats = [
     .home-visual-scene {
       position: relative;
       width: 100%;
-      aspect-ratio: 600 / 450;
+      aspect-ratio: 600 / 370;
     }
 
-    /* Bigger devices; the tiles sit in a band above them */
     .home-laptop {
-      top: 21%;
+      top: 9%;
       left: 2%;
       width: 79%;
     }
 
     .home-phone {
-      top: 30%;
+      top: 20%;
       right: 1%;
       width: 23%;
-      height: 60%;
+      height: 73%;
       padding: 2.5px;
       border-radius: 14px;
     }
@@ -1477,34 +1324,9 @@ const stats = [
     }
 
     .home-platform {
-      top: 68%;
+      top: 66%;
       left: 2%;
       width: 96%;
-    }
-
-    /* All four tiles in one row above the devices */
-    .home-glass-tile.is-code {
-      top: 3%;
-      left: 5%;
-      width: 12.5%;
-    }
-
-    .home-glass-tile.is-cloud {
-      top: 0;
-      left: 30%;
-      width: 12.5%;
-    }
-
-    .home-glass-tile.is-chart {
-      top: 4%;
-      left: 55%;
-      width: 12.5%;
-    }
-
-    .home-glass-tile.is-gear {
-      top: 1%;
-      left: 80%;
-      width: 12.5%;
     }
 
     .home-stat-cards {
@@ -1546,8 +1368,6 @@ const stats = [
   /* Accessibility: Prefers Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
     .home-platform,
-    .home-glass-tile,
-    .home-glass-tile svg,
     .home-phone-row,
     .dash-line,
     .dash-area,

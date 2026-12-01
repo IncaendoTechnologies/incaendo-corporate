@@ -9,11 +9,22 @@
  * lifecycle" line, with heavier weights.
  *
  * items: { icon?: Lucide component, mark?: string, title: string, text: string }[]
+ * tone: 'light' (default) or 'dark' for a navy hero.
  */
-const { items = [], label, class: className, ...rest } = Astro.props
+const {
+  items = [],
+  label,
+  tone = 'light',
+  class: className,
+  ...rest
+} = Astro.props
 ---
 
-<ul class:list={['hero-highlights', className]} aria-label={label} {...rest}>
+<ul
+  class:list={['hero-highlights', tone === 'dark' && 'is-dark', className]}
+  aria-label={label}
+  {...rest}
+>
   {items.map(({ icon: Icon, mark, title, text }) => (
     <li class="hero-highlight">
       <span class="hero-highlight-mark" aria-hidden="true">
@@ -74,5 +85,18 @@ const { items = [], label, class: className, ...rest } = Astro.props
     font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.4;
+  }
+
+  /* On a navy hero */
+  .is-dark .hero-highlight-mark {
+    border-color: rgb(255 255 255 / 18%);
+    background: rgb(255 255 255 / 6%);
+    color: #ffb48a;
+  }
+  .is-dark .hero-highlight-copy strong {
+    color: #fff;
+  }
+  .is-dark .hero-highlight-copy small {
+    color: rgb(255 255 255 / 72%);
   }
 </style>

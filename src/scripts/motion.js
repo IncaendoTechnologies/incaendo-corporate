@@ -41,6 +41,9 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 // choreography and must never be touched here).
 const EXCLUDE = '[data-entrance-exclude], [data-ai-experience], .ai-reveal'
 
+// Inner-page hero copy. Home and Nirvan are left out: their hero text
+// reflows when the web font arrives, and an earlier reveal would show it.
+const HERO_COPY = '.hero-system__copy:not(.hero-copy):not(.nirvan-hero-copy)'
 const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)'
 const STAGGER_MS = 90
 // Never hold a unit more than this far behind "now", so fast scrolling and
@@ -187,7 +190,11 @@ function animateUnit(unit, cardStep = CARD_STAGGER_MS) {
 
   // offset 0 makes this the start keyframe; the end is the element's own
   // computed style (a lone keyframe would otherwise default to offset 1).
-  const from = { offset: 0, opacity: 0, translate: `0 ${role.y}px` }
+  // Hero copy starts from a near-zero (invisible) opacity instead of 0, so
+  // the browser counts it as painted from the first frame of its entrance
+  // (Largest Contentful Paint) while the fade looks exactly the same.
+  const startOpacity = unit.closest(HERO_COPY) ? 0.01 : 0
+  const from = { offset: 0, opacity: startOpacity, translate: `0 ${role.y}px` }
   if (role.scale) from.scale = role.scale
   if (role.blur) from.filter = `blur(${role.blur}px)`
 

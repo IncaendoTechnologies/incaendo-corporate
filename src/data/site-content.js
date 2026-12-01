@@ -191,9 +191,9 @@ export const pages = {
       'Incaendo is a Noida-based software development company, building custom software, web and mobile apps, AI solutions and cloud platforms since 2012.',
   },
   ai: {
-    title: 'AI Technology & Innovation | Incaendo',
+    title: 'AI & Applied Solutions | Incaendo',
     description:
-      'Explore a thoughtful, business-first approach to AI technology and innovation with Incaendo.',
+      'Practical AI applications and integrations from Incaendo that connect your business data, existing systems and everyday workflows to useful outcomes.',
   },
   services: {
     title: 'Software, AI & Technology Services | Incaendo',

@@ -2,25 +2,40 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { faqs, pages } from '../data/site-content.js'
 import HeroHighlights from '../components/HeroHighlights.astro'
+import FaqHeroChat from '../components/FaqHeroChat.astro'
 import { Code2, Layers, LifeBuoy } from 'lucide-react'
 ---
 
 <BaseLayout title={pages.faq.title} description={pages.faq.description}>
   <main id="main-content" class="faq-page">
     <section
-      class="faq-hero hero-system hero-system--text"
+      class="faq-hero hero-system hero-system--split hero-system--feature"
       aria-labelledby="faq-hero-heading"
     >
-      <div class="site-container faq-hero-inner hero-system__inner reveal">
-        <div class="hero-system__copy">
+      <div class="site-container faq-hero-inner hero-system__inner">
+        <div class="hero-system__copy reveal">
           <h1 id="faq-hero-heading" class="faq-hero-title hero-system__title">
-            Frequently asked questions.
+            Frequently asked <span class="hero-system__accent">questions.</span>
           </h1>
           <p class="faq-hero-lead hero-system__description">
             Find clear, direct answers about Incaendo’s services, technologies,
-            custom application development, and ongoing support.
+            custom application development, and ongoing support. Still unsure?
+            Our team will help you with your exact question.
           </p>
+          <div class="hero-system__actions">
+            <a class="button button-primary" href="#faq-section-heading">
+              Browse the answers <span aria-hidden="true">↘</span>
+            </a>
+            <a
+              class="button faq-hero-ghost"
+              href="/contact#project-inquiry"
+              data-open-contact-modal
+            >
+              Ask our team <span aria-hidden="true">→</span>
+            </a>
+          </div>
           <HeroHighlights
+            tone="dark"
             label="What the answers cover"
             items={[
               {
@@ -41,6 +56,12 @@ import { Code2, Layers, LifeBuoy } from 'lucide-react'
             ]}
           />
         </div>
+        <div
+          class="faq-hero-visual hero-system__visual reveal"
+          data-reveal-role="stage"
+        >
+          <FaqHeroChat />
+        </div>
       </div>
     </section>
 
@@ -49,7 +70,8 @@ import { Code2, Layers, LifeBuoy } from 'lucide-react'
         <div class="faq-header-block reveal">
           <span class="faq-label">FAQ</span>
           <h2 id="faq-section-heading" class="faq-section-title">
-            Common questions about how we work
+            <span class="faq-title-line">Common questions</span>
+            <span class="faq-title-accent">about how we work.</span>
           </h2>
           <p class="faq-section-desc">
             Everything you need to know about our capabilities, platforms,
@@ -93,8 +115,48 @@ import { Code2, Layers, LifeBuoy } from 'lucide-react'
     min-height: 100vh;
   }
 
-  /* Design system Hero: canvas ground, left-aligned copy. */
+  /* Navy hero: brand navy with a faint dot grid and soft blue and orange
+     light, white copy, orange accent. */
   .faq-hero {
+    --hero-feature-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(
+        45% 60% at 88% 20%,
+        rgb(238 93 16 / 22%),
+        transparent 70%
+      ),
+      radial-gradient(
+        50% 70% at 8% 100%,
+        rgb(20 90 168 / 45%),
+        transparent 70%
+      ),
+      radial-gradient(rgb(255 255 255 / 7%) 1px, transparent 1.4px) 0 0 / 22px
+        22px,
+      var(--navy);
+  }
+  .faq-hero :global(.hero-system__title) {
+    color: #fff;
+  }
+  .faq-hero :global(.hero-system__accent) {
+    color: var(--orange);
+  }
+  .faq-hero :global(.hero-system__description) {
+    color: rgb(255 255 255 / 78%);
+  }
+  .faq-hero-ghost {
+    border: 1px solid rgb(255 255 255 / 40%);
+    background: transparent;
+    color: #fff;
+  }
+  .faq-hero-ghost:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 8%);
+    color: #fff;
+  }
+  .faq-hero-visual {
+    min-width: 0;
   }
 
   .faq-content-section {
@@ -109,7 +171,7 @@ import { Code2, Layers, LifeBuoy } from 'lucide-react'
 
   @media (min-width: 992px) {
     .faq-layout {
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 400px 1fr;
       gap: 4rem;
       align-items: start;
     }
@@ -139,6 +201,15 @@ import { Code2, Layers, LifeBuoy } from 'lucide-react'
     word-spacing: normal;
     color: var(--color-ink);
     margin-bottom: 1rem;
+  }
+
+  /* Exactly two lines: each part on its own line, second part in orange */
+  .faq-section-title span {
+    display: block;
+    white-space: nowrap;
+  }
+  .faq-title-accent {
+    color: var(--color-orange-text);
   }
 
   .faq-section-desc {

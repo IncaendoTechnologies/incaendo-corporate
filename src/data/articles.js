@@ -590,6 +590,7 @@ export const articles = [
   },
   {
     slug: 'case-study-how-we-helped-dominos-india-centralise-data-automate-settlements-and-refunds',
+    seoTitle: 'Case study: Domino’s India data and refunds',
     category: 'Case studies',
     author: 'Pradeep Kumar',
     publishedAt: '2025-04-11T09:08:40.138Z',
