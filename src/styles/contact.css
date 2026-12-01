@@ -50,33 +50,6 @@
 .contact-hero-feature {
   position: relative;
 }
-@media (min-width: 901px) {
-  .contact-hero-copy {
-    margin-top: var(--space-5);
-  }
-}
-.contact-hero-steps ol {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.contact-hero-steps li {
-  display: grid;
-  grid-template-columns: 1.9rem minmax(0, 1fr);
-  align-items: baseline;
-  color: var(--color-ink);
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-.contact-hero-steps li span {
-  color: var(--color-orange-text);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
 @media (prefers-reduced-motion: reduce) {
   .contact-direct-panel:hover,
   .contact-direct-panel:hover::before {

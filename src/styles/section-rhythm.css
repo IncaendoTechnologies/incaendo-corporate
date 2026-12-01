@@ -50,7 +50,8 @@
 .careers-openings,
 .contact-workspace,
 .insights-featured-section,
-.faq-content-section {
+.faq-content-section,
+.legal-content-section {
   background: var(--surface-raised);
 }
 

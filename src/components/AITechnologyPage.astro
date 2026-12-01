@@ -3,6 +3,7 @@ import AIAgentsShowcase from './AIAgentsShowcase.astro'
 import AIPracticalPath from './AIPracticalPath.astro'
 import AIBusinessApplications from './AIBusinessApplications.astro'
 import AIAssistedDevelopment from './AIAssistedDevelopment.astro'
+import HeroHighlights from './HeroHighlights.astro'
 import {
   Workflow,
   MessageSquareText,
@@ -10,6 +11,7 @@ import {
   Bot,
   Blocks,
   ShieldCheck,
+  Database,
 } from 'lucide-react'
 
 const capabilities = [
@@ -166,11 +168,13 @@ import Card from './ui/Card.astro'
     <div class="site-container ai-tech-hero-grid hero-system__inner">
       <div class="ai-tech-hero-copy hero-system__copy reveal">
         <h1 id="ai-tech-title" class="hero-system__title">
-          AI moves <span class="hero-system__accent">your business</span>{' '}
-          forward.
-          <br />
-          Designed around the{' '}
-          <span class="hero-system__accent">way you work</span>.
+          <span class="ai-title-line">
+            AI moves <span class="hero-system__accent">your business</span>
+          </span>{' '}
+          <span class="ai-title-line">forward. Designed around</span>{' '}
+          <span class="ai-title-line">
+            the <span class="hero-system__accent">way you work</span>.
+          </span>
         </h1>
         <p class="ai-tech-lead hero-system__description">
           We build AI-powered applications and integrations that connect
@@ -193,6 +197,26 @@ import Card from './ui/Card.astro'
             </span>
           </a>
         </div>
+        <HeroHighlights
+          label="How our AI work fits your business"
+          items={[
+            {
+              icon: Database,
+              title: 'Connected to your data',
+              text: 'Works with your business data and existing systems.',
+            },
+            {
+              icon: ShieldCheck,
+              title: 'Clear boundaries',
+              text: 'Quality, access and human judgment stay in your control.',
+            },
+            {
+              icon: Workflow,
+              title: 'Built for everyday work',
+              text: 'Applications and integrations your team actually uses.',
+            },
+          ]}
+        />
       </div>
 
       <div
@@ -331,7 +355,7 @@ import Card from './ui/Card.astro'
     margin-bottom: 1.1rem;
   }
   .ai-tech-page h2 span,
-  .ai-tech-page h1 span {
+  .ai-tech-page h1 span:not(.ai-title-line) {
     color: var(--color-orange-text);
   }
   .ai-tech-actions .button {
@@ -620,7 +644,19 @@ import Card from './ui/Card.astro'
       --hero-system-pad-bottom: var(--space-8);
     }
     .ai-tech-hero-copy {
-      margin-top: var(--space-3);
+      margin-top: var(--space-6);
+      container-type: inline-size;
+    }
+    /* Heading on exactly three lines: each line stays whole and the size
+       steps down only as far as the column needs (the longest line is
+       about 12.7em wide). */
+    .ai-title-line {
+      display: block;
+      white-space: nowrap;
+    }
+    #ai-tech-title {
+      max-width: none;
+      font-size: min(var(--hero-system-title-size), 7.8cqi);
     }
   }
   @media (min-width: 1101px) {

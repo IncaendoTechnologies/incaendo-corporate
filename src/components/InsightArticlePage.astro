@@ -126,6 +126,18 @@ const relatedArticles = articles
                 <dd>{article.caseStudy.whatWeDid}</dd>
               </div>
             )}
+            {article.caseStudy.technologies?.length > 0 && (
+              <div class="case-glance-tech">
+                <dt>Built with</dt>
+                <dd>
+                  <ul>
+                    {article.caseStudy.technologies.map((tech) => (
+                      <li class="inc-badge">{tech}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
             {article.caseStudy.outcome?.length > 0 && (
               <div class="case-glance-outcome">
                 <dt>Outcome</dt>
@@ -148,9 +160,17 @@ const relatedArticles = articles
             In this article
           </p>
           <ol>
-            {article.sections.map((section) => (
+            {article.sections.map((section, index) => (
               <li>
-                <a href={`#${slugify(section.heading)}`}>{section.heading}</a>
+                <a
+                  href={`#${slugify(section.heading)}`}
+                  data-toc-link={slugify(section.heading)}
+                >
+                  <span class="toc-num" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span>{section.heading}</span>
+                </a>
               </li>
             ))}
           </ol>
@@ -297,6 +317,42 @@ const relatedArticles = articles
     </div>
   </div>
 
+  <section class="article-cta" aria-labelledby="article-cta-title">
+    <div class="site-container">
+      <aside class="article-cta-panel inc-navy-panel reveal">
+        <div class="article-cta-accent" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="article-cta-copy">
+          <p class="eyebrow">TURN IDEAS INTO A PLAN</p>
+          <h2 id="article-cta-title">
+            <span class="article-cta-line">
+              Something here sounds like your business?
+            </span>
+            <br />
+            <span>Let’s work out the next step.</span>
+          </h2>
+          <p>
+            Tell us what you are trying to solve. We will look at your goals and
+            existing systems and suggest a practical way forward.
+          </p>
+        </div>
+        <a
+          class="button button-primary article-cta-button"
+          href="/contact#project-inquiry"
+          data-open-contact-modal
+        >
+          Let’s talk{' '}
+          <span class="link-arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </aside>
+    </div>
+  </section>
+
   <section
     class="article-related section"
     aria-labelledby="related-insights-heading"
@@ -321,21 +377,48 @@ const relatedArticles = articles
       </div>
     </div>
   </section>
-
-  <section class="article-closing" aria-labelledby="article-closing-heading">
-    <div class="site-container article-closing-inner reveal">
-      <div>
-        <p class="eyebrow eyebrow-light">Put an idea into context</p>
-        <h2 id="article-closing-heading">
-          Have a challenge you’re working through?
-        </h2>
-      </div>
-      <a class="button button-light" href="/contact">
-        Talk with Incaendo <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </section>
 </div>
+
+<script>
+  // Mark the index entry for the section being read.
+  function setupToc() {
+    const links = [...document.querySelectorAll<HTMLElement>('[data-toc-link]')]
+    if (!links.length || !('IntersectionObserver' in window)) return
+    if (links[0].dataset.tocReady) return
+    links[0].dataset.tocReady = 'true'
+    const byId = new Map(
+      links.map((link) => [link.dataset.tocLink ?? '', link]),
+    )
+    const visible = new Set()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.add(entry.target.id)
+          else visible.delete(entry.target.id)
+        })
+        const current = [...byId.keys()].find((id) => visible.has(id))
+        if (!current) return
+        links.forEach((link) =>
+          link.classList.toggle('is-current', link.dataset.tocLink === current),
+        )
+      },
+      { rootMargin: '-20% 0px -55% 0px' },
+    )
+    byId.forEach((_, id) => {
+      const section = document.getElementById(id)
+      if (section) observer.observe(section)
+    })
+    document.addEventListener(
+      'astro:before-swap',
+      () => observer.disconnect(),
+      {
+        once: true,
+      },
+    )
+  }
+  setupToc()
+  document.addEventListener('astro:page-load', setupToc)
+</script>
 
 <style>
   .article-intro {
@@ -416,18 +499,20 @@ const relatedArticles = articles
 
   .article-draft-warning {
     max-width: 1080px;
-    margin: 0 auto 3.7rem;
+    margin: 0 auto;
     color: #89919c;
     font-size: 0.75rem;
     line-height: 1.5;
   }
 
+  /* Whatever sits above the article (cover, draft note, case study
+     panel), the reading layout always starts one block gap below it. */
   .article-reading-layout {
     display: grid;
     max-width: 1080px;
     grid-template-columns: minmax(190px, 0.36fr) minmax(0, 1fr);
     gap: clamp(2rem, 6vw, 6rem);
-    margin-inline: auto;
+    margin: var(--space-7) auto 0;
   }
 
   .article-toc {
@@ -436,51 +521,112 @@ const relatedArticles = articles
     align-self: start;
   }
 
+  /* Index: a navy card with numbered sections; the section being read
+     is marked with an orange edge (see the script below). */
+  .article-toc {
+    padding: var(--space-5);
+    border: 1px solid rgb(255 255 255 / 6%);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(
+        120% 60% at 100% 0%,
+        rgb(238 93 16 / 14%),
+        transparent 60%
+      ),
+      var(--navy);
+    box-shadow:
+      0 34px 60px -22px rgb(15 33 54 / 60%),
+      0 14px 26px -12px rgb(15 33 54 / 30%),
+      0 0 0 1px rgb(15 33 54 / 8%);
+  }
+
   .article-toc .eyebrow {
-    margin-bottom: 0.8rem;
+    margin-bottom: var(--space-3);
+    color: #ffb48a;
     font-size: var(--type-eyebrow-size);
   }
 
   .article-toc ol {
     display: grid;
-    gap: 0.65rem;
+    gap: 2px;
     margin: 0;
-    padding: 0 0 1.2rem;
-    border-bottom: 1px solid var(--color-line);
+    padding: 0 0 var(--space-4);
+    border-bottom: 1px solid rgb(255 255 255 / 12%);
     list-style: none;
   }
 
   .article-toc a {
-    color: #657183;
+    display: grid;
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+    align-items: baseline;
+    padding: 0.45rem 0.6rem 0.45rem 0.55rem;
+    border-left: 2px solid transparent;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: rgb(255 255 255 / 78%);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.45;
+    transition:
+      color 180ms ease,
+      background 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .toc-num {
+    color: rgb(255 180 138 / 75%);
     font-size: 0.75rem;
-    line-height: 1.5;
-    transition: color 180ms ease;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
 
   .article-toc a:hover {
-    color: var(--color-orange-dark);
+    background: rgb(255 255 255 / 6%);
+    color: #fff;
   }
 
-  .article-back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-top: 1rem;
-    color: var(--color-orange-text);
-    font-size: 0.75rem;
+  .article-toc a.is-current {
+    border-left-color: var(--orange);
+    background: rgb(255 255 255 / 10%);
+    color: #fff;
     font-weight: 600;
   }
 
-  /* Case study at a glance: the case study template fields, in order */
+  .article-toc a.is-current .toc-num {
+    color: #ffb48a;
+  }
+
+  .article-toc .article-back-link,
+  .article-toc .article-back-link:hover {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .article-toc .article-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: var(--space-4);
+    color: #ffb48a;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  /* Case study at a glance: the case study template fields, in order.
+     Soft orange panel, the tint used on the Teams and AI hero cards. */
   .case-glance {
     display: grid;
+    max-width: 1080px;
     gap: var(--space-4);
-    margin: var(--space-6) 0 0;
+    margin: var(--space-6) auto 0;
     padding: var(--space-6);
-    border: 1px solid var(--line);
+    border: 1px solid rgb(238 93 16 / 16%);
     border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--shadow-1);
+    background: linear-gradient(135deg, #fffaf6 0%, #fef3ec 100%);
+    box-shadow:
+      0 1px 0 #fff inset,
+      0 26px 48px -26px rgb(15 33 54 / 30%),
+      0 4px 12px -6px rgb(15 33 54 / 10%);
   }
   .case-glance .eyebrow {
     margin: 0;
@@ -489,7 +635,7 @@ const relatedArticles = articles
     margin: 0;
   }
   .case-glance dt {
-    color: var(--ink-muted);
+    color: var(--orange-text);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -507,11 +653,11 @@ const relatedArticles = articles
     flex-wrap: wrap;
     gap: var(--space-3) 0;
     padding-bottom: var(--space-4);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid rgb(238 93 16 / 18%);
   }
   .case-glance-facts > div {
     padding: 0 var(--space-6);
-    border-left: 1px solid var(--line);
+    border-left: 1px solid rgb(238 93 16 / 18%);
   }
   .case-glance-facts > div:first-child {
     padding-left: 0;
@@ -519,6 +665,30 @@ const relatedArticles = articles
   }
   .case-glance-facts dd {
     font-weight: 600;
+    word-spacing: 0.14em;
+  }
+  /* "Built with" row, same as the project cards: label, then navy badges */
+  .case-glance-tech {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+  .case-glance-tech dd {
+    margin: 0;
+  }
+  .case-glance-tech ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .case-glance-tech .inc-badge {
+    background: var(--navy);
+    color: var(--on-navy);
   }
   .case-glance-story {
     display: grid;
@@ -528,15 +698,18 @@ const relatedArticles = articles
   .case-glance-story dd {
     color: var(--color-body);
   }
+  /* Outcome: same design as the project cards' outcome box (orange edge,
+     soft orange ground, bold ink text), one step deeper so it stands out
+     on this panel's own soft orange */
   .case-glance-outcome {
     grid-column: 1 / -1;
     padding: var(--space-3) var(--space-4);
     border-left: 3px solid var(--orange);
     border-radius: var(--radius-sm);
-    background: var(--orange-soft);
+    background: color-mix(in srgb, var(--orange) 16%, #fff);
   }
   .case-glance-outcome dt {
-    color: var(--orange-text);
+    margin-bottom: 2px;
   }
   .case-glance-outcome ul {
     display: grid;
@@ -546,7 +719,17 @@ const relatedArticles = articles
   }
   .case-glance-outcome li {
     color: var(--ink);
+    font-size: var(--type-body-size);
     font-weight: 600;
+    line-height: var(--type-body-line-height);
+  }
+  .case-glance-outcome li::marker {
+    color: var(--orange);
+  }
+  /* The brand badge is orange-soft itself, so it gets a white ground */
+  .case-glance .inc-badge-brand {
+    border-color: rgb(238 93 16 / 22%);
+    background: #fff;
   }
   @media (max-width: 700px) {
     .case-glance {
@@ -567,7 +750,7 @@ const relatedArticles = articles
   }
 
   .article-body {
-    max-width: 700px;
+    max-width: 740px;
   }
 
   .article-body section + section {
@@ -575,17 +758,17 @@ const relatedArticles = articles
   }
 
   .article-body h2 {
-    margin: 0 0 0.85rem;
-    font-size: var(--type-compact-heading-size);
-    font-weight: 600;
+    margin: 0 0 1rem;
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+    font-weight: 700;
     letter-spacing: -0.01em;
     word-spacing: normal;
     line-height: 1.2;
   }
 
   .article-body h3 {
-    margin: 1.8rem 0 0.6rem;
-    font-size: 1.15rem;
+    margin: 2rem 0 0.7rem;
+    font-size: 1.3rem;
     font-weight: 600;
     color: var(--color-ink);
   }
@@ -662,9 +845,9 @@ const relatedArticles = articles
 
   .article-body p,
   .article-body li {
-    color: #465466;
-    font-size: 0.94rem;
-    line-height: 1.82;
+    color: #3b4859;
+    font-size: 1.0625rem;
+    line-height: 1.8;
   }
 
   .article-body p {
@@ -703,6 +886,13 @@ const relatedArticles = articles
     font-size: 0.75rem !important;
   }
 
+  /* The call to action closes the article on the article's own ground,
+     so the related articles below start on a different band. */
+  .article-cta {
+    padding-bottom: 5rem;
+    background: #fbfaf8;
+  }
+
   .article-related {
     background: var(--surface-subtle);
   }
@@ -734,30 +924,83 @@ const relatedArticles = articles
     gap: 1rem;
   }
 
-  .article-closing {
-    padding-block: 3rem;
-    background: var(--color-navy);
-  }
-
-  .article-closing-inner {
+  /* Navy call to action above the related articles (same look as the
+     Home "Start with the business need" panel) */
+  .article-cta-panel {
+    position: relative;
     display: flex;
-    align-items: end;
+    align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
+    gap: 2rem;
+    overflow: hidden;
+    padding: clamp(1.6rem, 4vw, 3rem);
   }
-
-  .article-closing h2 {
-    margin: 0;
-    color: white;
-    font-size: var(--type-compact-heading-size);
-    font-weight: 600;
+  .article-cta-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
   }
-
-  .article-closing .eyebrow {
+  .article-cta-copy .eyebrow {
     margin-bottom: 0.6rem;
+    color: var(--on-navy);
+    opacity: 0.76;
+  }
+  .article-cta-copy h2 {
+    margin: 0 0 0.6rem;
+    color: var(--on-navy);
+    font-size: var(--type-section-size);
+    font-weight: var(--type-section-weight);
+    letter-spacing: -0.01em;
+    word-spacing: normal;
+    line-height: 1.08;
+  }
+  .article-cta-copy h2 span:not(.article-cta-line) {
+    color: var(--orange);
+  }
+  /* First line stays on one line where the panel is wide enough */
+  @media (min-width: 1200px) {
+    .article-cta-copy {
+      max-width: none;
+    }
+    .article-cta-line {
+      white-space: nowrap;
+    }
+  }
+  .article-cta-copy > p:last-child {
+    max-width: 620px;
+    margin: 0;
+    color: var(--on-navy);
+    font-size: var(--type-intro-size);
+    line-height: var(--type-intro-line-height);
+    opacity: 0.84;
+  }
+  .article-cta-button {
+    position: relative;
+    z-index: 1;
+    min-width: max-content;
+  }
+  .article-cta-accent {
+    position: absolute;
+    top: -40px;
+    right: 12%;
+    display: flex;
+    gap: 0.5rem;
+    transform: rotate(28deg);
+    opacity: 0.55;
+  }
+  .article-cta-accent span {
+    width: 44px;
+    height: 180px;
+    border: 1px solid rgb(238 93 16 / 36%);
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgb(238 93 16 / 16%), transparent);
   }
 
   @media (max-width: 850px) {
+    .article-cta-panel {
+      align-items: flex-start;
+      flex-direction: column;
+    }
     .article-reading-layout {
       grid-template-columns: minmax(0, 1fr);
       gap: 2rem;
@@ -790,22 +1033,22 @@ const relatedArticles = articles
     .article-cover > :global(img) {
       aspect-ratio: 3 / 2;
     }
-    .article-draft-warning {
-      margin-bottom: 2.4rem;
-    }
     .article-toc ol,
     .article-related-grid {
       grid-template-columns: minmax(0, 1fr);
     }
     .article-reading-layout {
       gap: 1.5rem;
+      margin-top: var(--space-6);
     }
     .article-body p,
     .article-body li {
-      font-size: 0.88rem;
+      font-size: 1rem;
     }
-    .article-related-heading,
-    .article-closing-inner {
+    .article-cta-button {
+      min-width: 0;
+    }
+    .article-related-heading {
       align-items: flex-start;
       flex-direction: column;
     }

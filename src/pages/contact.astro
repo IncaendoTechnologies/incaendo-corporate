@@ -5,6 +5,7 @@ import { pages } from '../data/site-content.js'
 // Real product screenshot (NIRVAN appointments CRM we built).
 import ContactHeroBrief from '../components/ContactHeroBrief.astro'
 import NavyValuePanel from '../components/NavyValuePanel.astro'
+import HeroHighlights from '../components/HeroHighlights.astro'
 ---
 
 <BaseLayout
@@ -38,27 +39,26 @@ import NavyValuePanel from '../components/NavyValuePanel.astro'
               Or email us directly <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <div class="contact-hero-steps hero-system__support">
-            <span
-              class="hero-system__support-label"
-              id="contact-hero-steps-label"
-            >
-              What happens next
-            </span>
-            <ol aria-labelledby="contact-hero-steps-label">
-              <li>
-                <span aria-hidden="true">01</span>Share your requirements
-              </li>
-              <li>
-                <span aria-hidden="true">02</span>We understand your goals and
-                constraints
-              </li>
-              <li>
-                <span aria-hidden="true">03</span>We discuss the right next
-                steps
-              </li>
-            </ol>
-          </div>
+          <HeroHighlights
+            label="What happens next"
+            items={[
+              {
+                mark: '01',
+                title: 'Share your requirements',
+                text: 'Tell us what you want to build or improve.',
+              },
+              {
+                mark: '02',
+                title: 'We understand your goals',
+                text: 'And the constraints you work within.',
+              },
+              {
+                mark: '03',
+                title: 'We discuss the right next steps',
+                text: 'A clear way forward for your project.',
+              },
+            ]}
+          />
         </div>
         <div class="contact-hero-feature hero-system__visual reveal">
           <ContactHeroBrief />

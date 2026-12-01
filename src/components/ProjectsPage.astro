@@ -4,6 +4,8 @@ import { projects, projectCategories } from '../data/projects.js'
 import { articles } from '../data/articles.js'
 import FilterBar from './FilterBar.astro'
 import Pagination from './Pagination.astro'
+import HeroHighlights from './HeroHighlights.astro'
+import { Globe, Plug, Smartphone } from 'lucide-react'
 
 // Hero collage: four different case studies, no repeats.
 const heroShots = ['Domino’s', 'TOMO', 'The Seam', 'Spritz'].flatMap((name) => {
@@ -68,11 +70,26 @@ const filterItems = projectCategories.map((category, index) => ({
           </span>
         </a>
       </div>
-      <div class="projects-hero-meta" aria-label="Portfolio coverage">
-        <span>Mobile products</span>
-        <span>Web platforms</span>
-        <span>Connected services</span>
-      </div>
+      <HeroHighlights
+        label="Portfolio coverage"
+        items={[
+          {
+            icon: Smartphone,
+            title: 'Mobile products',
+            text: 'iOS and Android apps for customers and teams.',
+          },
+          {
+            icon: Globe,
+            title: 'Web platforms',
+            text: 'Websites, portals and business systems.',
+          },
+          {
+            icon: Plug,
+            title: 'Connected services',
+            text: 'Integrations, APIs and cloud services.',
+          },
+        ]}
+      />
     </div>
 
     <div
@@ -420,44 +437,8 @@ const filterItems = projectCategories.map((category, index) => ({
     color: var(--color-orange-text);
   }
 
-  .projects-hero-actions .text-link {
-    font-size: 0.81rem;
-    font-weight: 600;
-  }
-
-  .projects-hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.15rem;
-    margin-top: 2.4rem;
-    color: #667283;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
-  .projects-hero-meta span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .projects-hero-meta span::before {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--color-orange);
-    content: '';
-  }
-
-  /* The collage takes the wider column, as on the AI hero */
   .projects-hero {
     --hero-feature-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-  }
-  /* Side by side, the copy sits a little below the visual's top edge */
-  @media (min-width: 901px) {
-    .projects-hero-copy {
-      margin-top: var(--space-5);
-    }
   }
   /* Four screens from four different projects, layered with depth */
   .projects-hero-visual {
@@ -776,6 +757,8 @@ const filterItems = projectCategories.map((category, index) => ({
     font-size: 14px;
     font-weight: 600;
     line-height: 20px;
+    /* The heading font sets words close; a little more air between them */
+    word-spacing: 0.14em;
   }
 
   /* Technologies as badges (navy, by choice; the guide's neutral
@@ -907,7 +890,7 @@ const filterItems = projectCategories.map((category, index) => ({
       bottom: 6px;
       left: 6px;
       padding: 4px 8px;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 15px;
     }
     .hero-shot figcaption span {
@@ -928,19 +911,10 @@ const filterItems = projectCategories.map((category, index) => ({
   }
 
   @media (max-width: 760px) {
-    .projects-hero-meta {
-      margin-top: 1.5rem;
-    }
-
     .portfolio-intro {
       grid-template-columns: 1fr;
       gap: 1rem;
       margin-bottom: 2rem;
-    }
-
-    .portfolio-toolbar {
-      align-items: flex-start;
-      flex-direction: column;
     }
 
     .project-row {

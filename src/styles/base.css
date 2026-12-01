@@ -195,6 +195,7 @@ textarea {
 
 .text-link {
   display: inline-flex;
+  min-height: 24px;
   align-items: center;
   gap: 0.65rem;
   color: var(--text-primary);
@@ -475,4 +476,17 @@ html[data-brand-intro='playing'] .site-intro {
   width: 0;
   height: 0;
   overflow: hidden;
+}
+
+/* Standalone links keep a 24px minimum tap height (WCAG 2.2 target size) */
+.insight-read-link,
+.article-back-link,
+.contact-hero-email,
+.solution-cta-link,
+.home-project-link,
+.contact-direct-address a,
+.contact-grid-item a {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
 }

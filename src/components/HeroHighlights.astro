@@ -1,0 +1,102 @@
+---
+/**
+ * Three short highlights under a hero's copy (every page except Home).
+ *
+ * Each item has a round orange mark (a Lucide icon, or short text such as
+ * "01"), a bold title and a one-line explanation. It fills the space below
+ * the hero actions so the copy column does not look empty next to the
+ * visual. Same look as the original Services "Support across the product
+ * lifecycle" line, with heavier weights.
+ *
+ * items: { icon?: Lucide component, mark?: string, title: string, text: string }[]
+ * tone: 'light' (default) or 'dark' for a navy hero.
+ */
+const {
+  items = [],
+  label,
+  tone = 'light',
+  class: className,
+  ...rest
+} = Astro.props
+---
+
+<ul
+  class:list={['hero-highlights', tone === 'dark' && 'is-dark', className]}
+  aria-label={label}
+  {...rest}
+>
+  {items.map(({ icon: Icon, mark, title, text }) => (
+    <li class="hero-highlight">
+      <span class="hero-highlight-mark" aria-hidden="true">
+        {Icon ? <Icon size={18} strokeWidth={2} /> : mark}
+      </span>
+      <span class="hero-highlight-copy">
+        <strong>{title}</strong>
+        <small>{text}</small>
+      </span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .hero-highlights {
+    display: grid;
+    gap: 0.85rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero-highlight {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-highlight-mark {
+    display: grid;
+    width: 2.7rem;
+    height: 2.7rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid #dfc2ad;
+    border-radius: 50%;
+    background: var(--surface, #fff);
+    color: var(--orange-text, #b5450b);
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .hero-highlight-mark :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  .hero-highlight-copy {
+    display: grid;
+    gap: 0.12rem;
+    min-width: 0;
+  }
+  .hero-highlight-copy strong {
+    color: var(--ink, #0f2136);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .hero-highlight-copy small {
+    color: var(--ink-muted, #5b6675);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* On a navy hero */
+  .is-dark .hero-highlight-mark {
+    border-color: rgb(255 255 255 / 18%);
+    background: rgb(255 255 255 / 6%);
+    color: #ffb48a;
+  }
+  .is-dark .hero-highlight-copy strong {
+    color: #fff;
+  }
+  .is-dark .hero-highlight-copy small {
+    color: rgb(255 255 255 / 72%);
+  }
+</style>

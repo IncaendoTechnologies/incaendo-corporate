@@ -18,30 +18,3 @@
   content: '';
   pointer-events: none;
 }
-.review-notice {
-  display: flex;
-  gap: 0.85rem;
-  margin-top: 1.8rem;
-  padding: 1rem 1.1rem;
-  border: 1px solid #ead9ca;
-  background: #fbf4ee;
-}
-.review-notice-indicator {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 auto;
-  margin-top: 0.45rem;
-  border-radius: 50%;
-  background: #bf744a;
-}
-.review-notice strong {
-  display: block;
-  margin-bottom: 0.2rem;
-  color: #70513f;
-  font-size: 0.75rem;
-}
-.review-notice-copy {
-  color: #7f7168;
-  font-size: 0.75rem;
-  line-height: 1.6;
-}
