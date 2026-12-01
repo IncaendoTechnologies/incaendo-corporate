@@ -3,6 +3,8 @@ import TeamProfile from './TeamProfile.astro'
 import { teamMembers } from '../data/team.js'
 import TeamHeroMark from './TeamHeroMark.astro'
 import NavyValuePanel from './NavyValuePanel.astro'
+import HeroHighlights from './HeroHighlights.astro'
+import { BadgeCheck, Code2, Handshake } from 'lucide-react'
 ---
 
 <section
@@ -32,6 +34,26 @@ import NavyValuePanel from './NavyValuePanel.astro'
           Explore our expertise <span aria-hidden="true">↘</span>
         </a>
       </div>
+      <HeroHighlights
+        label="Who you work with"
+        items={[
+          {
+            icon: Code2,
+            title: 'Engineers and architects',
+            text: 'Design and build reliable software.',
+          },
+          {
+            icon: BadgeCheck,
+            title: 'Quality experts',
+            text: 'Test releases before they reach your users.',
+          },
+          {
+            icon: Handshake,
+            title: 'Business teams',
+            text: 'Keep the work aligned with your goals.',
+          },
+        ]}
+      />
     </div>
 
     <TeamHeroMark />

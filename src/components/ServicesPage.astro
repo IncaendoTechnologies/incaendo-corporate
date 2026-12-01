@@ -9,6 +9,8 @@ import serviceEnterpriseSolutionsImage from '../assets/service-enterprise-soluti
 import serviceCloudDataImage from '../assets/service-cloud-data.webp'
 import DeliveryProcess from './DeliveryProcess.astro'
 import ServicesHeroEcosystem from './ServicesHeroEcosystem.astro'
+import HeroHighlights from './HeroHighlights.astro'
+import { Cpu, Layers, RefreshCw } from 'lucide-react'
 
 const serviceDetails = [
   {
@@ -187,15 +189,26 @@ import TechExplorer from './TechExplorer.astro'
             </span>
           </a>
         </div>
-        <div class="services-hero-proof">
-          <span class="proof-mark" aria-hidden="true">
-            ↗
-          </span>
-          <span>
-            <strong>Support across the product lifecycle</strong>
-            <small>From requirements through launch and improvement.</small>
-          </span>
-        </div>
+        <HeroHighlights
+          label="How we work with you"
+          items={[
+            {
+              icon: RefreshCw,
+              title: 'Support across the product lifecycle',
+              text: 'From requirements through launch and improvement.',
+            },
+            {
+              icon: Layers,
+              title: 'Built around your systems',
+              text: 'We start from your requirements and existing systems.',
+            },
+            {
+              icon: Cpu,
+              title: 'Web, mobile, cloud and AI',
+              text: 'Websites, apps, enterprise platforms and automation.',
+            },
+          ]}
+        />
       </div>
 
       <div class="services-hero-feature hero-system__visual reveal">
@@ -437,7 +450,7 @@ import TechExplorer from './TechExplorer.astro'
     margin-top: 0;
   }
   .services-page h1 span,
-  .services-page h2 span:not(.proof-mark),
+  .services-page h2 span,
   .services-page h3 span {
     color: var(--color-orange-text);
   }
@@ -447,45 +460,6 @@ import TechExplorer from './TechExplorer.astro'
   }
   .services-hero-actions .button {
     gap: 0.75rem;
-  }
-  .services-hero-proof {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
-  }
-  .proof-mark {
-    display: grid;
-    width: 2.7rem;
-    height: 2.7rem;
-    flex: 0 0 auto;
-    place-items: center;
-    border: 1px solid #dfc2ad;
-    border-radius: 50%;
-    color: var(--color-orange-text);
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    font-weight: 700;
-  }
-  .services-hero-proof > span:last-child {
-    display: grid;
-    gap: 0.12rem;
-  }
-  .services-hero-proof strong {
-    color: var(--color-ink);
-    font-size: 0.78rem;
-    font-weight: 600;
-  }
-  .services-hero-proof small {
-    color: var(--color-muted);
-    font-size: 0.75rem;
-  }
-
-  /* Side by side, the copy sits a little below the visual's top edge */
-  @media (min-width: 901px) {
-    .services-hero-copy {
-      margin-top: var(--space-5);
-    }
   }
   .services-hero-feature {
     position: relative;

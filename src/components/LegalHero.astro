@@ -3,6 +3,8 @@
    Copy follows the shared hero system; the visual is a summary "document"
    with three topic cards that explain what the page covers. Each page passes
    its own wording and lucide icons, so both heroes stay in one place. */
+import HeroHighlights from './HeroHighlights.astro'
+
 interface Card {
   icon: any
   title: string
@@ -14,8 +16,8 @@ interface Props {
   titleLead: string
   titleAccent: string
   description: string
-  points: string[]
-  tags: string[]
+  /** Three highlights under the actions (shared HeroHighlights) */
+  points: [Card, Card, Card]
   doc: {
     icon: any
     label: string
@@ -30,16 +32,8 @@ interface Props {
   cards: [Card, Card, Card]
 }
 
-const {
-  headingId,
-  titleLead,
-  titleAccent,
-  description,
-  points,
-  tags,
-  doc,
-  cards,
-} = Astro.props
+const { headingId, titleLead, titleAccent, description, points, doc, cards } =
+  Astro.props
 const DocIcon = doc.icon
 const StatusIcon = doc.statusIcon
 ---
@@ -60,31 +54,13 @@ const StatusIcon = doc.statusIcon
 
       <p class="hero-system__description">{description}</p>
 
-      <ul class="legal-hero-points">
-        {points.map((point) => (
-          <li class="legal-hero-point">
-            <span class="point-bullet" aria-hidden="true" />
-            {point}
-          </li>
-        ))}
-      </ul>
-
       <div class="hero-system__actions">
         <a class="button button-primary" href="/contact">
           Talk to our team
         </a>
       </div>
 
-      <div class="hero-system__support">
-        <span class="hero-system__support-label" id={`${headingId}-topics`}>
-          Key Topics
-        </span>
-        <ul class="legal-hero-tags" aria-labelledby={`${headingId}-topics`}>
-          {tags.map((tag) => (
-            <li class="hero-tag">{tag}</li>
-          ))}
-        </ul>
-      </div>
+      <HeroHighlights label="What this page covers" items={points} />
     </div>
 
     <div
@@ -173,62 +149,6 @@ const StatusIcon = doc.statusIcon
 
   .legal-hero-wrap {
     position: relative;
-  }
-
-  /* ---------- Copy ---------- */
-  .legal-hero-points {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 1.4rem;
-    margin: 0 0 clamp(1.5rem, 2.2vw, 2rem);
-    padding: 0;
-    list-style: none;
-  }
-
-  .legal-hero-point {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--color-ink);
-    font-size: 0.92rem;
-    font-weight: 600;
-  }
-
-  .point-bullet {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--color-orange);
-    box-shadow: var(--shadow-1);
-  }
-
-  .legal-hero-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .hero-tag {
-    padding: 0.34rem 0.8rem;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--color-white) 75%, transparent);
-    color: var(--color-body);
-    font-size: 0.76rem;
-    font-weight: 600;
-    transition:
-      border-color var(--duration-fast) ease,
-      color var(--duration-fast) ease,
-      background var(--duration-fast) ease;
-  }
-
-  .hero-tag:hover {
-    border-color: color-mix(in srgb, var(--color-orange) 40%, transparent);
-    background: var(--color-white);
-    color: var(--color-orange-dark);
   }
 
   /* ---------- Visual stage ----------
@@ -575,8 +495,7 @@ const StatusIcon = doc.statusIcon
     }
 
     .legal-card,
-    .legal-card-icon,
-    .hero-tag {
+    .legal-card-icon {
       transition: none;
     }
 

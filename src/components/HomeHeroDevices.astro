@@ -49,71 +49,43 @@ const stats = [
 <div class="hero-visual home-tech-visual" data-hero-stats>
   <div class="home-visual-stage">
     <div class="home-visual-scene">
-      <!-- Ambient Orbit Effect -->
-      <svg
-        class="home-visual-orbits"
-        viewBox="0 0 640 500"
-        preserveAspectRatio="xMidYMid meet"
-        aria-hidden="true"
-      >
-        <defs>
-          <filter id="node-glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur
-              in="SourceGraphic"
-              stdDeviation="2.5"
-              result="blur"
-            />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
+      <!-- Soft platform the devices stand on -->
+      <span class="home-platform" aria-hidden="true"></span>
 
-        <!-- Elegant primary orbital ring -->
-        <path
-          class="home-orbit-main"
-          d="M 50,250 C 50,115 170,55 330,55 C 490,55 590,115 590,250 C 590,385 490,445 330,445 C 170,445 50,385 50,250 Z"
-        />
-
-        <!-- Secondary subtle arc -->
-        <path
-          class="home-orbit-secondary"
-          d="M 110,115 C 210,75 420,75 530,125"
-        />
-
-        <!-- Subtle fixed orbit dots -->
-        <circle cx="210" cy="74" r="2.5" class="home-orbit-dot" />
-        <circle cx="470" cy="85" r="2.5" class="home-orbit-dot" />
-        <circle cx="582" cy="190" r="2.5" class="home-orbit-dot" />
-        <circle cx="68" cy="310" r="2.5" class="home-orbit-dot" />
-        <circle cx="485" cy="420" r="2.5" class="home-orbit-dot" />
-
-        <!-- Traveling glowing orbit nodes -->
-        <circle
-          class="home-orbit-node is-orange"
-          r="3.5"
-          filter="url(#node-glow)"
-        >
-          <animateMotion
-            dur="22s"
-            repeatCount="indefinite"
-            path="M 50,250 C 50,115 170,55 330,55 C 490,55 590,115 590,250 C 590,385 490,445 330,445 C 170,445 50,385 50,250 Z"
-          />
-        </circle>
-        <circle
-          class="home-orbit-node is-orange node-secondary"
-          r="2.5"
-          filter="url(#node-glow)"
-        >
-          <animateMotion
-            dur="22s"
-            begin="-11s"
-            repeatCount="indefinite"
-            path="M 50,250 C 50,115 170,55 330,55 C 490,55 590,115 590,250 C 590,385 490,445 330,445 C 170,445 50,385 50,250 Z"
-          />
-        </circle>
-      </svg>
+      <!-- Floating glass tiles behind the devices -->
+      <div class="home-glass-tiles" aria-hidden="true">
+        <span class="home-glass-tile is-code tone-teal" style="--t: 0">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4.5" width="18" height="15" rx="3" class="duo" />
+            <path d="m7.5 10 2.75 2.25L7.5 14.5M12.5 15h4" />
+          </svg>
+        </span>
+        <span class="home-glass-tile is-cloud tone-blue" style="--t: 1">
+          <svg viewBox="0 0 24 24">
+            <path d="M6.5 7.7v8.6M17.5 10.2v.8a4.5 4.5 0 0 1-4.5 4.5H8.6" />
+            <circle cx="6.5" cy="5.5" r="2.2" class="duo" />
+            <circle cx="6.5" cy="18.5" r="2.2" class="duo" />
+            <circle cx="17.5" cy="8" r="2.2" class="solid" />
+          </svg>
+        </span>
+        <span class="home-glass-tile is-chart tone-gold" style="--t: 3">
+          <svg viewBox="0 0 24 24">
+            <path d="M7.6 7.6 10.4 10.4M16.4 7.6l-2.8 2.8M7.6 16.4l2.8-2.8M16.4 16.4l-2.8-2.8M8 6h8M6 8v8" />
+            <circle cx="6" cy="6" r="2.1" class="duo" />
+            <circle cx="18" cy="6" r="2.1" class="duo" />
+            <circle cx="6" cy="18" r="2.1" class="duo" />
+            <circle cx="18" cy="18" r="2.1" class="duo" />
+            <circle cx="12" cy="12" r="2.4" class="solid" />
+          </svg>
+        </span>
+        <span class="home-glass-tile is-gear tone-orange" style="--t: 4">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z" class="duo" />
+            <path d="M12 9.6V6M14.1 13.2l3.1 1.8M9.9 13.2l-3.1 1.8" />
+            <circle cx="12" cy="12" r="2.4" class="solid" />
+          </svg>
+        </span>
+      </div>
 
       <!-- Laptop Mockup -->
       <figure class="home-laptop">
@@ -193,137 +165,103 @@ const stats = [
             <!-- Main Content -->
             <div class="home-dashboard-main">
               <div class="home-dashboard-topbar">
-                <span>YOUR WORKSPACE</span>
-                <span class="home-dashboard-info" title="Workspace Info">
-                  ⓘ
+                <span class="dashboard-welcome">Welcome back!</span>
+                <span class="home-dashboard-dots">
+                  <i></i>
+                  <i></i>
                 </span>
               </div>
-              <div class="home-dashboard-heading">
-                <span class="dashboard-kicker">Technology overview</span>
-                <p class="dashboard-title">Solutions for what’s next.</p>
-              </div>
+              <p class="dashboard-title">Solutions for what’s next.</p>
 
-              <!-- 5 Services in 2 Columns -->
-              <div class="home-dashboard-services">
-                <div class="home-dashboard-service">
-                  <span class="service-icon-box tone-orange">
-                    <svg
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                    >
-                      <rect x="2.5" y="2.5" width="11" height="11" rx="2.5" />
-                      <line x1="2.5" y1="6.5" x2="13.5" y2="6.5" />
-                    </svg>
-                  </span>
-                  <span>Web Applications</span>
-                </div>
-                <div class="home-dashboard-service">
-                  <span class="service-icon-box tone-blue">
-                    <svg
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                    >
-                      <rect x="4" y="2" width="8" height="12" rx="2" />
-                      <circle cx="8" cy="11.5" r="0.75" fill="currentColor" />
-                    </svg>
-                  </span>
-                  <span>Mobile Apps</span>
-                </div>
-                <div class="home-dashboard-service">
-                  <span class="service-icon-box tone-orange">
-                    <svg
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                    >
-                      <rect x="4.5" y="4.5" width="7" height="7" rx="1.5" />
-                      <path d="M6 2v2.5M10 2v2.5M6 11.5V14M10 11.5V14M2 6h2.5M2 10h2.5M11.5 6H14M11.5 10H14" />
-                    </svg>
-                  </span>
-                  <span>AI Solutions</span>
-                </div>
-                <div class="home-dashboard-service">
-                  <span class="service-icon-box tone-blue">
-                    <svg
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                    >
-                      <path d="M4 11.5a3 3 0 0 1-.2-5.99A4 4 0 0 1 11.5 5.5a3 3 0 0 1 1 5.8 2 2 0 0 1-1.5.2H4Z" />
-                    </svg>
-                  </span>
-                  <span>Cloud Platforms</span>
-                </div>
-                <div class="home-dashboard-service service-span-two">
-                  <span class="service-icon-box tone-orange">
-                    <svg
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                    >
-                      <circle cx="4.5" cy="8" r="2.5" />
-                      <circle cx="11.5" cy="8" r="2.5" />
-                      <path d="M7 8h2" />
-                    </svg>
-                  </span>
-                  <span>Integrations</span>
-                </div>
-              </div>
-
-              <!-- Bottom Panels: Chart + Connected Services -->
-              <div class="home-dashboard-bottom">
-                <div class="home-dashboard-chart">
-                  <span>Delivery activity</span>
-                  <svg viewBox="0 0 180 50" preserveAspectRatio="none">
+              <div class="home-dashboard-analytics">
+                <div class="home-dash-panel home-dash-line">
+                  <svg viewBox="0 0 200 100" preserveAspectRatio="none">
                     <defs>
                       <linearGradient
-                        id="chart-wave-grad"
+                        id="home-line-stroke"
+                        gradientUnits="userSpaceOnUse"
                         x1="0"
                         y1="0"
-                        x2="0"
-                        y2="1"
+                        x2="200"
+                        y2="0"
+                      >
+                        <stop offset="0" stop-color="#ee5d10" />
+                        <stop offset="0.5" stop-color="#e09b16" />
+                        <stop offset="1" stop-color="#2f6fd6" />
+                      </linearGradient>
+                      <linearGradient
+                        id="home-line-fill"
+                        x1="0"
+                        y1="0"
+                        x2="1"
+                        y2="0"
                       >
                         <stop
-                          offset="0%"
-                          stop-color="#3b82f6"
-                          stop-opacity="0.28"
+                          offset="0"
+                          stop-color="#ee5d10"
+                          stop-opacity="0.14"
                         />
                         <stop
-                          offset="100%"
-                          stop-color="#3b82f6"
-                          stop-opacity="0.02"
+                          offset="0.5"
+                          stop-color="#e09b16"
+                          stop-opacity="0.14"
+                        />
+                        <stop
+                          offset="1"
+                          stop-color="#2f6fd6"
+                          stop-opacity="0.22"
                         />
                       </linearGradient>
                     </defs>
+                    <path class="dash-grid" d="M0 25H200M0 50H200M0 75H200" />
                     <path
-                      class="chart-area"
-                      fill="url(#chart-wave-grad)"
-                      d="M0 36 C25 34 35 22 55 26 S80 33 100 17 S135 25 155 11 S170 13 180 5 V50 H0 Z"
+                      class="dash-area"
+                      d="M0 86 22 72 42 76 64 58 86 63 108 46 130 51 152 34 174 30 196 10V100H0z"
+                      fill="url(#home-line-fill)"
                     />
                     <path
-                      class="chart-line"
-                      d="M0 36 C25 34 35 22 55 26 S80 33 100 17 S135 25 155 11 S170 13 180 5"
+                      class="dash-line"
+                      pathLength="1"
+                      d="M0 86 22 72 42 76 64 58 86 63 108 46 130 51 152 34 174 30 196 10"
+                    />
+                  </svg>
+                  <i class="dash-line-dot"></i>
+                </div>
+                <div class="home-dash-panel home-dash-donut">
+                  <svg viewBox="0 0 36 36">
+                    <circle class="donut-track" cx="18" cy="18" r="13" />
+                    <circle
+                      class="donut-seg"
+                      cx="18"
+                      cy="18"
+                      r="13"
+                      pathLength="100"
+                      style="--seg: 38; --off: 0; --c: #2f6fd6; --d: 0"
+                    />
+                    <circle
+                      class="donut-seg"
+                      cx="18"
+                      cy="18"
+                      r="13"
+                      pathLength="100"
+                      style="--seg: 22; --off: -39; --c: #ee5d10; --d: 1"
+                    />
+                    <circle
+                      class="donut-seg"
+                      cx="18"
+                      cy="18"
+                      r="13"
+                      pathLength="100"
+                      style="--seg: 12; --off: -62; --c: #14a3a8; --d: 2"
                     />
                   </svg>
                 </div>
-                <div class="home-dashboard-status">
-                  <span>CONNECTED SERVICES</span>
-                  <b>
-                    <i class="status-indicator"></i> Web applications
-                  </b>
-                  <b>
-                    <i class="status-indicator"></i> AI solutions
-                  </b>
-                  <b>
-                    <i class="status-indicator"></i> Cloud platforms
-                  </b>
+                <div class="home-dash-panel home-dash-bars">
+                  <i style="--h: 38%; --b: 0; --c: #14a3a8"></i>
+                  <i style="--h: 62%; --b: 1; --c: #2f6fd6"></i>
+                  <i style="--h: 48%; --b: 2; --c: #e09b16"></i>
+                  <i style="--h: 80%; --b: 3; --c: #ee5d10"></i>
+                  <i style="--h: 96%; --b: 4; --c: #145aa8"></i>
                 </div>
               </div>
             </div>
@@ -343,72 +281,33 @@ const stats = [
         <div class="home-phone-screen" aria-hidden="true">
           <div class="home-phone-notch"></div>
           <div class="home-phone-topbar">
-            <span>9:41</span>
-            <span class="phone-signals">
-              <svg
-                viewBox="0 0 18 10"
-                width="16"
-                height="8"
-                fill="currentColor"
-              >
-                <rect x="0" y="5" width="2.5" height="5" rx="0.5" />
-                <rect x="3.5" y="3" width="2.5" height="7" rx="0.5" />
-                <rect x="7" y="1" width="2.5" height="9" rx="0.5" />
-                <rect
-                  x="11"
-                  y="2"
-                  width="6"
-                  height="7"
-                  rx="1.5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1"
-                />
-                <rect x="12" y="3.5" width="4" height="4" rx="0.5" />
-              </svg>
+            <span class="phone-brand">
+              <span class="phone-brand-mark"></span>INCAENDO
+            </span>
+            <span class="phone-menu">
+              <i></i>
+              <i></i>
+              <i></i>
             </span>
           </div>
-          <div class="home-phone-greeting">
-            <span class="phone-kicker">YOUR WORKSPACE</span>
-            <p class="phone-headline">
-              Build around
-              <br />
-              your business.
-            </p>
-          </div>
-          <div class="home-phone-card">
-            <span class="home-phone-card-icon">iN</span>
-            <div class="phone-card-copy">
-              <b>Digital services.</b>
-              <small>Explore your options</small>
-            </div>
-          </div>
-          <div class="home-phone-section">
-            <span>Your solutions</span>
-            <span class="phone-view-all">View all</span>
-          </div>
+          <p class="phone-headline">
+            Build around
+            <br />
+            your business.
+          </p>
           <div class="home-phone-list">
-            <div class="home-phone-row">
-              <span class="phone-dot tone-orange"></span>
-              <span>Web applications</span>
-              <b>›</b>
-            </div>
-            <div class="home-phone-row">
-              <span class="phone-dot tone-blue"></span>
-              <span>AI solutions</span>
-              <b>›</b>
-            </div>
-            <div class="home-phone-row">
-              <span class="phone-dot tone-orange"></span>
-              <span>Cloud platforms</span>
-              <b>›</b>
-            </div>
-          </div>
-          <div class="home-phone-tabs">
-            <span class="tab-indicator is-active"></span>
-            <span class="tab-indicator"></span>
-            <span class="tab-indicator"></span>
-            <span class="tab-indicator"></span>
+            {[
+              'Web Applications',
+              'Mobile Apps',
+              'AI Automation',
+              'Cloud & Data',
+            ].map((label, index) => (
+              <div class="home-phone-row" style={`--r: ${index}`}>
+                <span class="phone-row-icon" />
+                <span>{label}</span>
+                <b>›</b>
+              </div>
+            ))}
           </div>
         </div>
         <figcaption class="visually-hidden">
@@ -606,49 +505,124 @@ const stats = [
     overflow: visible;
   }
 
-  /* Orbit Rings and Glowing Nodes */
-  .home-visual-orbits {
+  /* Platform under the devices */
+  .home-platform {
     position: absolute;
     z-index: 0;
+    top: 60%;
+    left: 6%;
+    width: 86%;
+    height: 20%;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at 50% 40%,
+      rgb(255 255 255 / 95%),
+      rgb(253 237 227 / 92%) 55%,
+      rgb(253 237 227 / 0%) 72%
+    );
+    box-shadow: 0 30px 50px -30px rgb(194 76 18 / 22%);
+    animation: home-glow-arrive 900ms ease 250ms both;
+  }
+
+  /* Glass tiles: light orange glass with two-tone icons, floating slowly */
+  .home-glass-tiles {
+    position: absolute;
+    z-index: 1;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    fill: none;
     pointer-events: none;
-    transform-origin: center center;
-    animation: home-orbits-arrive 760ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
   }
-
-  .home-orbit-main {
-    stroke: rgb(201 84 43 / 26%);
-    stroke-width: 1.25;
+  .home-glass-tile {
+    position: absolute;
+    display: grid;
+    width: 12.5%;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 90%);
+    border-radius: 24%;
+    background: linear-gradient(150deg, #ffffff 0%, #fff3ea 55%, #fde3d2 100%);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -6px 12px rgb(238 93 16 / 7%),
+      0 18px 30px -16px rgb(194 76 18 / 30%);
+    color: var(--color-blue, #145aa8);
+    animation:
+      home-tile-arrive 700ms var(--ease-out) calc(300ms + var(--t) * 120ms) both,
+      home-tile-float 7s ease-in-out calc(var(--t) * -1.2s) infinite alternate;
+  }
+  .home-glass-tile svg {
+    width: 46%;
+    height: 46%;
+    fill: none;
+    stroke: currentColor;
     stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+  /* Two-tone icons in the same colours as the Services hero cards */
+  .home-glass-tile svg .duo {
+    fill: var(--duo);
+  }
+  .home-glass-tile svg .solid {
+    fill: currentColor;
+  }
+  .home-glass-tile.tone-teal {
+    --duo: #b9e9e5;
+    color: #0b7f82;
+  }
+  .home-glass-tile.tone-blue {
+    --duo: #d7e5fa;
+    color: #2f6fd6;
+  }
+  .home-glass-tile.tone-gold {
+    --duo: #fae7a8;
+    color: #996800;
+  }
+  .home-glass-tile.tone-gold svg .solid {
+    fill: #e09b16;
+  }
+  .home-glass-tile.tone-orange {
+    --duo: #f5d4c2;
+    color: var(--color-orange-text, #b5450b);
+  }
+  .home-glass-tile.tone-orange svg .solid {
+    fill: var(--color-orange, #ee5d10);
   }
 
-  .home-orbit-secondary {
-    stroke: rgb(84 123 157 / 20%);
-    stroke-width: 1;
-    stroke-dasharray: 4 6;
+  .home-glass-tile.is-code {
+    top: 27%;
+    left: 3%;
+    rotate: -8deg;
   }
-
-  .home-orbit-dot {
-    fill: rgb(201 84 43 / 38%);
+  .home-glass-tile.is-cloud {
+    top: 42%;
+    left: 1%;
+    width: 11%;
+    rotate: 6deg;
   }
-
-  .home-orbit-node {
-    fill: #ff7a3d;
-    filter: drop-shadow(0 0 4px rgb(201 84 43 / 60%));
-    animation: home-node-pulse 3.8s ease-in-out infinite;
+  /* The two top tiles sit centred in the gap between the 500+ and
+     2012 cards (31.5% to 68.5%), clear of both. */
+  .home-glass-tile.is-chart {
+    top: 4%;
+    left: 37%;
+    width: 11%;
+    rotate: 5deg;
   }
-
-  .home-orbit-node.node-secondary {
-    fill: #ff9d66;
-    opacity: 0.85;
+  .home-glass-tile.is-gear {
+    top: 2%;
+    left: 52%;
+    width: 11%;
+    rotate: -6deg;
+  }
+  .home-glass-tile.is-gear svg {
+    animation: home-gear-spin 14s linear infinite;
   }
 
   /* Laptop Styling */
+  /* Angled like the reference banner: the right side comes forward and
+     the screen leans back a little. */
   .home-laptop {
+    --device-tilt: perspective(1600px) rotateY(-19deg) rotateX(6deg)
+      rotateZ(-1deg);
     position: absolute;
     z-index: 2;
     top: 17%;
@@ -659,6 +633,13 @@ const stats = [
     animation:
       home-device-arrive 760ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both,
       home-laptop-float 10s ease-in-out 960ms infinite;
+  }
+
+  .home-laptop-screen,
+  .home-phone-screen {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    backface-visibility: hidden;
   }
 
   .home-laptop-screen {
@@ -708,8 +689,8 @@ const stats = [
     padding: 6% 5%;
     border-right: 1px solid #f0f3f6;
     background: #f8fafc;
-    color: #64748b;
-    font-size: clamp(5px, 1.25cqi, 7.5px);
+    color: #475569;
+    font-size: clamp(6px, 1.55cqi, 9.5px);
     line-height: 1;
   }
 
@@ -748,8 +729,8 @@ const stats = [
   }
 
   .home-dashboard-nav svg {
-    width: 7.5px;
-    height: 7.5px;
+    width: 9px;
+    height: 9px;
     flex: none;
   }
 
@@ -796,142 +777,145 @@ const stats = [
     font-weight: 700;
   }
 
-  .home-dashboard-heading {
-    display: grid;
-    gap: 2px;
-    margin-block: 2.5% 3%;
-  }
-
-  .dashboard-kicker {
-    color: #8b99aa;
-    font-size: clamp(4.5px, 1cqi, 6px);
-    font-weight: 600;
-  }
-
   .dashboard-title {
     margin: 0;
     color: var(--color-navy);
     font-family: var(--font-heading);
-    font-size: clamp(8px, 1.95cqi, 11.5px);
+    font-size: clamp(9px, 2.3cqi, 13.5px);
     font-weight: 750;
     letter-spacing: -0.02em;
     word-spacing: 0.02em;
     line-height: 1.15;
   }
 
-  .home-dashboard-services {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
-  }
-
-  .home-dashboard-service {
-    display: flex;
-    min-width: 0;
-    min-height: 22px;
-    align-items: center;
-    gap: 5px;
-    padding: 3px 5px;
-    border: 1px solid #edf1f5;
-    border-radius: 5px;
-    background: #ffffff;
-    box-shadow: 0 1px 3px rgb(16 27 45 / 3%);
-    color: #334155;
-    font-size: clamp(5px, 1.2cqi, 7px);
+  .home-dashboard-topbar .dashboard-welcome {
+    color: #5b6b7e;
+    font-size: clamp(6px, 1.5cqi, 9px);
+    font-style: italic;
     font-weight: 600;
-    line-height: 1.1;
+    letter-spacing: 0;
+  }
+  .home-dashboard-dots {
+    display: flex;
+    gap: 3px;
+  }
+  .home-dashboard-dots i {
+    width: 7px;
+    height: 7px;
+    border: 1px solid #d6dee7;
+    border-radius: 50%;
   }
 
-  .home-dashboard-service.service-span-two {
-    grid-column: 1 / 2;
-  }
-
-  .service-icon-box {
-    display: grid;
-    width: 11px;
-    height: 11px;
-    flex: none;
-    place-items: center;
-    border-radius: 3px;
-  }
-
-  .service-icon-box.tone-orange {
-    background: #fbeee7;
-    color: var(--color-orange-dark);
-  }
-
-  .service-icon-box.tone-blue {
-    background: #e7eff7;
-    color: var(--color-blue);
-  }
-
-  .service-icon-box svg {
-    width: 7.5px;
-    height: 7.5px;
-  }
-
-  .home-dashboard-bottom {
+  .home-dashboard-analytics {
     display: grid;
     min-height: 0;
     flex: 1;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.6fr 1fr;
+    grid-template-rows: 1fr 1fr;
     gap: 6px;
     margin-top: 6px;
   }
-
-  .home-dashboard-chart,
-  .home-dashboard-status {
+  .home-dash-panel {
     position: relative;
-    display: flex;
     min-width: 0;
-    flex-direction: column;
-    gap: 4px;
+    min-height: 0;
     overflow: hidden;
-    padding: 5px 6px;
     border: 1px solid #edf1f5;
-    border-radius: 5px;
+    border-radius: 6px;
     background: #ffffff;
-    box-shadow: 0 1px 3px rgb(16 27 45 / 3%);
+    box-shadow: 0 2px 6px rgb(16 27 45 / 5%);
   }
 
-  .home-dashboard-chart > span,
-  .home-dashboard-status > span {
-    color: #64748b;
-    font-size: clamp(4.5px, 1cqi, 6px);
-    font-weight: 700;
-    letter-spacing: 0.04em;
+  /* Line chart: draws itself, holds, fades and draws again */
+  .home-dash-line {
+    grid-row: 1 / span 2;
+    padding: 10% 6% 8%;
   }
-
-  .home-dashboard-chart > svg {
+  .home-dash-line svg {
+    display: block;
     width: 100%;
-    flex: 1;
-    min-height: 12px;
+    height: 100%;
     overflow: visible;
   }
-
-  .home-dashboard-chart .chart-line {
+  .dash-grid {
     fill: none;
-    stroke: #3b82f6;
-    stroke-width: 2;
+    stroke: #eef2f6;
+    stroke-width: 1;
     vector-effect: non-scaling-stroke;
   }
-
-  .home-dashboard-status b {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    color: #475569;
-    font-size: clamp(4.5px, 0.95cqi, 6px);
-    font-weight: 550;
-    white-space: nowrap;
+  .dash-line {
+    fill: none;
+    stroke: url(#home-line-stroke);
+    stroke-dasharray: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    animation: home-line-draw 8s ease-in-out 1s infinite both;
+  }
+  .dash-area {
+    animation: home-area-fade 8s ease-in-out 1s infinite both;
+  }
+  .dash-line-dot {
+    position: absolute;
+    top: calc(10% + 10% * 0.84);
+    right: calc(6% + 2% * 0.88);
+    width: 6px;
+    height: 6px;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    background: #2d7be0;
+    box-shadow: 0 0 0 3px rgb(45 123 224 / 22%);
+    animation: home-dot-pulse 8s ease-in-out 1s infinite both;
   }
 
-  .status-indicator {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 0 1px rgb(34 197 94 / 30%);
+  /* Donut: fills to its value in step with the line */
+  .home-dash-donut {
+    display: grid;
+    place-items: center;
+  }
+  .home-dash-donut svg {
+    width: 72%;
+    height: 72%;
+    rotate: -90deg;
+  }
+  .donut-track,
+  .donut-seg {
+    fill: none;
+    stroke-width: 5.5;
+  }
+  .donut-track {
+    stroke: #e8eef5;
+  }
+  /* Three coloured parts that fill one after another */
+  .donut-seg {
+    stroke: var(--c);
+    stroke-dasharray: 0 100;
+    stroke-dashoffset: var(--off);
+    animation: home-donut-seg 8s ease-in-out calc(1s + var(--d) * 250ms)
+      infinite both;
+  }
+
+  /* Bars: one colour each, rising one after another */
+  .home-dash-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 9%;
+    padding: 14% 12% 12%;
+  }
+  .home-dash-bars i {
+    width: 100%;
+    height: var(--h);
+    border-radius: 2px 2px 1px 1px;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--c) 75%, #fff),
+      var(--c)
+    );
+    transform-origin: bottom;
+    animation: home-bar-rise 8s ease-in-out calc(1s + var(--b) * 120ms) infinite
+      both;
   }
 
   .home-laptop-base {
@@ -958,6 +942,8 @@ const stats = [
 
   /* Smartphone Mockup */
   .home-phone {
+    --device-tilt: perspective(1200px) rotateY(-17deg) rotateX(4deg)
+      rotateZ(1deg);
     position: absolute;
     z-index: 4;
     top: 27%;
@@ -1004,35 +990,38 @@ const stats = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 5.5px;
-    font-weight: 700;
-    line-height: 1;
-    color: #1e293b;
+    margin-top: 6px;
   }
-
-  .phone-signals {
+  .phone-brand {
     display: flex;
     align-items: center;
-    color: #334155;
-  }
-
-  .home-phone-greeting {
-    display: grid;
-    gap: 2.5px;
-    margin-block: 8px 6px;
-  }
-
-  .phone-kicker {
-    color: var(--color-orange-dark);
-    font-size: 5px;
+    gap: 3px;
+    color: var(--color-navy);
+    font-size: 6.5px;
     font-weight: 800;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
+  }
+  .phone-brand-mark {
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--color-orange);
+  }
+  .phone-menu {
+    display: grid;
+    gap: 1.5px;
+  }
+  .phone-menu i {
+    display: block;
+    width: 7px;
+    height: 1px;
+    background: #64748b;
   }
 
   .phone-headline {
-    margin: 0;
+    margin: 9px 0 8px;
     font-family: var(--font-heading);
-    font-size: clamp(7.5px, 1.85cqi, 10.5px);
+    font-size: clamp(8.5px, 2.15cqi, 12px);
     font-weight: 750;
     letter-spacing: -0.025em;
     word-spacing: 0.025em;
@@ -1040,94 +1029,41 @@ const stats = [
     color: var(--color-navy);
   }
 
-  .home-phone-card {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 5px;
-    border: 1px solid #edf1f5;
-    border-radius: 6px;
-    background: #ffffff;
-    box-shadow: 0 1px 3px rgb(16 27 45 / 4%);
-  }
-
-  .home-phone-card-icon {
-    display: grid;
-    width: 17px;
-    height: 17px;
-    flex: none;
-    place-items: center;
-    border-radius: 4px;
-    background: #ff5722;
-    color: #ffffff;
-    font-size: 6px;
-    font-weight: 800;
-  }
-
-  .phone-card-copy {
-    display: grid;
-    min-width: 0;
-    gap: 1px;
-  }
-
-  .phone-card-copy b {
-    font-size: 5.8px;
-    font-weight: 700;
-    color: var(--color-navy);
-    white-space: nowrap;
-  }
-
-  .phone-card-copy small {
-    color: #64748b;
-    font-size: 4.8px;
-    line-height: 1;
-    white-space: nowrap;
-  }
-
-  .home-phone-section {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-block: 6px 3px;
-    font-size: 5.8px;
-    font-weight: 700;
-    color: var(--color-navy);
-  }
-
-  .phone-view-all {
-    color: var(--color-orange-dark);
-    font-size: 5px;
-  }
-
   .home-phone-list {
     display: grid;
-    gap: 2px;
+    gap: 3px;
   }
 
   .home-phone-row {
     display: flex;
-    min-height: 18px;
+    min-height: 20px;
     align-items: center;
     gap: 4px;
-    border-bottom: 1px solid #f1f5f9;
-    font-size: 5.4px;
-    font-weight: 600;
-    color: #334155;
+    padding: 0 4px;
+    border: 1px solid #f0f3f6;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(16 27 45 / 4%);
+    color: #1e293b;
+    font-size: 6.6px;
+    font-weight: 650;
+    white-space: nowrap;
+    animation: home-row-in 500ms var(--ease-out) calc(900ms + var(--r) * 110ms)
+      both;
   }
 
-  .phone-dot {
-    width: 5px;
-    height: 5px;
+  .home-phone-row > span:nth-child(2) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .phone-row-icon {
+    width: 6px;
+    height: 6px;
     flex: none;
+    border: 1.2px solid var(--color-orange);
     border-radius: 2px;
-  }
-
-  .phone-dot.tone-orange {
-    background: #ff5722;
-  }
-
-  .phone-dot.tone-blue {
-    background: #3b82f6;
   }
 
   .home-phone-row > b {
@@ -1135,24 +1071,6 @@ const stats = [
     color: #94a3b8;
     font-size: 8px;
     font-weight: 400;
-  }
-
-  .home-phone-tabs {
-    display: flex;
-    justify-content: space-around;
-    margin-top: auto;
-    padding-top: 4px;
-  }
-
-  .tab-indicator {
-    width: 6px;
-    height: 6px;
-    border-radius: 2px;
-    background: #e2e8f0;
-  }
-
-  .tab-indicator.is-active {
-    background: var(--color-orange);
   }
 
   /* 5 Floating Metric Cards */
@@ -1174,13 +1092,13 @@ const stats = [
     align-items: center;
     gap: clamp(6px, 1.8cqi, 11px);
     padding: clamp(8px, 1.7cqi, 11px);
-    border: 1px solid rgb(16 27 45 / 7%);
-    border-radius: clamp(12px, 1.8cqi, 16px);
+    border: 1px solid rgb(16 27 45 / 6%);
+    border-radius: clamp(14px, 3cqi, 22px);
     background: #ffffff;
     box-shadow:
       0 1px 0 rgb(255 255 255 / 95%) inset,
-      0 14px 30px rgb(16 27 45 / 8%),
-      0 2px 6px rgb(16 27 45 / 3%);
+      0 22px 40px -14px rgb(16 27 45 / 16%),
+      0 2px 6px rgb(16 27 45 / 4%);
     pointer-events: auto;
     animation:
       home-card-arrive 650ms cubic-bezier(0.16, 1, 0.3, 1)
@@ -1228,19 +1146,13 @@ const stats = [
     flex: none;
     aspect-ratio: 1;
     place-items: center;
-    border-radius: 9px;
-    background: #fbeee7;
-    color: var(--color-orange-dark);
-  }
-
-  .hero-callout-blue .home-stat-icon {
-    background: #e8f1f8;
-    color: var(--color-blue);
+    color: var(--color-orange);
   }
 
   .home-stat-icon svg {
-    width: 60%;
-    height: 60%;
+    width: 88%;
+    height: 88%;
+    stroke-width: 1.8;
   }
 
   .home-stat-copy {
@@ -1331,17 +1243,6 @@ const stats = [
   }
 
   /* Keyframe Animations */
-  @keyframes home-orbits-arrive {
-    from {
-      opacity: 0;
-      transform: scale(0.92);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
   @keyframes home-glow-arrive {
     from {
       opacity: 0;
@@ -1354,11 +1255,11 @@ const stats = [
   @keyframes home-device-arrive {
     from {
       opacity: 0;
-      transform: perspective(1400px) translateY(18px) scale(0.94);
+      transform: var(--device-tilt) translateY(18px);
     }
     to {
       opacity: 1;
-      transform: perspective(1400px) translateY(0) scale(1);
+      transform: var(--device-tilt);
     }
   }
 
@@ -1383,36 +1284,122 @@ const stats = [
     }
   }
 
+  /* Devices keep their 3D angle while they float */
   @keyframes home-laptop-float {
     0%,
     100% {
-      transform: perspective(1400px) rotateY(-2deg) rotateX(0.5deg);
+      transform: var(--device-tilt);
     }
     50% {
-      transform: perspective(1400px) rotateY(-2deg) rotateX(0.5deg)
-        translateY(-3.5px);
+      transform: var(--device-tilt) translateY(-3.5px);
     }
   }
 
   @keyframes home-phone-float {
     0%,
     100% {
-      transform: rotate(1deg);
+      transform: var(--device-tilt);
     }
     50% {
-      transform: rotate(1deg) translateY(-3px);
+      transform: var(--device-tilt) translateY(-3px);
     }
   }
 
-  @keyframes home-node-pulse {
-    0%,
-    100% {
-      opacity: 0.8;
-      transform: scale(1);
+  @keyframes home-tile-arrive {
+    from {
+      opacity: 0;
+      scale: 0.8;
     }
-    50% {
+  }
+  @keyframes home-tile-float {
+    to {
+      translate: 0 -7px;
+    }
+  }
+  @keyframes home-gear-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes home-row-in {
+    from {
+      opacity: 0;
+      translate: 6px 0;
+    }
+  }
+  /* One 8s cycle shared by the dashboard: draw, hold, fade, repeat */
+  @keyframes home-line-draw {
+    0% {
+      stroke-dashoffset: 1;
       opacity: 1;
-      transform: scale(1.25);
+    }
+    22%,
+    86% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    96%,
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes home-area-fade {
+    0%,
+    10% {
+      opacity: 0;
+    }
+    28%,
+    86% {
+      opacity: 1;
+    }
+    96%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes home-dot-pulse {
+    0%,
+    20% {
+      opacity: 0;
+      scale: 0.4;
+    }
+    26%,
+    86% {
+      opacity: 1;
+      scale: 1;
+    }
+    56% {
+      box-shadow: 0 0 0 6px rgb(45 123 224 / 8%);
+    }
+    96%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes home-donut-seg {
+    0% {
+      stroke-dasharray: 0 100;
+    }
+    22%,
+    84% {
+      stroke-dasharray: var(--seg) 100;
+    }
+    96%,
+    100% {
+      stroke-dasharray: 0 100;
+    }
+  }
+  @keyframes home-bar-rise {
+    0% {
+      transform: scaleY(0.08);
+    }
+    20%,
+    86% {
+      transform: scaleY(1);
+    }
+    100% {
+      transform: scaleY(0.08);
     }
   }
 
@@ -1441,20 +1428,83 @@ const stats = [
     .home-visual-scene {
       position: relative;
       width: 100%;
-      aspect-ratio: 600 / 390;
+      aspect-ratio: 600 / 450;
     }
 
+    /* Bigger devices; the tiles sit in a band above them */
     .home-laptop {
-      top: 10%;
-      left: 10%;
-      width: 74%;
+      top: 21%;
+      left: 2%;
+      width: 79%;
     }
 
     .home-phone {
-      top: 22%;
-      right: 2.5%;
-      width: 20%;
-      height: 58%;
+      top: 30%;
+      right: 1%;
+      width: 23%;
+      height: 60%;
+      padding: 2.5px;
+      border-radius: 14px;
+    }
+
+    .home-phone-screen {
+      padding: 6px 5px 5px;
+      border-radius: 11px;
+    }
+
+    .home-phone-row > b {
+      display: none;
+    }
+
+    /* Smaller text so labels fit the narrow phone and sidebar */
+    .home-phone-row {
+      min-height: 17px;
+      padding: 0 3px;
+      font-size: 5.6px;
+    }
+
+    .phone-brand {
+      font-size: 5.6px;
+    }
+
+    .phone-headline {
+      margin-block: 7px 6px;
+      font-size: 8px;
+    }
+
+    .home-dashboard-sidebar {
+      font-size: 5.4px;
+    }
+
+    .home-platform {
+      top: 68%;
+      left: 2%;
+      width: 96%;
+    }
+
+    /* All four tiles in one row above the devices */
+    .home-glass-tile.is-code {
+      top: 3%;
+      left: 5%;
+      width: 12.5%;
+    }
+
+    .home-glass-tile.is-cloud {
+      top: 0;
+      left: 30%;
+      width: 12.5%;
+    }
+
+    .home-glass-tile.is-chart {
+      top: 4%;
+      left: 55%;
+      width: 12.5%;
+    }
+
+    .home-glass-tile.is-gear {
+      top: 1%;
+      left: 80%;
+      width: 12.5%;
     }
 
     .home-stat-cards {
@@ -1495,11 +1545,21 @@ const stats = [
 
   /* Accessibility: Prefers Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
-    .home-visual-orbits .home-orbit-node {
-      display: none;
+    .home-platform,
+    .home-glass-tile,
+    .home-glass-tile svg,
+    .home-phone-row,
+    .dash-line,
+    .dash-area,
+    .dash-line-dot,
+    .donut-seg,
+    .home-dash-bars i {
+      animation: none !important;
+    }
+    .donut-seg {
+      stroke-dasharray: var(--seg) 100;
     }
 
-    .home-visual-orbits,
     .home-visual-stage::before,
     .home-laptop,
     .home-phone,
@@ -1511,6 +1571,12 @@ const stats = [
 
     .home-stat-card:hover {
       transform: none !important;
+    }
+
+    /* Still devices keep their angle */
+    .home-laptop,
+    .home-phone {
+      transform: var(--device-tilt) !important;
     }
   }
 </style>

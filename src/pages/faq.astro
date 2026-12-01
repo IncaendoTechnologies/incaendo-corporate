@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { faqs, pages } from '../data/site-content.js'
+import HeroHighlights from '../components/HeroHighlights.astro'
+import { Code2, Layers, LifeBuoy } from 'lucide-react'
 ---
 
 <BaseLayout title={pages.faq.title} description={pages.faq.description}>
@@ -18,6 +20,26 @@ import { faqs, pages } from '../data/site-content.js'
             Find clear, direct answers about Incaendo’s services, technologies,
             custom application development, and ongoing support.
           </p>
+          <HeroHighlights
+            label="What the answers cover"
+            items={[
+              {
+                icon: Layers,
+                title: 'Services and technologies',
+                text: 'What we build and the tools we use.',
+              },
+              {
+                icon: Code2,
+                title: 'Custom development',
+                text: 'How projects are planned, built and delivered.',
+              },
+              {
+                icon: LifeBuoy,
+                title: 'Ongoing support',
+                text: 'Help after launch, maintenance and updates.',
+              },
+            ]}
+          />
         </div>
       </div>
     </section>

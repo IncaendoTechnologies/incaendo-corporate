@@ -8,6 +8,8 @@ const listingIncludes = [
   'How applicant information is handled',
 ]
 import TechStack from './TechStack.astro'
+import HeroHighlights from './HeroHighlights.astro'
+import { Code2, Compass, MapPin } from 'lucide-react'
 ---
 
 <section
@@ -37,11 +39,26 @@ import TechStack from './TechStack.astro'
           Explore our projects <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <div class="careers-hero-meta" aria-label="About Incaendo">
-        <span>Noida, India</span>
-        <span>Software, web, mobile &amp; AI</span>
-        <span>Building software since 2012</span>
-      </div>
+      <HeroHighlights
+        label="About working at Incaendo"
+        items={[
+          {
+            icon: MapPin,
+            title: 'Based in Noida, India',
+            text: 'Our office is in Sector 2, Noida.',
+          },
+          {
+            icon: Code2,
+            title: 'Software, web, mobile and AI',
+            text: 'Client projects across these areas.',
+          },
+          {
+            icon: Compass,
+            title: 'Know the work first',
+            text: 'See our projects and technologies before you apply.',
+          },
+        ]}
+      />
     </div>
 
     <div
@@ -121,30 +138,6 @@ import TechStack from './TechStack.astro'
 
   .careers-hero::after {
     content: none;
-  }
-
-  .careers-hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.15rem;
-    margin-top: 2.2rem;
-    color: #667283;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
-  .careers-hero-meta span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .careers-hero-meta span::before {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--color-orange);
-    content: '';
   }
 
   .careers-hero-visual {

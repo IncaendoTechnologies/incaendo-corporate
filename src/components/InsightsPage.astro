@@ -1,6 +1,8 @@
 ---
 import InsightCard from './InsightCard.astro'
 import InsightsHeroLatest from './InsightsHeroLatest.astro'
+import HeroHighlights from './HeroHighlights.astro'
+import { BookOpen, Code2, Compass } from 'lucide-react'
 import FilterBar from './FilterBar.astro'
 import Pagination from './Pagination.astro'
 import {
@@ -66,28 +68,27 @@ const filterItems = [
             </span>
           </a>
         </div>
-        <nav
-          class="insights-hero-topics hero-system__support"
-          aria-label="Browse insights by topic"
+        <HeroHighlights
+          label="What you will find here"
           data-reveal-item
-        >
-          <span class="hero-system__support-label">Explore by topic</span>
-          <ul>
-            {insightCategories.map((category) => (
-              <li>
-                <a
-                  href="#article-archive"
-                  data-insights-topic={categoryKey(category)}
-                >
-                  {category}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <p class="insights-hero-footnote" data-reveal-item>
-          Field notes on building and operating digital systems.
-        </p>
+          items={[
+            {
+              icon: BookOpen,
+              title: 'Case studies',
+              text: 'How we delivered real client projects.',
+            },
+            {
+              icon: Code2,
+              title: 'Software and web development',
+              text: 'Practical guides from the teams who build.',
+            },
+            {
+              icon: Compass,
+              title: 'Industry perspectives',
+              text: 'Choosing the right partner and approach.',
+            },
+          ]}
+        />
       </div>
       <InsightsHeroLatest />
     </div>
@@ -315,18 +316,6 @@ const filterItems = [
         })
       }
     })
-    // Hero topic links apply the matching archive filter; the link's own
-    // #article-archive href then scrolls to the filtered results.
-    page.querySelectorAll('[data-insights-topic]').forEach((link) => {
-      if (!(link instanceof HTMLElement)) return
-      link.addEventListener('click', () => {
-        const match = filters.find(
-          (button) =>
-            button.dataset.insightsFilter === link.dataset.insightsTopic,
-        )
-        if (match instanceof HTMLElement) match.click()
-      })
-    })
     if (reset instanceof HTMLButtonElement) {
       reset.addEventListener('click', () => {
         activeCategory = 'all'
@@ -381,11 +370,7 @@ const filterItems = [
     position: relative;
     z-index: 1;
   }
-  /* Side by side, the copy sits a little below the visual's top edge */
   @media (min-width: 901px) {
-    .insights-hero-copy {
-      margin-top: var(--space-7);
-    }
     /* The latest-post card lines up with the bottom of the copy */
     .insights-hero-inner > :global(.insights-hero-latest) {
       align-self: end;
@@ -395,45 +380,6 @@ const filterItems = [
   .insights-hero h1 span,
   .insights-section-heading h2 span {
     color: var(--color-orange-text);
-  }
-
-  /* Topic shortcuts under the hero actions (apply the archive filter) */
-  .insights-hero-topics ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .insights-hero-topics a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-min);
-    padding: 0.35rem 0.85rem;
-    border: 1px solid rgb(15 33 54 / 11%);
-    border-radius: 999px;
-    background: rgb(255 255 255 / 70%);
-    color: var(--color-ink);
-    font-size: 0.8rem;
-    font-weight: 600;
-    transition:
-      border-color var(--duration-fast) ease,
-      color var(--duration-fast) ease,
-      background var(--duration-fast) ease;
-  }
-
-  .insights-hero-topics a:hover {
-    border-color: rgb(168 65 33 / 36%);
-    background: #fff;
-    color: var(--color-orange-dark);
-  }
-
-  .insights-hero-footnote {
-    margin: 1.25rem 0 0;
-    color: var(--color-muted);
-    font-size: 0.75rem;
   }
 
   .insights-section-heading {

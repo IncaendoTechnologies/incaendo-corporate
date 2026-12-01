@@ -5,6 +5,7 @@ import LegalHero from '../components/LegalHero.astro'
 import {
   BadgeCheck,
   FileCheck,
+  FileText,
   Handshake,
   ScrollText,
   UserCheck,
@@ -21,13 +22,22 @@ import {
       titleLead="Terms &"
       titleAccent="conditions."
       description="These terms explain the rules and conditions that apply when you access and use Incaendo's website, products and technology services."
-      points={['Clear Terms', 'Responsible Use', 'Business Transparency']}
-      tags={[
-        'Terms of Use',
-        'User Responsibilities',
-        'Service Terms',
-        'Business Policies',
-        'Transparency',
+      points={[
+        {
+          icon: FileText,
+          title: 'Clear terms',
+          text: 'The rules for using our website and services.',
+        },
+        {
+          icon: UserCheck,
+          title: 'Responsible use',
+          text: 'What we expect from everyone who uses them.',
+        },
+        {
+          icon: Handshake,
+          title: 'Business transparency',
+          text: 'How we work with clients and partners.',
+        },
       ]}
       doc={{
         icon: ScrollText,

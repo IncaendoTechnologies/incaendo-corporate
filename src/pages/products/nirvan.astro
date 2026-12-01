@@ -2,6 +2,7 @@
 import StandaloneLayout from '../../layouts/StandaloneLayout.astro'
 import Card from '../../components/ui/Card.astro'
 import CardIcon from '../../components/ui/CardIcon.astro'
+import HeroHighlights from '../../components/HeroHighlights.astro'
 import { Image } from 'astro:assets'
 import logo from '../../assets/incaendo-logo.png'
 // Real NIRVAN product screenshot (inpatient operations dashboard).
@@ -17,7 +18,6 @@ import {
   Network,
   Activity,
   Building2,
-  CheckCircle2,
   ArrowRight,
   Sparkles,
   Check,
@@ -353,20 +353,26 @@ const softwareSchema = [
             </a>
           </div>
 
-          <div class="nirvan-hero-meta">
-            <div class="nirvan-meta-item">
-              <CheckCircle2 size={16} className="nirvan-meta-check" />
-              <span>Designed for Clinics & Hospital Networks</span>
-            </div>
-            <div class="nirvan-meta-item">
-              <CheckCircle2 size={16} className="nirvan-meta-check" />
-              <span>Role-Based Security & Compliance</span>
-            </div>
-            <div class="nirvan-meta-item">
-              <CheckCircle2 size={16} className="nirvan-meta-check" />
-              <span>Cloud or On-Premise Ready</span>
-            </div>
-          </div>
+          <HeroHighlights
+            label="Built for healthcare operations"
+            items={[
+              {
+                icon: Building2,
+                title: 'Designed for clinics and hospital networks',
+                text: 'For the day-to-day work of healthcare teams.',
+              },
+              {
+                icon: ShieldCheck,
+                title: 'Role-based security and compliance',
+                text: 'Each person sees what their role allows.',
+              },
+              {
+                icon: Network,
+                title: 'Cloud or on-premise ready',
+                text: 'Deploy the way your organisation needs.',
+              },
+            ]}
+          />
         </div>
 
         <div class="nirvan-hero-visual hero-system__visual reveal">
@@ -986,28 +992,6 @@ const softwareSchema = [
   .nirvan-btn-secondary:hover {
     border-color: var(--color-navy);
     background: #f4efe7;
-  }
-
-  .nirvan-hero-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(15, 23, 42, 0.08);
-  }
-
-  .nirvan-meta-item {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--color-ink);
-  }
-
-  .nirvan-meta-check {
-    color: var(--color-orange-text);
-    flex-shrink: 0;
   }
 
   /* Hero Visual & Interactive Mockup */
