@@ -624,6 +624,7 @@ export const articles = [
       client: 'Jubilant FoodWorks Limited',
       sector: 'Food service',
       location: 'India',
+      technologies: ['PHP'],
       challenge:
         'Operational inefficiencies due to fragmented data systems and manual financial workflows.',
       whatWeDid:
