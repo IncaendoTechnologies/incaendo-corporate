@@ -597,7 +597,7 @@ export const articles = [
     dateFormatted: 'April 11, 2025',
     isCaseStudy: true,
     // The portfolio project this case study is about (name as in
-    // src/data/projects.js): its Projects page card links here.
+    // src/data/projects.js).
     project: 'Domino’s',
     isPublishedBlog: false,
     feature: 'featured',

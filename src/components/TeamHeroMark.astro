@@ -381,6 +381,12 @@ import CardIcon from './ui/CardIcon.astro'
   /* Desktop: a taller stage and a smaller mark, so the five cards sit
      clear of the logo round its edges */
   @media (min-width: 1101px) {
+    /* The whole visual a little smaller than its column; zoom keeps the
+       mark and cards in the same arrangement */
+    .team-constellation.team-constellation {
+      width: 90%;
+      zoom: 0.9;
+    }
     .tc-stage {
       aspect-ratio: 1.32;
     }

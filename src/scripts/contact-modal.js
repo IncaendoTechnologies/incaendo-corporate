@@ -1,6 +1,34 @@
-// The popup opens by itself this long after each page has loaded. Nothing is
-// stored, so it comes back on every refresh and every new page.
-const AUTO_OPEN_MS = 3000
+// The popup opens by itself at most twice in a visit (one browser tab): once
+// shortly after the home page loads, and once on another page for a visitor
+// who stays there a while. Opening it by hand or sending the form ends both.
+const HOME_AUTO_OPEN_MS = 3000
+const LATER_AUTO_OPEN_MS = 20000
+const SHOWN_KEYS = {
+  home: 'contact-popup-home',
+  later: 'contact-popup-later',
+}
+// Used as well as sessionStorage, which some privacy settings block.
+const shownThisPage = new Set()
+
+function wasShown(key) {
+  if (shownThisPage.has(key)) return true
+  try {
+    return window.sessionStorage.getItem(key) === '1'
+  } catch {
+    return false
+  }
+}
+
+function markShown(key) {
+  shownThisPage.add(key)
+  try {
+    window.sessionStorage.setItem(key, '1')
+  } catch {
+    // Storage blocked: remembered for this page only.
+  }
+}
+
+const markAllShown = () => Object.values(SHOWN_KEYS).forEach(markShown)
 // The "Book a call" bubble appears after the page has been still this long.
 const TIP_IDLE_MS = 2000
 let tipTimer = 0
@@ -77,7 +105,7 @@ function initContactModal() {
 
   const openModal = () => {
     hideTip()
-    // Opened by hand or by the timer: either way, no second opening.
+    // Opened by hand or by the timer: no second opening on this page.
     window.clearTimeout(autoOpenTimer)
     if (overlay.classList.contains('is-open')) return
     lastFocused = document.activeElement
@@ -126,14 +154,36 @@ function initContactModal() {
   })
 
   // The floating contact button works on every page, the contact page too.
-  fab?.addEventListener('click', openModal)
+  const openByHand = () => {
+    markAllShown()
+    openModal()
+  }
+  fab?.addEventListener('click', openByHand)
   window.addEventListener('scroll', restartTip, { passive: true })
   restartTip()
 
   startAutoOpen = () => {
     window.clearTimeout(autoOpenTimer)
-    autoOpenTimer = window.setTimeout(openModal, AUTO_OPEN_MS)
+    const isHome = window.location.pathname === '/'
+    const key = isHome ? SHOWN_KEYS.home : SHOWN_KEYS.later
+    if (wasShown(key)) return
+    autoOpenTimer = window.setTimeout(
+      () => {
+        // A hand opening or a sent form may have used it up meanwhile.
+        if (wasShown(key)) return
+        markShown(key)
+        openModal()
+      },
+      isHome ? HOME_AUTO_OPEN_MS : LATER_AUTO_OPEN_MS,
+    )
   }
+  // A visitor who has sent the form, here or on the contact page, is not
+  // asked again.
+  document.addEventListener('contact-form:complete', (event) => {
+    if (!event.detail?.success) return
+    markAllShown()
+    window.clearTimeout(autoOpenTimer)
+  })
   // Counted from here (the page is parsed and showing), not from the load
   // event, which slow third-party frames such as the map can hold back.
   startAutoOpen()
@@ -147,7 +197,7 @@ function initContactModal() {
     const trigger = event.target.closest?.('[data-open-contact-modal], a[href]')
     if (!trigger || !isContactTrigger(trigger)) return
     event.preventDefault()
-    openModal()
+    openByHand()
   })
 }
 

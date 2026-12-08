@@ -4,33 +4,31 @@ import { teamMembers } from '../data/team.js'
 import TeamHeroMark from './TeamHeroMark.astro'
 import NavyValuePanel from './NavyValuePanel.astro'
 
-// Leadership, a few team members, finance and HR are shown with photos; everyone else is
-// represented by the expertise section below. Rows are listed in order of seniority.
+// Everyone is shown with a photo, in three groups listed in order of
+// seniority.
 const pick = (designations) =>
   designations.flatMap((designation) =>
     teamMembers.filter((member) => member.designation === designation),
   )
 const leadershipRows = [
   {
-    title: 'Founders & director',
+    title: 'Founders & Director',
     members: pick(['Founder', 'Co-Founder', 'Director']),
   },
   {
-    title: 'Incaendo’s brains',
-    // Leads first, then a few of the wider team, listed by name so they are
-    // easy to change
-    members: [
-      ...pick(['Engineering Manager', 'System Architect', 'Tech Lead']),
-      ...[
-        'Shivam Sharma',
-        'Dolly Kumari',
-        'Prachi Madame',
-        'Piyush Chourey',
-        'Pradumn Shukla',
-        'Sachin Chourasiya',
-      ].flatMap((name) => teamMembers.filter((member) => member.name === name)),
-      ...pick(['Finance Executive', 'HR']),
-    ],
+    title: 'Senior & Experienced Brains',
+    members: pick(['Engineering Manager', 'System Architect', 'Tech Lead']),
+  },
+  {
+    title: 'More Brains',
+    // Listed alphabetically by name
+    members: pick([
+      'Senior Software Engineer',
+      'Software Engineer',
+      'Quality Analyst',
+      'Finance Executive',
+      'HR',
+    ]).sort((a, b) => a.name.localeCompare(b.name)),
   },
 ]
 ---
@@ -84,8 +82,8 @@ const leadershipRows = [
         </h2>
       </div>
       <p>
-        Meet our founders, director and engineering leads, along with a few of
-        the people who build, test and support our work.
+        Meet our founders, director and engineering leads, along with the people
+        who build, test and support our work.
       </p>
     </header>
 
@@ -97,11 +95,8 @@ const leadershipRows = [
             <TeamProfile member={member} index={index} />
           ))}
         </div>
-        {row.title === 'Incaendo’s brains' && (
-          <div
-            class="inc-callout inc-callout-info team-leadership-note"
-            data-theme="dark"
-          >
+        {row.title === 'More Brains' && (
+          <div class="inc-callout team-leadership-note">
             <span class="inc-callout-dot" aria-hidden="true"></span>
             <p>
               <strong>You see the architects.</strong> Many more intelligent
@@ -317,6 +312,15 @@ const leadershipRows = [
     margin: 0;
     font-size: inherit;
     line-height: inherit;
+  }
+  /* Light orange box: the lead in bold orange, the rest in bold ink */
+  .team-leadership-note strong {
+    color: var(--orange-text);
+    font-weight: 700;
+  }
+  .team-leadership-note p {
+    color: var(--ink);
+    font-weight: 700;
   }
 
   /* On phones each sentence takes its own line */

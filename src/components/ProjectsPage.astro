@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets'
 import { projects, projectCategories } from '../data/projects.js'
-import { articles } from '../data/articles.js'
 import FilterBar from './FilterBar.astro'
 import Pagination from './Pagination.astro'
 
@@ -12,19 +11,35 @@ const heroShots = ['Domino’s', 'TOMO', 'The Seam'].flatMap((name) => {
 })
 const [heroMain, heroLeft, heroRight] = heroShots
 
-// Portfolio order: case studies with a measured outcome first, Domino’s
-// leading; the rest keep their order from the data file.
+// Portfolio order: these lead, in this order; then case studies with a
+// measured outcome, then the rest as in the data file, with Domino’s last.
+const leading = [
+  'VANSi',
+  'S. Chand Group',
+  'Wagonex',
+  'The Seam',
+  'The Smash',
+  'Good Morning Italia',
+  'Admott',
+  'Spritz',
+  'Activate Studio',
+]
 const portfolio = [...projects].sort((a, b) => {
-  const rank = (project) =>
-    project.name === 'Domino’s' ? 0 : project.outcome ? 1 : 2
+  const rank = (project) => {
+    const position = leading.indexOf(project.name)
+    if (position !== -1) return position
+    if (project.name === 'Domino’s') return leading.length + 2
+    return leading.length + (project.outcome ? 0 : 1)
+  }
   return rank(a) - rank(b)
 })
 
-// Case-study articles, by the project they cover (article.project)
-const caseStudyFor = (project) =>
-  articles.find(
-    (article) => article.isCaseStudy && article.project === project.name,
-  )
+// The HR platform opens page 2 (10 cards to a page).
+const [hrm] = portfolio.splice(
+  portfolio.findIndex((project) => project.name === 'HRM Platform'),
+  1,
+)
+portfolio.splice(10, 0, hrm)
 
 // The client's name for the facts row: the part before ", which …", whose
 // explanation is already in the card's note (Jubilant FoodWorks).
@@ -152,29 +167,48 @@ const filterItems = projectCategories.map((category, index) => ({
           data-reveal-item
           data-reveal-role="showcase"
         >
-          <figure class="project-row-media">
-            <Image
-              src={project.image}
-              alt={project.alt}
-              width={980}
-              sizes="(max-width: 760px) 92vw, (max-width: 1100px) 44vw, 540px"
-              quality={90}
-              loading={index < 3 ? 'eager' : 'lazy'}
-            />
-          </figure>
+          {project.image ? (
+            <figure class="project-row-media">
+              <Image
+                src={project.image}
+                alt={project.alt}
+                width={980}
+                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 44vw, 540px"
+                quality={90}
+                loading={index < 3 ? 'eager' : 'lazy'}
+              />
+            </figure>
+          ) : (
+            <div class="project-row-media project-row-cover" aria-hidden="true">
+              <strong>{project.name}</strong>
+              <span>{project.sector}</span>
+            </div>
+          )}
           <div class="project-row-copy">
             <div class="project-row-top">
               <span class="inc-badge inc-badge-brand">{project.sector}</span>
-              <span class="project-row-place">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                {project.location}
-              </span>
+              {project.location && (
+                <span class="project-row-place">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  {project.location}
+                </span>
+              )}
             </div>
             <h3 id={`project-${index + 1}-heading`}>{project.name}</h3>
             <p class="project-row-overview">{project.description}</p>
+            {project.features && (
+              <div class="project-row-features">
+                <span class="project-row-label">Key features</span>
+                <ul>
+                  {project.features.map((feature) => (
+                    <li>{feature}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {(project.outcome || project.impact) && (
               <p class="project-row-outcome">
                 <span class="project-row-label">Outcome</span>
@@ -220,26 +254,6 @@ const filterItems = projectCategories.map((category, index) => ({
                 <span class="inc-callout-dot" aria-hidden="true" />
                 <p>{project.note}</p>
               </div>
-            )}
-            {caseStudyFor(project) && (
-              <a
-                class="project-row-case"
-                href={`/insights/${caseStudyFor(project)?.slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Read the ${project.name} case study (opens in a new tab)`}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
-                </svg>
-                <span>
-                  Read the {project.name} case study
-                  <small>{caseStudyFor(project)?.readMinutes} min read</small>
-                </span>
-                <span class="link-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
             )}
           </div>
         </article>
@@ -362,6 +376,26 @@ const filterItems = projectCategories.map((category, index) => ({
       })
     })
 
+    // Every card as tall as the tallest one, on every page and filter.
+    const matchHeights = () => {
+      cards.forEach((card) => {
+        card.style.minHeight = ''
+        card.hidden = false
+      })
+      const tallest = Math.max(...cards.map((card) => card.offsetHeight))
+      cards.forEach((card) => {
+        card.style.minHeight = `${tallest}px`
+      })
+      render()
+    }
+    let measuredWidth = window.innerWidth
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === measuredWidth) return
+      measuredWidth = window.innerWidth
+      matchHeights()
+    })
+    document.fonts?.ready.then(matchHeights)
+
     prevButton?.addEventListener('click', () => {
       if (currentPage > 1) {
         currentPage -= 1
@@ -374,7 +408,7 @@ const filterItems = projectCategories.map((category, index) => ({
       render(true)
     })
 
-    render()
+    matchHeights()
   }
 </script>
 
@@ -580,6 +614,32 @@ const filterItems = projectCategories.map((category, index) => ({
       border-color 420ms var(--ease-out);
   }
 
+  /* No screenshot: the project's name on navy, in the same frame */
+  .project-row-cover {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    background:
+      radial-gradient(circle at 85% 12%, rgb(238 93 16 / 38%), transparent 52%),
+      var(--navy);
+    color: var(--on-navy);
+    text-align: center;
+  }
+  .project-row-cover strong {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .project-row-cover span {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    opacity: 0.8;
+  }
+
   .project-row-media img {
     display: block;
     width: 100%;
@@ -656,6 +716,42 @@ const filterItems = projectCategories.map((category, index) => ({
     letter-spacing: 0.08em;
     line-height: 16px;
     text-transform: uppercase;
+  }
+
+  /* What the product does, as a two-column list */
+  .project-row-features {
+    max-width: 620px;
+    margin-top: var(--space-4);
+  }
+  .project-row-features ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1) var(--space-4);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .project-row-features li {
+    position: relative;
+    padding-left: var(--space-4);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .project-row-features li::before {
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+    content: '';
+  }
+  @media (max-width: 560px) {
+    .project-row-features ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   /* Outcome: the project's result, highlighted */
@@ -742,74 +838,6 @@ const filterItems = projectCategories.map((category, index) => ({
     }
   }
 
-  /* Link to the project's case-study article, when there is one */
-  .project-row-case {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    margin-top: var(--space-4);
-    padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
-    border: 1px solid rgb(238 93 16 / 25%);
-    border-radius: var(--radius-md);
-    background: var(--orange-soft);
-    color: var(--orange-text);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 20px;
-    text-decoration: none;
-    transition:
-      border-color 200ms ease,
-      box-shadow 200ms ease,
-      transform 200ms var(--ease-out);
-  }
-  .project-row-case svg {
-    width: 2.25rem;
-    height: 2.25rem;
-    flex: none;
-    padding: 0.5rem;
-    border-radius: 50%;
-    background: var(--surface);
-    fill: none;
-    stroke: var(--orange-text);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.75;
-  }
-  .project-row-case > span:first-of-type {
-    display: grid;
-  }
-  .project-row-case small {
-    color: var(--ink-muted);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 16px;
-  }
-  .project-row-case .link-arrow {
-    transition: transform 200ms var(--ease-out);
-  }
-  .project-row-case:hover {
-    border-color: var(--orange-text);
-    box-shadow: 0 10px 22px -14px rgb(194 76 18 / 55%);
-    transform: translateY(-2px);
-  }
-  .project-row-case:hover .link-arrow {
-    transform: translateX(3px);
-  }
-  .project-row-case:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 2px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .project-row-case,
-    .project-row-case .link-arrow {
-      transition: none;
-    }
-    .project-row-case:hover,
-    .project-row-case:hover .link-arrow {
-      transform: none;
-    }
-  }
-
   /* The note as the design system info callout, as on the home page's
      client section */
   .project-row-note {
@@ -864,6 +892,8 @@ const filterItems = projectCategories.map((category, index) => ({
 
     .project-row {
       grid-template-columns: minmax(0, 1fr);
+      /* Spare height from matching the tallest card goes to the bottom */
+      align-content: start;
       gap: 1.25rem;
     }
   }
