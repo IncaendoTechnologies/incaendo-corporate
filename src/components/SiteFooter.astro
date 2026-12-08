@@ -244,9 +244,15 @@ const mapUrl =
   .footer-certificates img {
     display: block;
   }
+  /* Lazy images state their shape here, because the rules below leave one
+     side automatic. */
+  .inc-footer-brand a img {
+    aspect-ratio: 348 / 72;
+  }
   .inc-footer-brand .footer-certificate-seal img {
     width: 68px;
     height: auto;
+    aspect-ratio: 68 / 69.36;
     margin: 0;
   }
   .inc-footer ul.footer-certificates > .footer-certificate-card {
@@ -261,6 +267,7 @@ const mapUrl =
   .inc-footer-brand .footer-certificate-card img {
     width: 72px;
     height: auto;
+    aspect-ratio: 72 / 33.06;
     margin: 0;
   }
 
