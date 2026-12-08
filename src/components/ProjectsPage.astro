@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets'
+import { Image, getImage } from 'astro:assets'
 import { projects, projectCategories } from '../data/projects.js'
 import FilterBar from './FilterBar.astro'
 import Pagination from './Pagination.astro'
@@ -12,7 +12,7 @@ const heroShots = ['Domino’s', 'TOMO', 'The Seam'].flatMap((name) => {
 const [heroMain, heroLeft, heroRight] = heroShots
 
 // Portfolio order: these lead, in this order; then case studies with a
-// measured outcome, then the rest as in the data file, with Domino’s last.
+// measured outcome, then the rest as in the data file.
 const leading = [
   'VANSi',
   'S. Chand Group',
@@ -28,22 +28,36 @@ const portfolio = [...projects].sort((a, b) => {
   const rank = (project) => {
     const position = leading.indexOf(project.name)
     if (position !== -1) return position
-    if (project.name === 'Domino’s') return leading.length + 2
     return leading.length + (project.outcome ? 0 : 1)
   }
   return rank(a) - rank(b)
 })
 
-// The HR platform opens page 2 (10 cards to a page).
-const [hrm] = portfolio.splice(
-  portfolio.findIndex((project) => project.name === 'HRM Platform'),
-  1,
+// Across the page break (10 cards to a page): the HR platform closes page 1
+// and Domino’s opens page 2.
+const pageBreak = ['HRM Platform', 'Domino’s'].map((name) =>
+  portfolio.splice(
+    portfolio.findIndex((project) => project.name === name),
+    1,
+  ),
 )
-portfolio.splice(10, 0, hrm)
+portfolio.splice(9, 0, ...pageBreak.flat())
 
 // The client's name for the facts row: the part before ", which …", whose
 // explanation is already in the card's note (Jubilant FoodWorks).
 const clientName = (project) => project.client.split(', which')[0]
+
+// A tiny copy of each screenshot, blurred behind it to fill the tall frame
+const backdrops = new Map(
+  await Promise.all(
+    portfolio
+      .filter((project) => project.image)
+      .map(async (project) => [
+        project.name,
+        (await getImage({ src: project.image, width: 48 })).src,
+      ]),
+  ),
+)
 
 const filterItems = projectCategories.map((category, index) => ({
   label: category,
@@ -168,12 +182,15 @@ const filterItems = projectCategories.map((category, index) => ({
           data-reveal-role="showcase"
         >
           {project.image ? (
-            <figure class="project-row-media">
+            <figure
+              class="project-row-media"
+              style={`--shot-backdrop: url('${backdrops.get(project.name)}'); --shot-width: ${project.image.width}px`}
+            >
               <Image
                 src={project.image}
                 alt={project.alt}
-                width={980}
-                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 44vw, 540px"
+                width={Math.min(project.image.width, 1400)}
+                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 44vw, 680px"
                 quality={90}
                 loading={index < 3 ? 'eager' : 'lazy'}
               />
@@ -648,18 +665,45 @@ const filterItems = projectCategories.map((category, index) => ({
     transition: transform 700ms var(--ease-out);
   }
 
-  .project-row:hover .project-row-media {
-    border-color: rgb(194 76 18 / 26%);
-    box-shadow: 0 16px 32px -18px rgb(15 33 54 / 34%);
-    transform: translateY(-3px);
-  }
-
-  .project-row:hover .project-row-media img {
-    transform: scale(1.03);
-  }
-
   .project-row-copy {
     min-width: 0;
+  }
+
+  /* Wide screens: a wider picture column whose frame runs the full height of
+     the card. The screenshot is shown whole (never cut or enlarged past its
+     own size) over a blurred copy of itself. */
+  @media (min-width: 1101px) {
+    .project-row {
+      grid-template-columns: minmax(0, 53fr) minmax(0, 47fr);
+      align-items: stretch;
+      gap: 2.5rem;
+    }
+    .project-row-copy {
+      align-self: center;
+    }
+    .project-row-media {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      aspect-ratio: auto;
+      isolation: isolate;
+    }
+    figure.project-row-media::before {
+      position: absolute;
+      z-index: -1;
+      inset: -32px;
+      background: var(--shot-backdrop) center / cover;
+      content: '';
+      filter: blur(24px) saturate(1.1);
+    }
+    figure.project-row-media img {
+      width: calc(100% - var(--space-5));
+      max-width: var(--shot-width);
+      height: auto;
+      aspect-ratio: 1.72;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 18px 40px -20px rgb(15 33 54 / 55%);
+    }
   }
 
   /* Top line: sector badge (inc-badge-brand) and location */
@@ -912,9 +956,7 @@ const filterItems = projectCategories.map((category, index) => ({
       animation: none;
     }
 
-    .project-row:hover,
-    .project-row:hover .project-row-media,
-    .project-row:hover .project-row-media img {
+    .project-row:hover {
       transform: none;
     }
   }

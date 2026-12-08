@@ -211,10 +211,6 @@ const href = `/insights/${article.slug}/`
   }
 
   @media (hover: hover) {
-    .latest-post:hover .latest-post-cover > :global(img),
-    .latest-post:hover .latest-post-cover > :global(.insight-art) {
-      transform: scale(1.04);
-    }
     .latest-post:hover .latest-post-panel {
       box-shadow:
         var(--shadow-2),
@@ -265,8 +261,7 @@ const href = `/insights/${article.slug}/`
       animation: none;
     }
     .latest-post:hover .latest-post-panel,
-    .latest-post:hover .latest-post-go,
-    .latest-post:hover .latest-post-cover > :global(img) {
+    .latest-post:hover .latest-post-go {
       transform: none;
     }
   }

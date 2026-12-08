@@ -125,8 +125,7 @@
   .review-marquee-group[aria-hidden='true'] {
     display: none;
   }
-  .award-card:hover,
-  .award-card:hover .award-image {
+  .award-card:hover {
     transform: none;
   }
 }

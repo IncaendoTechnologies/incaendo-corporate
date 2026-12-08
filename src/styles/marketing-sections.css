@@ -271,9 +271,6 @@
   border-color: rgb(168 65 33 / 34%);
   box-shadow: var(--shadow-2);
 }
-.award-card:hover .award-image {
-  transform: scale(1.018);
-}
 .award-card:focus-within {
   border-color: var(--color-orange-dark);
   box-shadow: 0 0 0 3px rgb(168 65 33 / 14%);

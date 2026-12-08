@@ -154,14 +154,6 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
     transition: transform 450ms var(--ease-out);
   }
 
-  .insight-card:hover .insight-card-art-link :global(.insight-art) {
-    transform: scale(1.025);
-  }
-
-  .insight-card:hover .insight-card-art-link > :global(img) {
-    transform: scale(1.025);
-  }
-
   /* Design system badge pinned to the cover's bottom-right corner. */
   .insight-card-stamp {
     position: absolute;
@@ -344,9 +336,7 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
       transition: none;
     }
 
-    .insight-card:hover,
-    .insight-card:hover .insight-card-art-link :global(.insight-art),
-    .insight-card:hover .insight-card-art-link > :global(img) {
+    .insight-card:hover {
       transform: none;
     }
   }

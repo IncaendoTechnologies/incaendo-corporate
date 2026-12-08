@@ -358,6 +358,8 @@ export const projects = [
       'Portals for students, teachers and administrators on a cloud-ready platform.',
     platforms: 'Web',
   },
+  /* Hidden until we have a screenshot of Daiquiri: remove the comment
+     marks to show it again.
   {
     name: 'Daiquiri',
     client: 'Daiquiri',
@@ -378,6 +380,9 @@ export const projects = [
     impact:
       'One reusable chatbot engine, integrated into several applications.',
   },
+  */
+  /* Hidden until we have a screenshot of Olobox: remove the comment
+     marks to show it again.
   {
     name: 'Olobox',
     client: 'Olobox',
@@ -399,6 +404,7 @@ export const projects = [
     impact: 'Preparation status and timings tracked on one kitchen screen.',
     platforms: 'Desktop',
   },
+  */
   {
     name: 'The Smash',
     client: 'The Smash',
@@ -422,6 +428,8 @@ export const projects = [
       'Project submission, professional profiles, reviews and discovery in one place.',
     platforms: 'Web',
   },
+  /* Hidden until we have a screenshot of Twio: remove the comment
+     marks to show it again.
   {
     name: 'Twio',
     client: 'Twio',
@@ -442,6 +450,9 @@ export const projects = [
     impact: 'Fundraising campaigns online and donations inside Shopify stores.',
     platforms: 'Web, Shopify plugin',
   },
+  */
+  /* Hidden until we have a screenshot of Playerstate: remove the comment
+     marks to show it again.
   {
     name: 'Playerstate',
     client: 'Playerstate',
@@ -461,6 +472,9 @@ export const projects = [
       'We built a platform where game studios run contests and community creators submit art, music and other game assets.',
     impact: 'Contests, asset review and rewards managed in one platform.',
   },
+  */
+  /* Hidden until we have a screenshot of Gorb: remove the comment
+     marks to show it again.
   {
     name: 'Gorb',
     client: 'Gorb',
@@ -481,6 +495,7 @@ export const projects = [
     impact:
       'Kitchen and admin dashboards covering orders, delivery and payments.',
   },
+  */
   {
     name: 'PolicyBazaar',
     client: 'PolicyBazaar',

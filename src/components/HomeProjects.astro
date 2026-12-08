@@ -661,6 +661,13 @@ const projectHref = (project) =>
       inset 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
+  /* The whole card lifts under the pointer, not the picture in it */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .home-project-slide.is-active:hover {
+      transform: translate3d(0, -6px, 0) scale(1);
+    }
+  }
+
   .home-project-slide.is-active .home-project-copy {
     opacity: 1;
     pointer-events: auto;
@@ -761,18 +768,6 @@ const projectHref = (project) =>
     border-radius: var(--radius-small);
     object-fit: contain;
     transition: transform 350ms var(--ease-out);
-  }
-
-  .home-project-image:hover img {
-    transform: scale(1.012);
-  }
-
-  .home-project-image:hover {
-    transform: translateY(-2px);
-    border-color: rgb(194 76 18 / 28%);
-    box-shadow:
-      0 18px 32px -18px rgb(15 33 54 / 36%),
-      inset 0 1px 0 rgb(255 255 255 / 90%);
   }
 
   .home-project-image:focus-visible {
