@@ -22,6 +22,13 @@
 .contact-hero-copy h1 span {
   color: var(--color-orange-text);
 }
+/* On phones the heading is three lines in the web font but two in the
+   fallback shown while it loads; hold three so nothing below it jumps. */
+@media (max-width: 413px) {
+  .contact-hero-copy h1 {
+    min-height: 3lh;
+  }
+}
 .contact-hero-email {
   display: inline-flex;
   align-items: center;
