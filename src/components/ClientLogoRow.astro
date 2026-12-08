@@ -95,8 +95,8 @@ const logoRows = [
                   >
                     <img
                       src={logo.src.src}
-                      width={logo.src.width}
-                      height={logo.src.height}
+                      width={Math.round(logo.height * logo.src.width / logo.src.height)}
+                      height={logo.height}
                       alt={copyIndex === 0 ? logo.alt : ''}
                       style={`--logo-height: ${logo.height}px; --logo-max: ${logo.maxWidth ?? 190}px`}
                       loading="lazy"
