@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'
 import {
   Users,
   HeartPulse,
@@ -7,6 +8,15 @@ import {
   ChevronRight,
   ArrowUpRight,
 } from 'lucide-react'
+
+import hrmsWorkforceDirectory from '../assets/products/hrms-workforce-directory.jpg'
+import hrmsLeaveManagement from '../assets/products/hrms-leave-management.jpg'
+import hrmsEmployeeSelfService from '../assets/products/hrms-employee-self-service.jpg'
+import hrmsLeaveOverview from '../assets/products/hrms-leave-overview.png'
+import nirvanHospitalOperations from '../assets/products/nirvan-hospital-operations.png'
+import nirvanAppointmentsCrm from '../assets/products/nirvan-appointments-crm.png'
+import nirvanPharmacyDispensing from '../assets/products/nirvan-pharmacy-dispensing.png'
+import nirvanDiagnosticsLab from '../assets/products/nirvan-diagnostics-lab.png'
 
 const productCards = [
   {
@@ -29,22 +39,22 @@ const productCards = [
     ],
     slides: [
       {
-        image: '/products/hrms-workforce-directory.jpg',
+        image: hrmsWorkforceDirectory,
         alt: 'HRMS workforce directory showing active staff counts, department rosters, and employee records',
         caption: 'Team Roster & Staff Analytics',
       },
       {
-        image: '/products/hrms-leave-management.jpg',
+        image: hrmsLeaveManagement,
         alt: 'HRMS leave management showing team leave calendar and pending approvals',
         caption: 'Leave Approvals & Team Calendar',
       },
       {
-        image: '/products/hrms-employee-self-service.jpg',
+        image: hrmsEmployeeSelfService,
         alt: 'HRMS employee profile and personal information self-service view',
         caption: 'Employee Profile & Self-Service',
       },
       {
-        image: '/products/hrms-leave-overview.png',
+        image: hrmsLeaveOverview,
         alt: 'HRMS leave balances, leave types, and transaction history overview',
         caption: 'Leave Entitlements & Balances',
       },
@@ -70,22 +80,22 @@ const productCards = [
     ],
     slides: [
       {
-        image: '/products/nirvan-hospital-operations.png',
+        image: nirvanHospitalOperations,
         alt: 'NIRVAN inpatient operations dashboard showing ward bed occupancy and clinician schedules',
         caption: 'Bed Occupancy & Ward Operations',
       },
       {
-        image: '/products/nirvan-appointments-crm.png',
+        image: nirvanAppointmentsCrm,
         alt: 'NIRVAN healthcare CRM showing OPD doctor schedules and telemedicine queues',
         caption: 'OPD & Telemedicine Rosters',
       },
       {
-        image: '/products/nirvan-pharmacy-dispensing.png',
+        image: nirvanPharmacyDispensing,
         alt: 'NIRVAN central pharmacy dispensing dashboard with e-prescription indents and formulary management',
         caption: 'Digital Pharmacy & E-Prescriptions',
       },
       {
-        image: '/products/nirvan-diagnostics-lab.png',
+        image: nirvanDiagnosticsLab,
         alt: 'NIRVAN diagnostic pathology and radiology centre tracking sample barcodes and turnaround time',
         caption: 'Diagnostic Pathology & Imaging LIMS',
       },
@@ -208,12 +218,11 @@ import CardIcon from './ui/CardIcon.astro'
                       data-carousel-slide={slideIdx}
                       aria-hidden={slideIdx === 0 ? 'false' : 'true'}
                     >
-                      <img
+                      <Image
                         src={slide.image}
                         alt={slide.alt}
-                        width="1024"
-                        height="484"
-                        loading={slideIdx === 0 ? 'eager' : 'lazy'}
+                        width={1024}
+                        loading="lazy"
                         decoding="async"
                         class="carousel-img"
                       />

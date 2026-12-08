@@ -7,6 +7,7 @@ import ContactModal from '../components/ContactModal.astro'
 import HubSpotTracking from '../components/HubSpotTracking.astro'
 import SEO from '../components/SEO.astro'
 import EntranceMotionBoot from '../components/EntranceMotionBoot.astro'
+import { Image } from 'astro:assets'
 import introLogo from '../assets/incaendo-mark.png'
 
 const {
@@ -52,8 +53,15 @@ const {
       crossorigin="anonymous"
     />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
     <HubSpotTracking />
   </head>
@@ -85,13 +93,12 @@ const {
             class="site-intro-particle is-orange"
             style="--x: 115px; --y: 82px; --delay: 800ms"
           ></span>
-          <img
+          <Image
             class="site-intro-logo"
-            src={introLogo.src}
-            width={introLogo.width}
-            height={introLogo.height}
+            src={introLogo}
             alt=""
             decoding="async"
+            loading="eager"
           />
         </div>
         <p class="site-intro-tagline">

@@ -99,7 +99,7 @@ const logoRows = [
                       height={logo.src.height}
                       alt={copyIndex === 0 ? logo.alt : ''}
                       style={`--logo-height: ${logo.height}px; --logo-max: ${logo.maxWidth ?? 190}px`}
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                     />
                   </li>
