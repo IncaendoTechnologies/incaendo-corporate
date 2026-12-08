@@ -54,12 +54,12 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
             <span>We make it work for your business.</span>
           </h2>
         </div>
-        <p class="ai-intro-description ai-reveal" style="--ai-d: 120ms">
+        <p class="ai-intro-description ai-reveal" style="--ai-d: 50ms">
           From intelligent automation to custom AI agents, we help businesses
           simplify operations, improve customer experiences, and unlock new
           opportunities for growth.
         </p>
-        <div class="ai-apps-head ai-reveal" style="--ai-d: 240ms">
+        <div class="ai-apps-head ai-reveal" style="--ai-d: 100ms">
           <span class="ai-apps-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="6.5" />
@@ -82,7 +82,7 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
 
         <a
           class="text-link ai-intro-cta ai-reveal"
-          style="--ai-d: 360ms"
+          style="--ai-d: 150ms"
           href="/ai-technology#ai-practical-path"
           target="_blank"
           rel="noopener noreferrer"
@@ -338,7 +338,7 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
     animation-play-state: paused;
   }
   [data-ai-experience]:not([data-ai-paused='true'])
-    .ai-apps-panel.is-visible
+    .ai-apps-panel
     .ai-app::after {
     animation-play-state: running;
   }
@@ -435,7 +435,7 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
     font-weight: var(--type-heading-weight);
     letter-spacing: -0.01em;
     word-spacing: normal;
-    line-height: 1.25;
+    line-height: 26px;
   }
   .ai-app-copy span {
     color: rgb(255 255 255 / 82%);
@@ -456,14 +456,6 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
       color: #fff;
     }
   }
-  [data-ai-experience][data-motion-ready] .ai-reveal.is-visible .ai-app {
-    /* backwards fill releases transform after the reveal so hover lift works */
-    animation:
-      ai-app-in 520ms var(--ease-out) calc(160ms + var(--i) * 150ms) backwards,
-      ai-app-float var(--float-duration, 7s) ease-in-out var(--float-delay, 0s)
-        infinite alternate;
-  }
-
   /* Pause looping diagram motion while the section is off screen */
   [data-ai-experience][data-ai-paused='true'] .ai-apps-panel *,
   [data-ai-experience][data-ai-paused='true'] .ai-apps-panel *::before,
@@ -475,19 +467,6 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
     opacity: 1;
     transform: none;
   }
-  /* Only the entry is animated; hiding is instant so a block never fades
-     out first (e.g. when the page reloads scrolled to this section). */
-  [data-ai-experience][data-motion-ready] .ai-reveal.is-visible {
-    transition:
-      opacity 950ms var(--ease-out) var(--ai-d, 0ms),
-      transform 950ms var(--ease-out) var(--ai-d, 0ms),
-      color var(--duration-fast) ease;
-  }
-  [data-ai-experience][data-motion-ready] .ai-reveal:not(.is-visible) {
-    opacity: 0;
-    transform: translateY(26px);
-  }
-
   @keyframes ai-app-float {
     from {
       translate: 0 0;
@@ -505,16 +484,6 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
     100% {
       opacity: 0;
       transform: scale(1.45);
-    }
-  }
-  @keyframes ai-app-in {
-    from {
-      opacity: 0;
-      transform: translateY(12px) scale(0.96);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
     }
   }
   @keyframes ai-app-flash {
@@ -568,13 +537,6 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
     .ai-app::after,
     .ai-app-icon::after {
       animation: none !important;
-    }
-    [data-ai-experience][data-motion-ready] .ai-reveal,
-    [data-ai-experience][data-motion-ready] .ai-reveal:not(.is-visible),
-    [data-ai-experience][data-motion-ready] .ai-reveal.is-visible {
-      opacity: 1;
-      transform: none;
-      transition: none;
     }
     .ai-intro-cta:hover .link-arrow,
     .ai-intro-cta:focus-visible .link-arrow {

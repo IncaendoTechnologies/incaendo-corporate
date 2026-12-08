@@ -131,20 +131,6 @@ const heroStats = [
   },
 ]
 
-// Each card enters along the same line it sits on relative to the sphere's
-// centre, so it settles in from its own side (top drops down, left slides
-// in from the left, and so on) instead of every card rising from below.
-const ENTRANCE_PX = 16
-const entranceOffset = (stat) => {
-  const dx = stat.x - 50
-  const dy = stat.y - 50
-  const length = Math.hypot(dx, dy) || 1
-  return {
-    x: (dx / length) * ENTRANCE_PX,
-    y: (dy / length) * ENTRANCE_PX,
-  }
-}
-
 // Line icons on a 24px grid, drawn with the card's accent colour.
 /** @type {Record<string, string>} */
 const statIcons = {
@@ -166,7 +152,7 @@ import Card from './ui/Card.astro'
     aria-labelledby="ai-tech-title"
   >
     <div class="site-container ai-tech-hero-grid hero-system__inner">
-      <div class="ai-tech-hero-copy hero-system__copy reveal">
+      <div class="ai-tech-hero-copy hero-system__copy">
         <h1 id="ai-tech-title" class="hero-system__title">
           <span class="ai-title-line">
             AI moves <span class="hero-system__accent">your business</span>
@@ -233,11 +219,10 @@ import Card from './ui/Card.astro'
           <div class="ai-particles-stats" data-particles-stats>
             <ul aria-label="Key figures">
               {heroStats.map((stat, index) => {
-                const entrance = entranceOffset(stat)
                 return (
                   <li
                     class={`ai-particles-stat is-${stat.accent}`}
-                    style={`--x: ${stat.x}%; --y: ${stat.y}%; --wx: ${stat.wx}%; --wy: ${stat.wy}%; --order: ${index}; --ex: ${entrance.x.toFixed(1)}px; --ey: ${entrance.y.toFixed(1)}px`}
+                    style={`--x: ${stat.x}%; --y: ${stat.y}%; --wx: ${stat.wx}%; --wy: ${stat.wy}%; --order: ${index}`}
                   >
                     <div class="ai-particles-stat-card">
                       <svg
@@ -424,19 +409,7 @@ import Card from './ui/Card.astro'
     position: absolute;
     z-index: 4;
     inset: 0;
-    opacity: 0;
-    visibility: hidden;
     pointer-events: none;
-    transition:
-      opacity 250ms ease,
-      visibility 0s linear 250ms;
-  }
-  [data-state='open'] .ai-particles-stats {
-    opacity: 1;
-    visibility: visible;
-    transition:
-      opacity 400ms ease 380ms,
-      visibility 0s linear 380ms;
   }
 
   /* Cards: each holds its spot (the <li>) and floats gently inside it; the
@@ -450,20 +423,12 @@ import Card from './ui/Card.astro'
     position: absolute;
     top: var(--wy);
     left: var(--wx);
-    opacity: 0;
-    transform: translate(calc(-50% + var(--ex)), calc(-50% + var(--ey)))
-      scale(0.94);
-    transition:
-      opacity 220ms ease,
-      transform 400ms var(--ease-out);
-  }
-  [data-state='open'] .ai-particles-stat {
-    opacity: 1;
     transform: translate(-50%, -50%);
     pointer-events: auto;
-    transition:
-      opacity 500ms ease calc(480ms + var(--order) * 160ms),
-      transform 700ms var(--ease-out) calc(480ms + var(--order) * 160ms);
+    /* Same entrance as the Teams hero cards (TeamHeroMark.astro). */
+  }
+  :global(:root[data-brand-intro='playing']) .ai-particles-stats * {
+    animation-play-state: paused;
   }
   .ai-particles-stat.is-orange {
     --accent: var(--color-orange);
@@ -488,23 +453,17 @@ import Card from './ui/Card.astro'
        its card visibly narrower than the rest: about the width of the
        other cards at every size. */
     min-width: 32cqmin;
-    border: 1px solid rgb(238 93 16 / 14%);
+    border: 1px solid var(--line);
     border-radius: var(--radius-md);
-    background: var(--orange-soft);
-    box-shadow:
-      0 1px 0 #fff inset,
-      0 22px 44px -24px rgb(15 33 54 / 40%),
-      0 2px 6px -3px rgb(15 33 54 / 10%);
+    background: var(--surface);
+    box-shadow: var(--shadow-2);
     white-space: nowrap;
-    animation: ai-card-float 5.5s ease-in-out infinite alternate paused;
+    animation: ai-card-float 5.5s ease-in-out infinite alternate;
     animation-delay: calc(var(--order) * -1.6s);
     transition:
       transform 300ms var(--ease-out),
       box-shadow 300ms ease,
       border-color 300ms ease;
-  }
-  [data-state='open'] .ai-particles-stat-card {
-    animation-play-state: running;
   }
   /* A soft light sweeps across each card now and then, in turn. */
   .ai-particles-stat-card::after {
@@ -514,7 +473,7 @@ import Card from './ui/Card.astro'
     background: linear-gradient(
         110deg,
         transparent 35%,
-        rgb(255 255 255 / 70%) 50%,
+        color-mix(in srgb, var(--orange) 14%, transparent) 50%,
         transparent 65%
       )
       no-repeat;
@@ -524,17 +483,12 @@ import Card from './ui/Card.astro'
     pointer-events: none;
     animation: ai-card-flash 8s ease-in-out infinite;
     animation-delay: calc(var(--order) * 1.25s);
-    animation-play-state: paused;
-  }
-  [data-state='open'] .ai-particles-stat-card::after {
-    animation-play-state: running;
   }
   .ai-particles-stat-card:hover {
-    border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+    border-color: var(--orange);
     box-shadow:
-      0 1px 0 #fff inset,
-      0 24px 44px -22px rgb(15 33 54 / 42%),
-      0 10px 26px -16px color-mix(in srgb, var(--accent) 60%, transparent);
+      var(--shadow-2),
+      0 22px 38px -18px color-mix(in srgb, var(--orange) 55%, transparent);
     transform: none;
   }
   .ai-particles-stat-icon {
@@ -544,8 +498,10 @@ import Card from './ui/Card.astro'
     height: clamp(2.4rem, 7cqmin, 2.85rem);
     padding: clamp(0.55rem, 1.6cqmin, 0.65rem);
     border-radius: 50%;
-    background: var(--surface);
-    box-shadow: 0 2px 6px -3px rgb(15 33 54 / 18%);
+    /* A light shade of the icon's own colour, with a matching shadow */
+    background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    box-shadow: 0 6px 12px -4px
+      color-mix(in srgb, var(--accent) 45%, transparent);
     fill: none;
     stroke: var(--accent);
     stroke-linecap: round;
@@ -556,7 +512,8 @@ import Card from './ui/Card.astro'
       box-shadow 300ms ease;
   }
   .ai-particles-stat-card:hover .ai-particles-stat-icon {
-    box-shadow: var(--shadow-2);
+    box-shadow: 0 8px 16px -4px
+      color-mix(in srgb, var(--accent) 70%, transparent);
   }
   .ai-particles-stat-card div {
     display: grid;
@@ -565,7 +522,7 @@ import Card from './ui/Card.astro'
   .ai-particles-stat b {
     color: var(--color-ink);
     font-family: var(--font-heading);
-    font-size: clamp(1.2rem, 4.3cqmin, 1.75rem);
+    font-size: 1.75rem;
     font-weight: 800;
     letter-spacing: -0.01em;
     word-spacing: normal;
@@ -613,6 +570,8 @@ import Card from './ui/Card.astro'
        same width. */
     .ai-particles-stat-card div {
       width: 19cqmin;
+      /* Never narrower than its longest word */
+      min-width: min-content;
     }
     .ai-particles-stat-icon {
       width: 2rem;
@@ -621,7 +580,7 @@ import Card from './ui/Card.astro'
       border-radius: 50%;
     }
     .ai-particles-stat b {
-      font-size: clamp(1rem, 5.2cqmin, 1.3rem);
+      font-size: 1.125rem;
     }
     .ai-particles-stat span {
       font-size: 0.75rem;
@@ -635,16 +594,16 @@ import Card from './ui/Card.astro'
      scale to ~1.15x their previous desktop size. The copy's top lines up
      with the visual's (hero-system.css). */
   .ai-tech-hero {
-    --hero-feature-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    --hero-feature-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  /* Side by side, the copy sits a little below the visual's top edge */
+  /* Side by side, the heading lines up with the top figure card */
   @media (min-width: 901px) {
     .ai-tech-hero {
-      --hero-system-pad-top: var(--space-8);
-      --hero-system-pad-bottom: var(--space-8);
+      --hero-system-pad-top: var(--space-9);
+      --hero-system-pad-bottom: var(--space-9);
     }
     .ai-tech-hero-copy {
-      margin-top: var(--space-6);
+      margin-top: 0;
       container-type: inline-size;
     }
     /* Heading on exactly three lines: each line stays whole and the size
@@ -677,10 +636,10 @@ import Card from './ui/Card.astro'
       border-radius: 50%;
     }
     .ai-particles-stat b {
-      font-size: clamp(1.2rem, 3.9cqmin, 1.8rem);
+      font-size: 1.75rem;
     }
     .ai-particles-stat span {
-      font-size: clamp(0.75rem, 2.02cqmin, 0.92rem);
+      font-size: 0.875rem;
     }
   }
   /* Below desktop the wide frame is too shallow for the cards: stacked
@@ -702,6 +661,7 @@ import Card from './ui/Card.astro'
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .ai-particles-stat,
     .ai-particles-stat-card,
     .ai-particles-stat-card::after {
       animation: none;
@@ -712,7 +672,7 @@ import Card from './ui/Card.astro'
   }
 
   .section {
-    padding-block: clamp(4.4rem, 7.2vw, 6.8rem);
+    padding-block: var(--section-space-md);
   }
   .ai-section-heading {
     display: flex;
@@ -818,7 +778,8 @@ import Card from './ui/Card.astro'
   }
   .ai-detail-card > p {
     margin-bottom: 1.1rem;
-    color: #dce5ef;
+    color: var(--on-navy);
+    opacity: 0.85;
     font-size: var(--type-card-text-size);
     line-height: var(--type-card-text-line-height);
   }
@@ -835,7 +796,8 @@ import Card from './ui/Card.astro'
   }
   .ai-includes p {
     margin: 0.22rem 0 0;
-    color: #dce5ef;
+    color: var(--on-navy);
+    opacity: 0.85;
     font-size: 0.75rem;
     line-height: 1.5;
   }
@@ -884,7 +846,7 @@ import Card from './ui/Card.astro'
       font-weight: var(--type-section-weight);
     }
     .section {
-      padding-block: 3.8rem;
+      padding-block: var(--section-space-md);
     }
     .ai-section-heading {
       margin-bottom: 1.7rem;

@@ -76,7 +76,7 @@ const defaultCountry =
     </div>
     <div class="form-field col-md-6">
       <label for={fieldId('phone')}>
-        Phone number <span class="form-optional">(optional)</span>
+        Phone number <span aria-hidden="true">*</span>
       </label>
       <div class="phone-input" data-phone-input>
         <input
@@ -121,6 +121,7 @@ const defaultCountry =
           autocomplete="tel-national"
           maxlength="20"
           placeholder={defaultCountry.example}
+          required
           aria-invalid="false"
           aria-describedby={fieldId('phone-error')}
         />
@@ -180,16 +181,15 @@ const defaultCountry =
     </div>
     <div class="form-field col-md-6">
       <label for={fieldId('topic')}>
-        Service <span aria-hidden="true">*</span>
+        Service <span class="form-optional">(optional)</span>
       </label>
       <select
         id={fieldId('topic')}
         name="topic"
-        required
         aria-invalid="false"
         aria-describedby={fieldId('topic-error')}
       >
-        <option value="" selected disabled>
+        <option value="" selected>
           Select a service
         </option>
         <option>Custom Software</option>
@@ -225,14 +225,13 @@ const defaultCountry =
     </div>
     <div class="form-field col-12">
       <label for={fieldId('message')}>
-        Project details <span aria-hidden="true">*</span>
+        Project details <span class="form-optional">(optional)</span>
       </label>
       <textarea
         id={fieldId('message')}
         name="message"
         rows="4"
         maxlength="3000"
-        required
         placeholder="What are you planning, and what would a useful outcome look like?"
         aria-invalid="false"
         aria-describedby={fieldId('message-error')}
@@ -395,7 +394,6 @@ const defaultCountry =
 
       const NAME_PATTERN = /^\p{L}[\p{L}\p{M} .'’-]*$/u
       const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/
-      const MESSAGE_MIN = 10
 
       const getControl = (name) => form.elements.namedItem(name)
       const getValue = (name) => {
@@ -456,19 +454,18 @@ const defaultCountry =
             : 'Enter a valid email address, like name@company.com.'
         },
         phone: () => {
-          if (!getValue('phone') || !phoneLib) return '' // optional
+          const value = getValue('phone')
+          if (!value) return 'Enter your phone number.'
+          // Basic check until the full phone checker has loaded.
+          if (!phoneLib) {
+            const digits = value.replace(/\D/g, '').length
+            return digits >= 6 && digits <= 15
+              ? ''
+              : 'Enter a valid phone number.'
+          }
           if (parsePhone()) return ''
           const country = getCountry()
           return `Enter a valid ${country.name} number (e.g. +${country.dial} ${country.example}).`
-        },
-        topic: () =>
-          getValue('topic') ? '' : 'Choose the service you need help with.',
-        message: () => {
-          const value = getValue('message')
-          if (!value) return 'Tell us a little about your project.'
-          return value.length < MESSAGE_MIN
-            ? `Please add a few more details (at least ${MESSAGE_MIN} characters).`
-            : ''
         },
         privacyConsent: () => {
           const field = getControl('privacyConsent')

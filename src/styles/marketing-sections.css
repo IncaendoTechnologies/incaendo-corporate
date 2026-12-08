@@ -165,7 +165,7 @@
   gap: 1.75rem;
 }
 .review-intro {
-  max-width: 760px;
+  max-width: 760px; /* fits the heading on one line */
   margin-inline: 0;
   text-align: left;
 }
@@ -237,7 +237,7 @@
   place-items: center;
   overflow: hidden;
   padding: clamp(0.85rem, 2vw, 1.35rem);
-  background: #f3f0eb;
+  background: var(--surface-raised);
 }
 .award-image {
   display: block;
@@ -306,8 +306,14 @@
 .review-marquee-group {
   display: flex;
   flex: 0 0 auto;
-  gap: clamp(0.85rem, 1.6vw, 1.35rem);
-  padding-right: clamp(0.85rem, 1.6vw, 1.35rem);
+  gap: var(--space-4);
+  padding-right: var(--space-4);
+}
+@media (min-width: 768px) {
+  .review-marquee-group {
+    gap: var(--space-5);
+    padding-right: var(--space-5);
+  }
 }
 .review-card {
   position: relative;
@@ -336,7 +342,7 @@
 }
 .review-quote {
   flex: 1;
-  margin: 0 0 1.4rem;
+  margin: 0 0 var(--space-5);
   color: var(--ink);
   font-size: var(--type-card-text-size);
   line-height: 20px;
@@ -345,12 +351,102 @@
   display: flex;
   align-items: baseline;
   justify-content: flex-start;
-  gap: 0.75rem;
-  padding-top: 0.9rem;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--line);
 }
 .review-attribution strong {
   color: var(--ink);
   font-size: var(--type-ui-size);
   font-weight: 600;
+  line-height: 20px;
+}
+
+/* Review cards: the same orange effects as the Home service cards, in design
+   system colours (lighter shades are those colours made transparent). */
+.review-marquee-window {
+  /* Room for the lift and shadow, so the window does not cut them off. */
+  padding-block: var(--space-3) var(--space-7);
+  margin-block: calc(-1 * var(--space-3)) calc(-1 * var(--space-7));
+}
+.review-section .review-card.card--role-effect {
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+}
+.review-section .review-card.card--role-effect::before {
+  background: var(--orange);
+  transform: scaleX(1);
+  opacity: 0.55;
+}
+.review-section .review-card.card--role-effect::after {
+  top: -24%;
+  right: -20%;
+  bottom: auto;
+  width: 62%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--orange) 14%, transparent),
+    color-mix(in srgb, var(--orange) 6%, transparent) 48%,
+    transparent 100%
+  );
+  opacity: 0.6;
+}
+.review-mark {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  margin-bottom: var(--space-2);
+  fill: var(--orange);
+  transition: transform 300ms var(--ease-out);
+}
+.review-mark-close {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin: 0 0 0 var(--space-1);
+  vertical-align: middle;
+  rotate: 180deg;
+}
+/* The last word and the closing mark always stay on the same line. */
+.review-quote-end {
+  white-space: nowrap;
+}
+.review-company {
+  color: var(--ink-muted);
+  font-size: var(--type-ui-size);
+  line-height: 20px;
+}
+.review-company::before {
+  margin-right: var(--space-3);
+  color: var(--orange-text);
+  content: '|';
+}
+@media (hover: hover) {
+  .review-section .review-card.card--role-effect:hover,
+  .review-section .review-card.card--role-effect:focus-within {
+    background-color: var(--surface);
+    border-color: var(--orange);
+    box-shadow:
+      var(--shadow-2),
+      0 22px 38px -18px color-mix(in srgb, var(--orange) 55%, transparent);
+    transform: translateY(-8px);
+  }
+  .review-section .review-card.card--role-effect:hover::before,
+  .review-section .review-card.card--role-effect:hover::after {
+    opacity: 1;
+  }
+  .review-card:hover .review-mark {
+    transform: scale(1.15);
+  }
+  .review-card:hover .review-attribution strong {
+    color: var(--orange-text);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-section .review-card.card--role-effect:hover {
+    transform: none;
+  }
+  .review-mark {
+    transition: none;
+  }
 }

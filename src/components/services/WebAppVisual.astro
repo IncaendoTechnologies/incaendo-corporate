@@ -1,0 +1,273 @@
+---
+// A customer portal in the browser: sign in by role, see what is open, follow
+// each request.
+import {
+  Check,
+  FileText,
+  LayoutDashboard,
+  ListChecks,
+  Lock,
+  ShieldCheck,
+  Users,
+} from 'lucide-react'
+import '../../styles/service-visuals.css'
+
+const menu = [
+  { icon: LayoutDashboard, name: 'Overview' },
+  { icon: ListChecks, name: 'Requests' },
+  { icon: FileText, name: 'Documents' },
+  { icon: Users, name: 'Users' },
+]
+const tiles = [
+  { name: 'Open requests', value: '4', ink: '#c24c12' },
+  { name: 'Awaiting you', value: '2', ink: '#145aa8' },
+  { name: 'Completed', value: '18', ink: '#1d7446' },
+]
+const bars = [
+  { day: 'Mon', h: 38 },
+  { day: 'Tue', h: 56 },
+  { day: 'Wed', h: 46 },
+  { day: 'Thu', h: 72 },
+  { day: 'Fri', h: 62 },
+]
+const rows = [
+  { name: 'Quote request', state: 'Approved', bg: '#e3f2e9', ink: '#1d7446' },
+  { name: 'Support ticket', state: 'In review', bg: '#fdede3', ink: '#a8420f' },
+  { name: 'Repeat order', state: 'Shipped', bg: '#e5eefa', ink: '#145aa8' },
+]
+const { label } = Astro.props
+---
+
+<svg class="sv" viewBox="0 0 600 400" role="img" aria-label={label}>
+  <rect x="30" y="34" width="540" height="342" rx="14" class="sv-card"></rect>
+  <path
+    d="M30 48a14 14 0 0 1 14-14h512a14 14 0 0 1 14 14v22H30Z"
+    class="sv-soft"
+  ></path>
+  {['#f26b5e', '#f5be4f', '#58c06a'].map((c, i) => (
+    <circle cx={48 + i * 14} cy="52" r="4.5" fill={c} />
+  ))}
+  <rect x="106" y="42" width="260" height="20" rx="10" fill="#fff"></rect>
+  <Lock x="116" y="46" width="12" height="12" color="#1d7446" />
+  <text x="134" y="56" class="sv-muted">
+    portal.yourcompany.com
+  </text>
+
+  <path d="M148 70v306" stroke="#e1e5ea"></path>
+  {menu.map((m, i) => (
+    <g>
+      {i === 0 && (
+        <rect x="40" y="84" width="98" height="30" rx="7" fill="#fdede3" />
+      )}
+      <m.icon
+        x="50"
+        y={91 + i * 36}
+        width="15"
+        height="15"
+        color={i === 0 ? '#c24c12' : '#5b6675'}
+      />
+      <text x="72" y={103 + i * 36} font-size="11.5">
+        {m.name}
+      </text>
+    </g>
+  ))}
+
+  <text x="164" y="94" class="sv-h" font-size="14">
+    Welcome back
+  </text>
+  <rect x="352" y="78" width="204" height="26" rx="13" class="sv-soft"></rect>
+  <rect
+    x="354"
+    y="80"
+    width="68"
+    height="22"
+    rx="11"
+    fill="var(--action)"
+    class="web-pill"
+  ></rect>
+  {['Customer', 'Partner', 'Staff'].map((r, i) => (
+    <g>
+      <text
+        x={388 + i * 66}
+        y="95"
+        text-anchor="middle"
+        font-size="11"
+        class="sv-h"
+      >
+        {r}
+      </text>
+      <text
+        x={388 + i * 66}
+        y="95"
+        text-anchor="middle"
+        font-size="11"
+        class="sv-h sv-on web-role"
+        style={`--i: ${i}`}
+      >
+        {r}
+      </text>
+    </g>
+  ))}
+
+  {tiles.map((t, i) => (
+    <g>
+      <rect
+        x={164 + i * 133}
+        y="114"
+        width="125"
+        height="56"
+        rx="9"
+        fill="#fff"
+        stroke="#e1e5ea"
+      />
+      <text x={176 + i * 133} y="134" class="sv-muted">
+        {t.name}
+      </text>
+      <text
+        x={176 + i * 133}
+        y="159"
+        class="sv-h"
+        font-size="19"
+        style={`fill: ${t.ink}`}
+      >
+        {t.value}
+      </text>
+    </g>
+  ))}
+
+  <rect
+    x="164"
+    y="180"
+    width="170"
+    height="180"
+    rx="9"
+    fill="#fff"
+    stroke="#e1e5ea"
+  ></rect>
+  <text x="176" y="201" class="sv-h">
+    Requests this week
+  </text>
+  {[240, 285, 330].map((y) => (
+    <path d={`M176 ${y}h146`} stroke="#eef0f3" />
+  ))}
+  {bars.map((b, i) => (
+    <g>
+      <rect
+        x={182 + i * 29}
+        y={330 - b.h * 1.4}
+        width="18"
+        height={b.h * 1.4}
+        rx="4"
+        fill={i === 3 ? '#ee5d10' : '#f6c3a3'}
+      />
+      <text x={191 + i * 29} y="347" text-anchor="middle" class="sv-muted">
+        {b.day}
+      </text>
+    </g>
+  ))}
+
+  <rect
+    x="342"
+    y="180"
+    width="214"
+    height="180"
+    rx="9"
+    fill="#fff"
+    stroke="#e1e5ea"
+  ></rect>
+  <text x="354" y="201" class="sv-h">
+    Your requests
+  </text>
+  {rows.map((r, i) => (
+    <g>
+      <path d={`M354 ${214 + i * 46}h190`} stroke="#eef0f3" />
+      <text x="354" y={242 + i * 46}>
+        {r.name}
+      </text>
+      <rect
+        x="472"
+        y={228 + i * 46}
+        width="72"
+        height="21"
+        rx="10.5"
+        fill={r.bg}
+      />
+      <text
+        x="508"
+        y={242 + i * 46}
+        text-anchor="middle"
+        font-size="10.5"
+        style={`fill: ${r.ink}; font-weight: 700`}
+      >
+        {r.state}
+      </text>
+    </g>
+  ))}
+
+  <g class="sv-float">
+    <rect x="414" y="10" width="176" height="50" rx="14" class="sv-card"></rect>
+    <circle cx="440" cy="35" r="14" fill="#1d7446"></circle>
+    <Check
+      x="432"
+      y="27"
+      width="16"
+      height="16"
+      color="#fff"
+      stroke-width="3"
+    />
+    <text x="461" y="32" class="sv-h">
+      Quote approved
+    </text>
+    <text x="461" y="47" class="sv-muted">
+      Customer notified
+    </text>
+  </g>
+
+  <rect x="12" y="330" width="126" height="34" rx="17" class="sv-card"></rect>
+  <ShieldCheck x="24" y="339" width="16" height="16" color="#1d7446" />
+  <text x="46" y="352" class="sv-h" font-size="11.5">
+    Secure login
+  </text>
+</svg>
+
+<style>
+  .web-pill {
+    animation: web-pill 9s ease-in-out infinite;
+  }
+  .web-role {
+    opacity: 0;
+    animation: web-role 9s linear calc(var(--i) * 3s - 9s) infinite;
+  }
+  @keyframes web-pill {
+    0%,
+    28% {
+      translate: 0 0;
+    }
+    33%,
+    61% {
+      translate: 66px 0;
+    }
+    66%,
+    95% {
+      translate: 132px 0;
+    }
+  }
+  @keyframes web-role {
+    0%,
+    31% {
+      opacity: 1;
+    }
+    33%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .web-role:first-of-type {
+      opacity: 0;
+    }
+    .web-pill {
+      display: none;
+    }
+  }
+</style>

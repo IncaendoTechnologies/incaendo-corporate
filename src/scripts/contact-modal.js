@@ -1,3 +1,14 @@
+// The popup opens by itself this long after each page has loaded. Nothing is
+// stored, so it comes back on every refresh and every new page.
+const AUTO_OPEN_MS = 3000
+// The "Book a call" bubble appears after the page has been still this long.
+const TIP_IDLE_MS = 2000
+let tipTimer = 0
+let autoOpenTimer = 0
+// Set by initContactModal; used again when a page returns from the
+// back/forward cache, where the scripts do not run a second time.
+let startAutoOpen = () => {}
+
 function initContactModal() {
   const overlay = document.querySelector('[data-contact-modal]')
   if (!overlay) return
@@ -31,7 +42,10 @@ function initContactModal() {
       const first = focusable[0]
       const last = focusable[focusable.length - 1]
 
-      if (event.shiftKey && document.activeElement === first) {
+      if (
+        event.shiftKey &&
+        (document.activeElement === first || document.activeElement === dialog)
+      ) {
         event.preventDefault()
         last.focus()
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -41,18 +55,43 @@ function initContactModal() {
     }
   }
 
+  const fab = document.querySelector('[data-contact-fab]')
+  const hideTip = () => {
+    window.clearTimeout(tipTimer)
+    fab?.classList.remove('is-tip-visible')
+  }
+  // Hides the bubble now and shows it again once the page has stayed still.
+  const restartTip = () => {
+    hideTip()
+    tipTimer = window.setTimeout(() => {
+      // On phones the bubble would cover the copyright line at the very end.
+      const atPhoneEnd =
+        window.matchMedia('(max-width: 600px)').matches &&
+        window.scrollY + window.innerHeight >
+          document.documentElement.scrollHeight - 160
+      if (!atPhoneEnd && !overlay.classList.contains('is-open')) {
+        fab?.classList.add('is-tip-visible')
+      }
+    }, TIP_IDLE_MS)
+  }
+
   const openModal = () => {
+    hideTip()
+    // Opened by hand or by the timer: either way, no second opening.
+    window.clearTimeout(autoOpenTimer)
+    if (overlay.classList.contains('is-open')) return
     lastFocused = document.activeElement
     overlay.classList.add('is-open')
     document.body.classList.add('modal-open')
     document.addEventListener('keydown', onKeydown)
 
-    const focusable = getFocusable()
-    ;(focusable[0] || dialog).focus()
+    // Focus the popup box, not a control, so it opens with no focus ring.
+    dialog.focus({ preventScroll: true })
   }
 
   const closeModal = () => {
     if (submitting) return
+    restartTip()
     overlay.classList.remove('is-open')
     document.body.classList.remove('modal-open')
     document.removeEventListener('keydown', onKeydown)
@@ -86,6 +125,19 @@ function initContactModal() {
     }
   })
 
+  // The floating contact button works on every page, the contact page too.
+  fab?.addEventListener('click', openModal)
+  window.addEventListener('scroll', restartTip, { passive: true })
+  restartTip()
+
+  startAutoOpen = () => {
+    window.clearTimeout(autoOpenTimer)
+    autoOpenTimer = window.setTimeout(openModal, AUTO_OPEN_MS)
+  }
+  // Counted from here (the page is parsed and showing), not from the load
+  // event, which slow third-party frames such as the map can hold back.
+  startAutoOpen()
+
   // One listener for the whole page: every [data-open-contact-modal] element
   // and every link to the /contact page opens the popup instead of navigating.
   document.addEventListener('click', (event) => {
@@ -100,8 +152,8 @@ function initContactModal() {
 }
 
 function isContactTrigger(element) {
-  // The contact page is the main page with the form: no popup there at all,
-  // its links work normally (e.g. #project-inquiry scrolls to the form).
+  // The contact page is the main page with the form, so its links never
+  // open the popup; they work normally (e.g. #project-inquiry scrolls to the form).
   if (window.location.pathname.replace(/\/+$/, '') === '/contact') return false
   if (element.hasAttribute('data-open-contact-modal')) return true
   // Header navigation goes to the main contact page, not the popup.
@@ -116,3 +168,6 @@ function isContactTrigger(element) {
 
 initContactModal()
 document.addEventListener('astro:page-load', initContactModal)
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) startAutoOpen()
+})

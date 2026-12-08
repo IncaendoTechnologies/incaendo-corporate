@@ -21,8 +21,8 @@ import nirvanDiagnosticsLab from '../assets/products/nirvan-diagnostics-lab.png'
 const productCards = [
   {
     id: 'hrms',
-    name: 'HRMS',
-    category: 'HR platform',
+    name: 'NitiPulse HRM',
+    category: 'HRMS platform',
     description:
       'Manage your people, attendance, leave, payroll, and performance from one connected HR platform.',
     icon: Users,
@@ -62,14 +62,14 @@ const productCards = [
   },
   {
     id: 'nirvan',
-    name: 'NIRVAN',
+    name: 'Incaendo Care',
     category: 'Healthcare platform',
     description:
       'Simplify healthcare operations with one connected platform for clinics, hospitals, and growing healthcare networks.',
     icon: HeartPulse,
     tone: 'blue',
     urlHost: 'nirvan.incaendo.com',
-    exploreHref: '/products/nirvan',
+    exploreHref: 'https://care.incaendo.com/',
     exploreText: 'Explore',
     external: true,
     highlights: [
@@ -490,11 +490,11 @@ import CardIcon from './ui/CardIcon.astro'
     align-items: center;
     gap: 5px;
     padding: 3px 10px;
-    background: #f5f2ec;
+    background: var(--surface-raised);
     border-radius: 999px;
     font-size: 0.75rem;
     font-family: monospace;
-    color: #556270;
+    color: var(--ink-muted);
     max-width: 220px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -517,7 +517,7 @@ import CardIcon from './ui/CardIcon.astro'
     -webkit-user-select: none;
     width: 100%;
     aspect-ratio: 1024 / 484;
-    background: #fdfdfc;
+    background: var(--surface);
   }
 
   .card-carousel-viewport.is-dragging {
@@ -691,7 +691,7 @@ import CardIcon from './ui/CardIcon.astro'
     margin-top: auto;
     margin-bottom: 1.5rem;
     padding-top: 1.15rem;
-    border-top: 1px solid #f0eae1;
+    border-top: 1px solid var(--line);
   }
 
   .saas-highlights-title {
@@ -750,7 +750,7 @@ import CardIcon from './ui/CardIcon.astro'
     justify-content: space-between;
     gap: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid #f0eae1;
+    border-top: 1px solid var(--line);
   }
 
   .saas-btn-explore {

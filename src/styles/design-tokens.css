@@ -119,7 +119,7 @@
   --section-space-md: var(--space-8);
   --section-space-lg: var(--space-8);
   --space-section: var(--space-8);
-  --hero-space-top: var(--space-7);
+  --hero-space-top: var(--space-8);
   --hero-space-bottom: var(--space-8);
   --hero-gap: var(--space-6);
   --hero-stage-height: clamp(24rem, 34vw, 32rem);

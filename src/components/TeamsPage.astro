@@ -3,8 +3,36 @@ import TeamProfile from './TeamProfile.astro'
 import { teamMembers } from '../data/team.js'
 import TeamHeroMark from './TeamHeroMark.astro'
 import NavyValuePanel from './NavyValuePanel.astro'
-import HeroHighlights from './HeroHighlights.astro'
-import { BadgeCheck, Code2, Handshake } from 'lucide-react'
+
+// Leadership, a few team members, finance and HR are shown with photos; everyone else is
+// represented by the expertise section below. Rows are listed in order of seniority.
+const pick = (designations) =>
+  designations.flatMap((designation) =>
+    teamMembers.filter((member) => member.designation === designation),
+  )
+const leadershipRows = [
+  {
+    title: 'Founders & director',
+    members: pick(['Founder', 'Co-Founder', 'Director']),
+  },
+  {
+    title: 'Incaendo’s brains',
+    // Leads first, then a few of the wider team, listed by name so they are
+    // easy to change
+    members: [
+      ...pick(['Engineering Manager', 'System Architect', 'Tech Lead']),
+      ...[
+        'Shivam Sharma',
+        'Dolly Kumari',
+        'Prachi Madame',
+        'Piyush Chourey',
+        'Pradumn Shukla',
+        'Sachin Chourasiya',
+      ].flatMap((name) => teamMembers.filter((member) => member.name === name)),
+      ...pick(['Finance Executive', 'HR']),
+    ],
+  },
+]
 ---
 
 <section
@@ -12,13 +40,13 @@ import { BadgeCheck, Code2, Handshake } from 'lucide-react'
   aria-labelledby="team-page-heading"
 >
   <div class="site-container team-hero-inner hero-system__inner">
-    <div class="team-hero-copy hero-system__copy reveal">
+    <div class="team-hero-copy hero-system__copy">
       <h1 id="team-page-heading" class="hero-system__title">
-        Different minds.
+        Led by experience.
         <br />
-        <span class="hero-system__accent">One shared vision.</span>
+        <span class="hero-system__accent">Powered by teams</span>
         <br />
-        Digital solutions that deliver.
+        that deliver.
       </h1>
       <p class="page-intro-description hero-system__description">
         Meet the people behind Incaendo’s digital solutions. Our engineers,
@@ -34,26 +62,6 @@ import { BadgeCheck, Code2, Handshake } from 'lucide-react'
           Explore our expertise <span aria-hidden="true">↘</span>
         </a>
       </div>
-      <HeroHighlights
-        label="Who you work with"
-        items={[
-          {
-            icon: Code2,
-            title: 'Engineers and architects',
-            text: 'Design and build reliable software.',
-          },
-          {
-            icon: BadgeCheck,
-            title: 'Quality experts',
-            text: 'Test releases before they reach your users.',
-          },
-          {
-            icon: Handshake,
-            title: 'Business teams',
-            text: 'Keep the work aligned with your goals.',
-          },
-        ]}
-      />
     </div>
 
     <TeamHeroMark />
@@ -66,26 +74,43 @@ import { BadgeCheck, Code2, Handshake } from 'lucide-react'
   aria-labelledby="team-directory-heading"
 >
   <div class="site-container">
-    <header class="team-section-heading section-header reveal">
+    <header class="team-section-heading section-header">
       <div>
-        <p class="eyebrow">The people behind the work</p>
+        <p class="eyebrow">Our people</p>
         <h2 id="team-directory-heading">
-          The ingenuity behind <span>every great solution.</span>
+          These set the course.
+          <br />
+          <span>A whole force brings it to life.</span>
         </h2>
       </div>
       <p>
-        Great solutions take more than technical skills. They come from creative
-        thinking, deep expertise, and people who know how to turn complex
-        challenges into meaningful outcomes. Meet the talented team behind
-        Incaendo’s digital solutions.
+        Meet our founders, director and engineering leads, along with a few of
+        the people who build, test and support our work.
       </p>
     </header>
 
-    <div class="team-profile-grid reveal" data-reveal-stagger>
-      {teamMembers.map((member, index) => (
-        <TeamProfile member={member} index={index} />
-      ))}
-    </div>
+    {leadershipRows.map((row) => (
+      <div class="team-leadership-row">
+        <h3 class="team-row-title">{row.title}</h3>
+        <div class="team-profile-grid">
+          {row.members.map((member, index) => (
+            <TeamProfile member={member} index={index} />
+          ))}
+        </div>
+        {row.title === 'Incaendo’s brains' && (
+          <div
+            class="inc-callout inc-callout-info team-leadership-note"
+            data-theme="dark"
+          >
+            <span class="inc-callout-dot" aria-hidden="true"></span>
+            <p>
+              <strong>You see the architects.</strong> Many more intelligent
+              minds are developing software.
+            </p>
+          </div>
+        )}
+      </div>
+    ))}
   </div>
 </section>
 
@@ -261,6 +286,15 @@ import { BadgeCheck, Code2, Handshake } from 'lucide-react'
     margin: 0;
   }
 
+  /* The orange line wraps evenly on phones, with no single word left over */
+  #team-directory-heading {
+    text-wrap: balance;
+  }
+  #team-directory-heading span {
+    display: block;
+    text-wrap: balance;
+  }
+
   .team-section-heading > p {
     max-width: 410px;
     margin: 0 0 0.15rem;
@@ -269,7 +303,49 @@ import { BadgeCheck, Code2, Handshake } from 'lucide-react'
     line-height: 1.7;
   }
 
-  .team-directory-section {
+  .team-leadership-row + .team-leadership-row {
+    margin-top: var(--space-7);
+  }
+
+  /* Design system callout, centred under the team cards */
+  .team-leadership-note {
+    width: fit-content;
+    max-width: 100%;
+    margin: var(--space-7) auto 0;
+  }
+  .team-leadership-note p {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  /* On phones each sentence takes its own line */
+  @media (max-width: 600px) {
+    .team-leadership-note strong {
+      display: block;
+    }
+  }
+
+  /* Row label between two short orange rules */
+  .team-row-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-5);
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+    text-align: center;
+  }
+  .team-row-title::before,
+  .team-row-title::after {
+    width: 40px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--orange);
+    content: '';
   }
 
   .team-profile-grid {
@@ -282,6 +358,16 @@ import { BadgeCheck, Code2, Handshake } from 'lucide-react'
   .team-profile-grid > :global(.team-profile) {
     flex: 0 1 calc((100% - 3rem) / 4);
     min-width: 0;
+  }
+
+  /* Six people read as two rows of three, never five and one */
+  /* Founders and director are shown a size larger than the leads */
+  @media (min-width: 1101px) {
+    .team-leadership-row:first-of-type
+      .team-profile-grid
+      > :global(.team-profile) {
+      flex-basis: calc((100% - 3rem) / 3.6);
+    }
   }
 
   .team-expertise-section {
@@ -370,6 +456,7 @@ import { BadgeCheck, Code2, Handshake } from 'lucide-react'
   }
 
   @media (max-width: 1100px) {
+    .team-leadership-row .team-profile-grid > :global(.team-profile),
     .team-profile-grid > :global(.team-profile) {
       flex-basis: calc((100% - 2rem) / 3);
     }
@@ -387,6 +474,7 @@ import { BadgeCheck, Code2, Handshake } from 'lucide-react'
     .team-section-heading > p {
       max-width: 620px;
     }
+    .team-leadership-row .team-profile-grid > :global(.team-profile),
     .team-profile-grid > :global(.team-profile) {
       flex-basis: calc((100% - 1rem) / 2);
     }
@@ -397,8 +485,12 @@ import { BadgeCheck, Code2, Handshake } from 'lucide-react'
       font-size: var(--type-section-size);
       font-weight: var(--type-section-weight);
     }
+    .team-profile-grid {
+      gap: var(--space-3);
+    }
+    .team-leadership-row .team-profile-grid > :global(.team-profile),
     .team-profile-grid > :global(.team-profile) {
-      flex-basis: 100%;
+      flex-basis: calc((100% - var(--space-3)) / 2);
     }
     .team-discipline-grid {
       grid-template-columns: minmax(0, 1fr);

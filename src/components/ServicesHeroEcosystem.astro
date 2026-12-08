@@ -471,19 +471,11 @@ const minis = [
     left: var(--x);
     width: 20.5cqw;
     translate: -50% -50%;
-    /* Cards arrive one by one after the platform (scale and opacity only,
-       so the card's own float on translate is untouched). */
-    animation: eco-area-in 650ms var(--ease-out) both;
-    animation-delay: calc(700ms + var(--order) * 160ms);
+    /* Same entrance as the Teams hero cards (TeamHeroMark.astro); the
+       rise uses transform, so the card's own float is untouched. */
   }
   :global(:root[data-brand-intro='playing']) .eco-area {
     animation-play-state: paused;
-  }
-  @keyframes eco-area-in {
-    from {
-      opacity: 0;
-      scale: 0.9;
-    }
   }
   .eco-card {
     position: relative;

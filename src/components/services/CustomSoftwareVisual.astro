@@ -1,0 +1,149 @@
+---
+// Scattered spreadsheets, mail and notes become one system built around the
+// business's own steps and rules.
+import {
+  ArrowRight,
+  FileText,
+  Mail,
+  Package,
+  Receipt,
+  UserCheck,
+} from 'lucide-react'
+import '../../styles/service-visuals.css'
+
+const modules = [
+  { x: 264, y: 106, icon: FileText, name: 'Quotes', note: 'Sales' },
+  { x: 422, y: 106, icon: Package, name: 'Orders', note: 'Operations' },
+  { x: 422, y: 212, icon: UserCheck, name: 'Approvals', note: 'Manager' },
+  { x: 264, y: 212, icon: Receipt, name: 'Invoices', note: 'Finance' },
+]
+const { label } = Astro.props
+---
+
+<svg class="sv" viewBox="0 0 600 400" role="img" aria-label={label}>
+  <text x="26" y="34" class="sv-label">
+    SCATTERED TODAY
+  </text>
+  <path
+    d="M92 150 C 190 170, 30 190, 120 214 S 190 270, 80 286 M150 120 C 220 190, 190 300, 120 320"
+    fill="none"
+    stroke="#9aa5b1"
+    stroke-width="1.5"
+    stroke-dasharray="3 5"
+  ></path>
+
+  <g class="sv-float">
+    <g transform="rotate(-5 100 108)">
+      <rect
+        x="28"
+        y="56"
+        width="148"
+        height="104"
+        rx="8"
+        class="sv-card"
+      ></rect>
+      <rect x="28" y="56" width="148" height="24" rx="8" fill="#1d7446"></rect>
+      <text x="40" y="72" class="sv-h sv-on">
+        orders.xlsx
+      </text>
+      {[98, 118, 138].map((y) => (
+        <path d={`M28 ${y}h148`} stroke="#d9dde3" />
+      ))}
+      {[78, 128].map((x) => (
+        <path d={`M${x} 80v80`} stroke="#d9dde3" />
+      ))}
+      <rect x="80" y="100" width="46" height="16" fill="#fbe3e1"></rect>
+      <text x="87" y="112" fill="#b3261e" font-size="11">
+        #REF!
+      </text>
+    </g>
+  </g>
+
+  <g class="sv-float" style="animation-delay: -2s">
+    <g transform="rotate(4 110 206)">
+      <rect
+        x="40"
+        y="176"
+        width="150"
+        height="60"
+        rx="8"
+        class="sv-card"
+      ></rect>
+      <Mail x="52" y="194" width="22" height="22" color="#145aa8" />
+      <text x="82" y="202" class="sv-h" font-size="11.5">
+        Re: Re: approval?
+      </text>
+      <text x="82" y="219" class="sv-muted">
+        7 replies, no answer
+      </text>
+    </g>
+  </g>
+
+  <g class="sv-float" style="animation-delay: -3.5s">
+    <g transform="rotate(-4 92 306)">
+      <rect x="34" y="262" width="124" height="90" rx="4" fill="#ffe59a"></rect>
+      <text x="46" y="290" class="sv-h">
+        Call finance
+      </text>
+      <text x="46" y="308">
+        about the
+      </text>
+      <text x="46" y="324">
+        invoice!!
+      </text>
+    </g>
+  </g>
+
+  <circle cx="218" cy="206" r="19" fill="var(--action)"></circle>
+  <ArrowRight x="207" y="195" width="22" height="22" color="#fff" />
+
+  <text x="250" y="34" class="sv-label">
+    BUILT AROUND YOU
+  </text>
+  <rect x="250" y="50" width="328" height="322" rx="14" class="sv-card"></rect>
+  <path
+    d="M250 64a14 14 0 0 1 14-14h300a14 14 0 0 1 14 14v26H250Z"
+    fill="#0f2136"
+  ></path>
+  <text x="266" y="75" class="sv-h sv-on" font-size="13">
+    Your business app
+  </text>
+  <circle cx="560" cy="70" r="5" fill="#4ade80"></circle>
+
+  <path class="sv-flow" d="M398 142h22M486 180v30M420 248h-22"></path>
+  {modules.map((m, i) => (
+    <g>
+      <rect x={m.x} y={m.y} width="134" height="72" rx="10" class="sv-soft" />
+      <m.icon
+        x={m.x + 12}
+        y={m.y + 14}
+        width="22"
+        height="22"
+        color="#c24c12"
+      />
+      <text x={m.x + 12} y={m.y + 58} class="sv-h" font-size="13">
+        {m.name}
+      </text>
+      <text x={m.x + 124} y={m.y + 28} class="sv-muted" text-anchor="end">
+        {m.note}
+      </text>
+      <rect
+        x={m.x}
+        y={m.y}
+        width="134"
+        height="72"
+        rx="10"
+        class="sv-step"
+        style={`--i: ${i}`}
+      />
+    </g>
+  ))}
+
+  <rect x="264" y="300" width="292" height="56" rx="10" fill="#fdede3"></rect>
+  <text x="278" y="321" class="sv-label">
+    YOUR RULE
+  </text>
+  <text x="278" y="342" class="sv-h" font-size="12.5">
+    Large orders go to a manager first
+  </text>
+</svg>

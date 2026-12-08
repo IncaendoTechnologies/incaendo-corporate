@@ -7,6 +7,8 @@
  */
 import { Image } from 'astro:assets'
 import logoReversed from '../assets/incaendo-logo-reversed.png'
+import iso9001 from '../assets/certificates/iso-9001.webp'
+import msme from '../assets/certificates/msme.webp'
 import { homepageServices } from '../data/site-content.js'
 
 const currentYear = new Date().getFullYear()
@@ -51,6 +53,26 @@ const mapUrl =
             Web platforms, mobile apps, AI agents and cloud infrastructure for
             startups, SMEs and enterprises, since 2012.
           </p>
+          <ul class="footer-certificates" aria-label="Certifications">
+            <li class="footer-certificate-seal">
+              <img
+                src={iso9001.src}
+                width="68"
+                height="69"
+                alt="ISO 9001:2015 certified company"
+                loading="lazy"
+              />
+            </li>
+            <li class="footer-certificate-card">
+              <img
+                src={msme.src}
+                width="72"
+                height={Math.round((72 * msme.height) / msme.width)}
+                alt="MSME: Micro, Small and Medium Enterprises"
+                loading="lazy"
+              />
+            </li>
+          </ul>
         </div>
 
         <nav aria-label="Services">
@@ -119,14 +141,14 @@ const mapUrl =
           </address>
           <!-- Contact block exactly as in the approved Company content. -->
           <p class="footer-email">
-            General:
+            General:{' '}
             <a class="inc-footer-link" href="mailto:info@incaendo.com">
               info@incaendo.com
             </a>
             <br />
-            Proposals:
-            <a class="inc-footer-link" href="mailto:sales@incaendo.com">
-              sales@incaendo.com
+            Phone:{' '}
+            <a class="inc-footer-link" href="tel:+918882990456">
+              +91 88829 90456
             </a>
             <br />
             <a class="inc-footer-link" href="https://www.incaendo.com/">
@@ -208,6 +230,45 @@ const mapUrl =
     margin: var(--space-3) 0 0;
   }
 
+  /* Certificate marks under the brand line: the round seal as it is, the MSME
+     mark on a white card so it reads on navy. */
+  .inc-footer ul.footer-certificates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer-certificates img {
+    display: block;
+  }
+  .inc-footer-brand .footer-certificate-seal img {
+    width: 68px;
+    height: auto;
+    margin: 0;
+  }
+  .inc-footer ul.footer-certificates > .footer-certificate-card {
+    display: flex;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-md);
+    background: #fff;
+  }
+  .inc-footer-brand .footer-certificate-card img {
+    width: 72px;
+    height: auto;
+    margin: 0;
+  }
+
+  /* Copyright line in bold. */
+  .inc-footer-legal > span {
+    font-weight: 700;
+  }
+
   /* Column headings: a little larger than the design system's 12px, with a
      short orange rule set a little below them. */
   .inc-footer-heading {
@@ -227,6 +288,31 @@ const mapUrl =
     border-radius: 2px;
     background: var(--orange);
     content: '';
+  }
+
+  /* Hovered links stay white, look bold and grow a little, so they stand
+     out on navy. The shadow and scale do not change the text's width, so
+     nothing around the link moves or wraps. */
+  .inc-footer-link {
+    transform-origin: left center;
+    transition: transform 180ms var(--ease-out);
+  }
+  .inc-footer-link:hover,
+  .inc-footer-link:focus-visible {
+    color: #fff;
+    text-shadow:
+      0.4px 0 0 currentColor,
+      -0.4px 0 0 currentColor;
+    transform: scale(1.08);
+  }
+  /* The address block is slightly faded; not while its link is pointed at. */
+  .inc-footer address:has(a:hover, a:focus-visible) {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .inc-footer-link {
+      transition: none;
+    }
   }
 
   /* Social links under Get in touch, as solid orange circles. */

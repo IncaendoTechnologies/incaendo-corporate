@@ -530,7 +530,7 @@ const displayName = (name) => name.replace('-', '‑')
 
   .industry-row {
     --icon-size: 68px;
-    --label-color: #1f6e98;
+    --label-color: var(--blue);
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 2.5rem clamp(0.75rem, 1.6vw, 1.5rem);
@@ -604,10 +604,10 @@ const displayName = (name) => name.replace('-', '‑')
     color: var(--label-color);
     font-family: var(--font-heading);
     font-size: var(--type-card-title-size);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.015em;
     word-spacing: 0.015em;
-    line-height: 1.4;
+    line-height: 26px;
     overflow-wrap: normal;
     text-wrap: balance;
     transition: color 250ms var(--ease-out);

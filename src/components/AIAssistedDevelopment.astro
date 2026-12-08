@@ -80,12 +80,7 @@ const capabilitiesRight = [
     </div>
 
     <!-- Exact 3D AI Visualization Section (Compact, Balanced Composition) -->
-    <div
-      class="ai-vis-section reveal"
-      id="ai-vis-root"
-      data-aidev-vis
-      data-reveal-role="stage"
-    >
+    <div class="ai-vis-section" id="ai-vis-root" data-aidev-vis>
       <!-- SVG Fibers & Glowing Nodes Overlay -->
       <svg
         class="ai-vis-svg"
@@ -320,7 +315,6 @@ const capabilitiesRight = [
                   isIndented && 'is-indented',
                 ]}
                 data-card-idx={cap.idx}
-                style={`--card-i: ${cap.idx}`}
               >
                 <div class="ai-card-shimmer" aria-hidden="true" />
                 <div class="ai-node-icon" aria-hidden="true">
@@ -374,7 +368,6 @@ const capabilitiesRight = [
                   isIndented && 'is-indented',
                 ]}
                 data-card-idx={cap.idx}
-                style={`--card-i: ${cap.idx}`}
               >
                 <div class="ai-card-shimmer" aria-hidden="true" />
                 <div class="ai-node-icon" aria-hidden="true">
@@ -850,7 +843,7 @@ const capabilitiesRight = [
     box-sizing: border-box;
     padding: 18px 24px;
     background: #ffffff;
-    border: 1px solid rgba(238, 230, 222, 0.95);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-1);
     text-decoration: none;
@@ -951,19 +944,19 @@ const capabilitiesRight = [
   .ai-node-title {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: 1.08rem;
+    font-size: 1.125rem;
     font-weight: 700;
     color: var(--color-navy);
     letter-spacing: -0.015em;
-    line-height: 1.25;
+    line-height: 26px;
   }
 
   .ai-node-desc {
     margin: 0;
     font-family: var(--font-body);
-    font-size: 0.86rem;
+    font-size: 0.875rem;
     color: var(--color-body);
-    line-height: 1.4;
+    line-height: 20px;
   }
 
   /* Center Cube Stage (Refined, Sleek Proportion) */
@@ -999,18 +992,6 @@ const capabilitiesRight = [
     animation: ai3DCubeLevitate 6.5s ease-in-out infinite;
     will-change: transform;
     transition: transform 0.18s ease-out;
-  }
-
-  /* Cards arrive one by one once the visual has entered (opacity only:
-     the connector script measures the cards' boxes). */
-  .ai-vis-section[data-motion='in'] .ai-node-card {
-    animation: ai-node-card-in 600ms ease both;
-    animation-delay: calc(450ms + var(--card-i, 0) * 160ms);
-  }
-  @keyframes ai-node-card-in {
-    from {
-      opacity: 0;
-    }
   }
 
   @keyframes ai3DCubeLevitate {
@@ -1167,11 +1148,13 @@ const capabilitiesRight = [
     }
 
     .ai-node-title {
-      font-size: 0.94rem;
+      font-size: 1rem;
+      line-height: 24px;
     }
 
     .ai-node-desc {
-      font-size: 0.77rem;
+      font-size: 0.75rem;
+      line-height: 16px;
     }
 
     .ai-cube-wrapper {
@@ -1231,9 +1214,6 @@ const capabilitiesRight = [
 
     .ai-particle {
       display: none !important;
-    }
-    .ai-vis-section[data-motion='in'] .ai-node-card {
-      animation: none;
     }
   }
 

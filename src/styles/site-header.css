@@ -9,7 +9,8 @@ html[data-restoring-scroll='true'] .site-header {
  * Design system `SiteHeader`: sticky bar on the page ground with a `line`
  * bottom border; `shadow-2` once scrolled. 72px tall with a 36px logo from
  * 1024px, 64px with a 32px logo below. Up to six sentence-case links
- * (600 16px/24px, ink, 44px tap height) and one primary "Book a call".
+ * (600 16px/24px, ink, 44px tap height). "Contact Us" is one of the links,
+ * not a button.
  */
 .site-header {
   position: sticky;
@@ -55,13 +56,14 @@ body.menu-is-open .site-header {
 }
 .primary-navigation ul {
   display: flex;
+  white-space: nowrap;
   align-items: center;
   gap: clamp(1.75rem, 2.8vw, 2.75rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.primary-navigation li:not(.header-cta, .mobile-contact-link) a {
+.primary-navigation li a {
   display: inline-flex;
   min-height: var(--tap-min);
   align-items: center;
@@ -74,26 +76,19 @@ body.menu-is-open .site-header {
     color var(--motion-fast) var(--ease-out),
     border-color var(--motion-fast) var(--ease-out);
 }
-.primary-navigation li:not(.header-cta, .mobile-contact-link) a:hover {
+.primary-navigation li a:hover {
   color: var(--color-orange-text);
 }
-.primary-navigation
-  li:not(.header-cta, .mobile-contact-link)
-  a[aria-current='page'] {
+.primary-navigation li a[aria-current='page'] {
   border-bottom-color: var(--color-orange-logo);
   color: var(--color-orange-text);
 }
-.header-cta {
-  margin-left: var(--space-2);
-  white-space: nowrap;
-}
-.menu-toggle,
-.mobile-contact-link {
+.menu-toggle {
   display: none;
 }
 
-/* Below bp-lg (1024px) the links and the button move into a menu opened by
-   a 44px menu button. */
+/* Below bp-lg (1024px) the links move into a menu opened by a 44px menu
+   button. */
 @media (max-width: 1023px) {
   .site-logo-header img {
     height: 32px;
@@ -148,26 +143,14 @@ body.menu-is-open .site-header {
     display: grid;
     gap: 0;
   }
-  .primary-navigation li:not(.header-cta, .mobile-contact-link) a {
+  .primary-navigation li a {
     display: flex;
     width: 100%;
     min-height: 48px;
     border-bottom: 1px solid var(--color-line);
   }
-  .primary-navigation
-    li:not(.header-cta, .mobile-contact-link)
-    a[aria-current='page'] {
+  .primary-navigation li a[aria-current='page'] {
     border-bottom-color: var(--color-line);
-  }
-  .mobile-contact-link {
-    display: block;
-    padding-top: var(--space-4);
-  }
-  .mobile-contact-link .button {
-    width: 100%;
-  }
-  .header-cta {
-    display: none;
   }
 }
 

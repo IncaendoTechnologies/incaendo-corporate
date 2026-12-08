@@ -7,6 +7,7 @@
 // content allows a client logo only where the work is confirmed.
 // Add a new testimonial only once it is real and approved; never ship
 // placeholder or sample reviews.
+// `company` (optional) is shown beside the name; add it only once confirmed.
 export const reviews = [
   {
     quote:

@@ -1,15 +1,14 @@
 ---
-import { Image } from 'astro:assets'
-import operationsImage from '../assets/ai-applications/agent-workflow-automation.jpg'
-import customerSupportImage from '../assets/ai-applications/agent-customer-support.jpg'
-import knowledgeImage from '../assets/ai-applications/agent-knowledge-management.jpg'
-import documentImage from '../assets/ai-applications/agent-finance-invoice.jpg'
-import reportingImage from '../assets/ai-applications/agent-data-reporting.jpg'
-import employeeImage from '../assets/ai-applications/agent-it-helpdesk.jpg'
+import operationsImage from '../assets/ai-applications/workflow-automation.svg'
+import customerSupportImage from '../assets/ai-applications/customer-support.svg'
+import knowledgeImage from '../assets/ai-applications/knowledge-management.svg'
+import documentImage from '../assets/ai-applications/finance-invoice.svg'
+import reportingImage from '../assets/ai-applications/data-reporting.svg'
+import employeeImage from '../assets/ai-applications/it-helpdesk.svg'
 
 const applications = [
   {
-    title: 'Customer support AI agent',
+    title: 'Customers get answers sooner',
     scenario:
       'Answers common questions from your approved help content, sorts and summarises incoming tickets, and drafts replies for your support team to check before sending.',
     value:
@@ -21,10 +20,10 @@ const applications = [
       'Draft replies and hand complex cases to a person',
     ],
     image: customerSupportImage,
-    alt: 'A support desk where an AI agent has summarised a damaged-item ticket and drafted a replacement reply for an agent to approve, with a refund dispute handed to a person',
+    alt: 'Three steps: a customer says an order arrived broken, AI writes a reply, and your team checks and sends it. Result: the customer gets an answer sooner.',
   },
   {
-    title: 'Finance & Invoice Processing Agent',
+    title: 'Invoices without all the typing',
     scenario:
       'Reads invoices, receipts, and purchase documents, extracts the key fields, and matches them against purchase orders before anything is entered into your accounting system.',
     value:
@@ -36,10 +35,10 @@ const applications = [
       'Flag mismatches, duplicates, and unclear values for review',
     ],
     image: documentImage,
-    alt: 'An invoice agent showing extracted supplier, date, PO and tax fields with confidence scores, a matched invoice, PO and receipt, and a possible duplicate flagged for finance',
+    alt: 'Three steps: a supplier invoice arrives, AI reads it and matches the order, and your team approves payment. Result: less typing and fewer mistakes.',
   },
   {
-    title: 'Workflow Automation Agent',
+    title: 'Requests reach the right person',
     scenario:
       'Takes incoming requests such as approvals, onboarding steps, or orders, routes them to the right team, and updates connected systems as each step is completed.',
     value:
@@ -51,10 +50,10 @@ const applications = [
       'Pause for human approval and log every action taken',
     ],
     image: operationsImage,
-    alt: 'An employee onboarding workflow where an AI step routes requests to IT access, payroll and equipment, with an activity log and a laptop order waiting for approval',
+    alt: 'Three steps: a new joiner request comes in, AI sends tasks to the right teams, and a manager approves. Result: fewer missed steps.',
   },
   {
-    title: 'Data Analysis & Reporting Agent',
+    title: 'Ask about your business in plain words',
     scenario:
       'Lets managers ask plain-language questions of prepared business data and compiles recurring summaries, such as weekly sales or operations reports.',
     value:
@@ -66,10 +65,10 @@ const applications = [
       'Highlight notable changes for analysts to check',
     ],
     image: reportingImage,
-    alt: 'A reporting dashboard answering a plain-language question about weekly sales, with revenue, orders and a sales-by-week chart, scheduled reports, and a weekly summary waiting for an analyst to review',
+    alt: 'Three steps: you ask how sales were last week, AI builds a simple summary, and your team checks and shares it.',
   },
   {
-    title: 'Knowledge Management Agent',
+    title: 'Find the right answer, with proof',
     scenario:
       'Searches your policies, manuals, contracts, and internal documents, then answers employee questions with links to the source passages.',
     value:
@@ -81,10 +80,10 @@ const applications = [
       'Cite the source document behind each answer',
     ],
     image: knowledgeImage,
-    alt: 'A company knowledge search answering a contractor notice-period question with citations to the policy and agreement it came from',
+    alt: 'Three steps: an employee asks about the leave policy, AI searches company documents, and the employee sees the answer with its source.',
   },
   {
-    title: 'IT Support & Employee Helpdesk Agent',
+    title: 'Everyday help without the waiting',
     scenario:
       'Handles common employee requests such as password resets, access requests, software how-tos, and HR policy questions, and opens a ticket when a person needs to step in.',
     value:
@@ -96,7 +95,7 @@ const applications = [
       'Create a complete ticket when escalation is needed',
     ],
     image: employeeImage,
-    alt: 'An employee helpdesk chat guiding a locked-out user through a sign-in fix step by step, with a ticket drafted and an HR leave-balance answer',
+    alt: 'Three steps: an employee cannot sign in, AI guides them step by step, and IT steps in only if it is not solved.',
   },
 ]
 ---
@@ -174,14 +173,7 @@ const applications = [
                   </div>
                 </div>
                 <figure class="application-media">
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    widths={[640, 960, 1280, 1600, 2100]}
-                    sizes="(max-width: 800px) calc(100vw - 2.5rem), (max-width: 1100px) 46vw, 680px"
-                    quality={90}
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                  />
+                  <item.image role="img" aria-label={item.alt} />
                 </figure>
               </article>
             </li>
@@ -221,10 +213,37 @@ const applications = [
           slide.classList.toggle('is-active', i === index)
         }
       })
+      syncPlayback()
       if (current) {
         current.textContent = String(index + 1).padStart(2, '0')
       }
     }
+
+    // The 1-2-3 highlight runs only on the card being read.
+    const inView = new Set()
+    function syncPlayback() {
+      slides.forEach((slide, i) => {
+        const media = slide.querySelector('.application-media')
+        if (!media) return
+        const front = !pinned.matches || i === activeIndex
+        media.classList.toggle('is-playing', inView.has(media) && front)
+      })
+    }
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) inView.add(entry.target)
+          else inView.delete(entry.target)
+        })
+        syncPlayback()
+      },
+      { threshold: 0.6 },
+    )
+    slides.forEach((slide) => {
+      const media = slide.querySelector('.application-media')
+      if (media) watcher.observe(media)
+    })
+    pinned.addEventListener('change', syncPlayback)
 
     function applyDepth(slide, options) {
       if (!(slide instanceof HTMLElement)) return
@@ -390,8 +409,8 @@ const applications = [
   }
 
   .ai-applications {
-    padding-top: clamp(2.5rem, 4vw, 3.8rem);
-    padding-bottom: clamp(3rem, 5vw, 4.5rem);
+    padding-top: var(--section-space-md);
+    padding-bottom: var(--section-space-md);
   }
   .application-progress {
     display: none;
@@ -448,16 +467,15 @@ const applications = [
     aspect-ratio: 3 / 2;
     overflow: hidden;
     border-radius: var(--radius-lg);
-    background: #e8e2da;
+    background: var(--surface-raised);
     box-shadow: var(--shadow-1);
   }
-  .application-media img {
+  .application-media :global(svg:not(.flow-icon, .lucide)) {
     position: absolute;
     inset: 0;
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
   }
   .application-copy {
     display: flex;
@@ -473,6 +491,7 @@ const applications = [
     margin: 0 0 0.9rem;
     color: var(--color-orange-text);
     font-size: 0.75rem;
+    line-height: 16px;
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -487,14 +506,15 @@ const applications = [
     border-radius: 50%;
     background: #fff;
     font-size: 0.75rem;
+    line-height: 16px;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.04em;
   }
   .application-copy h3 {
     margin-bottom: 0.7rem;
-    font-size: clamp(1.4rem, 5.4vw, 1.75rem);
-    font-weight: 600;
-    line-height: 1.14;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 28px;
     letter-spacing: -0.01em;
     word-spacing: normal;
   }
@@ -508,7 +528,8 @@ const applications = [
   .application-involves h4 {
     margin: 0 0 0.5rem;
     color: var(--color-ink);
-    font-size: 0.88rem;
+    font-size: 0.875rem;
+    line-height: 20px;
     font-weight: 600;
     letter-spacing: -0.01em;
     word-spacing: normal;
@@ -524,8 +545,8 @@ const applications = [
     position: relative;
     padding-left: 1rem;
     color: var(--color-body);
-    font-size: 0.88rem;
-    line-height: 1.5;
+    font-size: 0.875rem;
+    line-height: 20px;
   }
   .application-involves li::before {
     position: absolute;
@@ -541,20 +562,21 @@ const applications = [
     margin-top: 1.15rem;
     padding: 0.8rem 1rem;
     border-left: 2px solid var(--color-orange);
-    background: #f3ece4;
+    background: var(--surface-raised);
   }
   .application-value span {
     color: var(--color-orange-text);
     font-size: 0.75rem;
+    line-height: 16px;
     font-weight: 800;
     letter-spacing: 0.12em;
   }
   .application-value p {
     margin: 0.3rem 0 0;
     color: var(--color-ink);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    line-height: 1.5;
+    line-height: 20px;
   }
 
   /* Wider screens: text and a large inset image side by side */
@@ -569,6 +591,9 @@ const applications = [
     .application-media {
       order: 0;
       align-self: center;
+      justify-self: center;
+      width: 100%;
+      max-width: 590px;
       aspect-ratio: 3 / 2;
       border-radius: var(--radius-lg);
     }
@@ -577,14 +602,17 @@ const applications = [
     }
     .application-copy h3 {
       margin-bottom: 0.85rem;
-      font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+      font-size: 2.25rem;
+      line-height: 44px;
     }
     .application-description {
       margin-bottom: 1.3rem;
-      font-size: clamp(0.95rem, 1.1vw, 1.02rem);
+      font-size: 1rem;
+      line-height: 24px;
     }
     .application-involves li {
-      font-size: 0.9rem;
+      font-size: 0.875rem;
+      line-height: 20px;
     }
     .application-value {
       margin-top: 1.3rem;
@@ -624,8 +652,8 @@ const applications = [
       height: calc(100vh - var(--site-header-height));
       height: calc(100svh - var(--site-header-height));
       overflow: hidden;
-      align-items: flex-start;
-      padding-top: clamp(1rem, 2vh, 1.6rem);
+      /* "safe" keeps the top visible if a card is taller than the screen. */
+      align-items: safe center;
     }
     [data-enhanced] .application-inner {
       padding-block: clamp(0.5rem, 1.2vh, 0.9rem);
@@ -638,6 +666,7 @@ const applications = [
     .application-counter {
       color: var(--color-muted);
       font-size: 0.75rem;
+      line-height: 16px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.08em;
@@ -668,6 +697,7 @@ const applications = [
     .application-hint {
       color: var(--color-muted);
       font-size: 0.75rem;
+      line-height: 16px;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -675,13 +705,12 @@ const applications = [
     /* Room above the deck for earlier cards to peek out */
     [data-enhanced] .application-deck {
       position: relative;
-      display: block;
-      height: clamp(500px, calc(100vh - 9rem), 620px);
+      /* Cards share one cell, so the deck is as tall as the longest card. */
+      display: grid;
       margin-top: 44px;
     }
     [data-enhanced] .application-slide {
-      position: absolute;
-      inset: 0;
+      grid-area: 1 / 1;
       will-change: transform;
     }
     [data-enhanced] .application-card {
@@ -701,12 +730,14 @@ const applications = [
       grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
     }
     .application-copy h3 {
-      font-size: clamp(1.55rem, 2.6vw, 1.9rem);
+      font-size: 1.75rem;
+      line-height: 36px;
     }
     .application-description,
     .application-involves li,
     .application-value p {
-      font-size: 0.88rem;
+      font-size: 0.875rem;
+      line-height: 20px;
     }
   }
   /* Tall tablets: image above the text so neither column gets cramped */
@@ -741,17 +772,137 @@ const applications = [
       margin-bottom: 1.8rem;
     }
     .ai-applications-lead {
-      font-size: 0.88rem;
+      font-size: 0.875rem;
+      line-height: 20px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .application-slide,
     .application-card,
     .application-card > *,
-    .application-media img,
     .application-progress-track i {
       animation: none !important;
       transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Step highlight inside the illustrations: orange on 1, then 2, then 3,
+     then green on the result. --flow-on goes from 0 (plain) to 1 (orange). */
+  @property --flow-on {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ai-applications .is-playing .flow-step-1 {
+      animation: flow-step-1 7.5s ease-in-out infinite;
+    }
+    .ai-applications .is-playing .flow-step-2 {
+      animation: flow-step-2 7.5s ease-in-out infinite;
+    }
+    .ai-applications .is-playing .flow-step-3 {
+      animation: flow-step-3 7.5s ease-in-out infinite;
+    }
+    .ai-applications .is-playing .flow-result {
+      animation: flow-result 7.5s ease-in-out infinite;
+    }
+    .ai-applications .is-playing .flow-result > rect {
+      stroke: var(--success);
+      stroke-width: calc(var(--flow-on) * 6px);
+      filter: drop-shadow(0 0 calc(var(--flow-on) * 14px) rgb(29 116 70 / 45%));
+    }
+    .ai-applications .is-playing .flow-card {
+      stroke: color-mix(
+        in srgb,
+        var(--orange) calc(var(--flow-on) * 100%),
+        var(--line)
+      );
+      stroke-width: calc(2px + var(--flow-on) * 4px);
+      filter: drop-shadow(0 0 calc(var(--flow-on) * 14px) rgb(238 93 16 / 45%));
+    }
+    .ai-applications .is-playing .flow-badge {
+      fill: color-mix(
+        in srgb,
+        var(--orange) calc(var(--flow-on) * 100%),
+        var(--surface-raised)
+      );
+    }
+    .ai-applications .is-playing .flow-number {
+      fill: color-mix(
+        in srgb,
+        var(--surface) calc(var(--flow-on) * 100%),
+        var(--ink)
+      );
+    }
+    .ai-applications .is-playing .flow-halo {
+      fill: color-mix(
+        in srgb,
+        var(--orange-soft) calc(var(--flow-on) * 100%),
+        var(--surface-raised)
+      );
+    }
+    .ai-applications .is-playing .flow-icon {
+      stroke: color-mix(
+        in srgb,
+        var(--orange-text) calc(var(--flow-on) * 100%),
+        var(--ink)
+      );
+    }
+    .ai-applications .is-playing .flow-title {
+      fill: color-mix(
+        in srgb,
+        var(--orange-text) calc(var(--flow-on) * 100%),
+        var(--ink)
+      );
+    }
+  }
+  /* The orange glow builds up gently, peaks, then eases off. */
+  @keyframes flow-step-1 {
+    0%,
+    29%,
+    100% {
+      --flow-on: 0;
+    }
+    12%,
+    21% {
+      --flow-on: 1;
+    }
+  }
+  @keyframes flow-step-2 {
+    0%,
+    23%,
+    54%,
+    100% {
+      --flow-on: 0;
+    }
+    37%,
+    46% {
+      --flow-on: 1;
+    }
+  }
+  @keyframes flow-step-3 {
+    0%,
+    48%,
+    79%,
+    100% {
+      --flow-on: 0;
+    }
+    62%,
+    71% {
+      --flow-on: 1;
+    }
+  }
+  @keyframes flow-result {
+    0%,
+    73%,
+    100% {
+      --flow-on: 0;
+    }
+    85%,
+    95% {
+      --flow-on: 1;
     }
   }
 </style>

@@ -213,8 +213,8 @@
 @media (max-width: 900px) {
   .hero-system {
     --hero-system-gap: 2.25rem;
-    --hero-system-pad-top: clamp(2.5rem, 6vw, 3.25rem);
-    --hero-system-pad-bottom: clamp(2.75rem, 6vw, 3.5rem);
+    --hero-system-pad-top: var(--space-8);
+    --hero-system-pad-bottom: var(--space-8);
     --hero-system-stage: 0px;
   }
 
@@ -236,8 +236,8 @@
 @media (max-width: 600px) {
   .hero-system {
     --hero-system-gap: 1.75rem;
-    --hero-system-pad-top: 2.25rem;
-    --hero-system-pad-bottom: 2.75rem;
+    --hero-system-pad-top: var(--space-8);
+    --hero-system-pad-bottom: var(--space-8);
   }
 
   .hero-system:is(.hero-system--split, .hero-system--center, .hero-system--text)

@@ -4,15 +4,13 @@ import { projects, projectCategories } from '../data/projects.js'
 import { articles } from '../data/articles.js'
 import FilterBar from './FilterBar.astro'
 import Pagination from './Pagination.astro'
-import HeroHighlights from './HeroHighlights.astro'
-import { Globe, Plug, Smartphone } from 'lucide-react'
 
 // Hero collage: four different case studies, no repeats.
-const heroShots = ['Domino’s', 'TOMO', 'The Seam', 'Spritz'].flatMap((name) => {
+const heroShots = ['Domino’s', 'TOMO', 'The Seam'].flatMap((name) => {
   const project = projects.find((item) => item.name === name)
   return project ? [project] : []
 })
-const [heroMain, heroLeft, heroRight, heroTop] = heroShots
+const [heroMain, heroLeft, heroRight] = heroShots
 
 // Portfolio order: case studies with a measured outcome first, Domino’s
 // leading; the rest keep their order from the data file.
@@ -43,7 +41,7 @@ const filterItems = projectCategories.map((category, index) => ({
   aria-labelledby="projects-page-heading"
 >
   <div class="site-container projects-hero-layout hero-system__inner">
-    <div class="projects-hero-copy hero-system__copy reveal">
+    <div class="projects-hero-copy hero-system__copy">
       <h1 id="projects-page-heading" class="hero-system__title">
         A portfolio of <span class="hero-system__accent">digital work</span>,
         shaped around what matters.
@@ -70,42 +68,12 @@ const filterItems = projectCategories.map((category, index) => ({
           </span>
         </a>
       </div>
-      <HeroHighlights
-        label="Portfolio coverage"
-        items={[
-          {
-            icon: Smartphone,
-            title: 'Mobile products',
-            text: 'iOS and Android apps for customers and teams.',
-          },
-          {
-            icon: Globe,
-            title: 'Web platforms',
-            text: 'Websites, portals and business systems.',
-          },
-          {
-            icon: Plug,
-            title: 'Connected services',
-            text: 'Integrations, APIs and cloud services.',
-          },
-        ]}
-      />
     </div>
 
     <div
       class="projects-hero-visual hero-system__visual reveal"
       aria-hidden="true"
     >
-      <figure class="hero-shot hero-shot-top">
-        <Image
-          src={heroTop.image}
-          alt=""
-          width={420}
-          sizes="(max-width: 900px) 40vw, 20vw"
-          loading="eager"
-        />
-        <figcaption>{heroTop.name}</figcaption>
-      </figure>
       <figure class="hero-shot hero-shot-main">
         <Image
           src={heroMain.image}
@@ -406,18 +374,7 @@ const filterItems = projectCategories.map((category, index) => ({
       render(true)
     })
 
-    // The site-wide scroll-reveal (src/scripts/motion.js) fires once for
-    // this whole grid via IntersectionObserver and animates every
-    // [data-reveal-item] it finds at that moment. If cards beyond page 1
-    // are already hidden when that fires, GSAP sets their pre-animation
-    // (invisible) state and never revisits them, so they'd stay invisible
-    // forever even after a later page change unhides them. Waiting two
-    // animation frames lets that one-time reveal run first.
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        render()
-      })
-    })
+    render()
   }
 </script>
 
@@ -440,11 +397,11 @@ const filterItems = projectCategories.map((category, index) => ({
   .projects-hero {
     --hero-feature-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
   }
-  /* Four screens from four different projects, layered with depth */
+  /* Three screens from three projects, layered with depth */
   .projects-hero-visual {
     position: relative;
     min-width: 0;
-    aspect-ratio: 1.25;
+    aspect-ratio: 1.45;
     isolation: isolate;
   }
   /* Soft warm light behind the collage */
@@ -493,31 +450,20 @@ const filterItems = projectCategories.map((category, index) => ({
   }
   .hero-shot-main {
     z-index: 2;
-    top: 14%;
-    left: 12%;
-    width: 76%;
+    top: 2%;
+    left: 3%;
+    width: 82%;
     aspect-ratio: 1.72;
     transform: rotate(-1deg);
   }
   .hero-shot-main:hover {
     transform: rotate(-1deg) translateY(-6px);
   }
-  .hero-shot-top {
-    z-index: 1;
-    top: 0;
-    right: 0;
-    width: 40%;
-    aspect-ratio: 1.72;
-    transform: rotate(5deg);
-  }
-  .hero-shot-top:hover {
-    transform: rotate(5deg) translateY(-6px);
-  }
   .hero-shot-left {
     z-index: 3;
-    bottom: 3%;
+    bottom: 1%;
     left: 0;
-    width: 44%;
+    width: 40%;
     aspect-ratio: 1.72;
     transform: rotate(-5deg);
   }
@@ -527,15 +473,14 @@ const filterItems = projectCategories.map((category, index) => ({
   .hero-shot-right {
     z-index: 4;
     right: 1%;
-    bottom: 0;
-    width: 44%;
+    bottom: 2%;
+    width: 46%;
     aspect-ratio: 1.72;
     transform: rotate(4deg);
   }
-  /* The main and top screens' lower corners sit under other screens, so
-     their labels go in a top corner */
-  .hero-shot.hero-shot-main figcaption,
-  .hero-shot.hero-shot-top figcaption {
+  /* The main screen's lower corner sits under the other one, so its label
+     goes in a top corner */
+  .hero-shot.hero-shot-main figcaption {
     top: var(--space-2);
     right: var(--space-2);
     bottom: auto;

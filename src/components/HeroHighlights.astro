@@ -57,12 +57,13 @@ const {
     height: 2.7rem;
     flex: 0 0 auto;
     place-items: center;
-    border: 1px solid #dfc2ad;
+    border: 1px solid var(--line);
     border-radius: 50%;
     background: var(--surface, #fff);
     color: var(--orange-text, #b5450b);
     font-family: var(--font-heading);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
+    line-height: 16px;
     font-weight: 700;
   }
   .hero-highlight-mark :global(svg) {
@@ -76,15 +77,15 @@ const {
   }
   .hero-highlight-copy strong {
     color: var(--ink, #0f2136);
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 20px;
   }
   .hero-highlight-copy small {
     color: var(--ink-muted, #5b6675);
     font-size: 0.75rem;
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 16px;
   }
 
   /* On a navy hero */

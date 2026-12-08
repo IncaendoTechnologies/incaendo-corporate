@@ -79,6 +79,15 @@ export function showToast({
 
   toast.append(icon, body, close)
 
+  const lifetime = duration ?? DEFAULT_DURATION[type] ?? 3000
+  if (type === 'success') {
+    const bar = document.createElement('span')
+    bar.className = 'site-toast-bar'
+    bar.setAttribute('aria-hidden', 'true')
+    bar.style.animationDuration = `${lifetime}ms`
+    toast.append(bar)
+  }
+
   let timer = 0
   let removed = false
   const dismiss = () => {
@@ -95,7 +104,7 @@ export function showToast({
   region.append(toast)
   // Next frame so the entrance transition runs.
   window.requestAnimationFrame(() => toast.classList.add('is-visible'))
-  timer = window.setTimeout(dismiss, duration ?? DEFAULT_DURATION[type] ?? 3000)
+  timer = window.setTimeout(dismiss, lifetime)
 
   return dismiss
 }

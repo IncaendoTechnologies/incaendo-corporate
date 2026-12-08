@@ -217,16 +217,15 @@ const MARK_BLUE = [
       <strong>info@incaendo.com</strong>
     </span>
   </a>
-  <a class="cvisual-tag is-proposals" href="mailto:sales@incaendo.com">
+  <a class="cvisual-tag is-phone" href="tel:+918882990456">
     <span class="cvisual-tag-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24">
-        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
-        <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"></path>
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"></path>
       </svg>
     </span>
     <span>
-      <small>Proposals</small>
-      <strong>sales@incaendo.com</strong>
+      <small>Call us</small>
+      <strong>+91 88829 90456</strong>
     </span>
   </a>
   <a class="cvisual-tag is-office" href="#our-office">
@@ -374,20 +373,16 @@ const MARK_BLUE = [
     gap: var(--space-3);
     padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3);
     /* White, with an orange edge and a deeper shadow so they stand out */
-    border: 1px solid rgb(238 93 16 / 28%);
+    border: 1px solid var(--line);
     border-left: 4px solid var(--orange);
     border-radius: var(--radius-md);
     background: var(--surface);
-    box-shadow:
-      0 26px 48px -22px rgb(15 33 54 / 45%),
-      0 4px 10px -4px rgb(15 33 54 / 14%);
+    box-shadow: var(--shadow-2);
     color: var(--ink);
     text-decoration: none;
     white-space: nowrap;
     /* Cards arrive one by one (opacity and scale), then float */
-    animation:
-      cvisual-tag-in 650ms var(--ease-out) var(--tag-delay, 700ms) both,
-      cvisual-tag-float 5.5s ease-in-out infinite alternate;
+    animation: cvisual-tag-float 5.5s ease-in-out infinite alternate;
     transition:
       border-color 250ms ease,
       box-shadow 250ms ease,
@@ -397,7 +392,7 @@ const MARK_BLUE = [
     top: 2%;
     left: 0;
   }
-  .cvisual-tag.is-proposals {
+  .cvisual-tag.is-phone {
     right: 0;
     bottom: 4%;
     animation-delay:
@@ -419,12 +414,12 @@ const MARK_BLUE = [
     place-items: center;
     border-radius: 50%;
     background: var(--blue);
-    box-shadow: 0 4px 10px -4px rgb(20 90 168 / 50%);
+    box-shadow: var(--shadow-1);
     color: #fff;
   }
   .cvisual-tag.is-office .cvisual-tag-icon {
     background: var(--orange);
-    box-shadow: 0 4px 10px -4px rgb(238 93 16 / 55%);
+    box-shadow: var(--shadow-1);
   }
   .cvisual-tag-icon svg {
     width: 22px;
@@ -448,16 +443,16 @@ const MARK_BLUE = [
     text-transform: uppercase;
   }
   .cvisual-tag strong {
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 700;
     line-height: 24px;
     transition: color 200ms ease;
   }
   .cvisual-tag:hover {
-    border-color: var(--orange-text);
+    border-color: var(--orange);
     box-shadow:
-      0 1px 0 #fff inset,
-      0 26px 46px -22px rgb(194 76 18 / 45%);
+      var(--shadow-2),
+      0 22px 38px -18px color-mix(in srgb, var(--orange) 55%, transparent);
     transform: translateY(-4px);
   }
   .cvisual-tag:hover strong {
@@ -476,7 +471,7 @@ const MARK_BLUE = [
       translate: -50% 5px;
     }
   }
-  .cvisual-tag.is-proposals {
+  .cvisual-tag.is-phone {
     --tag-delay: 860ms;
   }
   .cvisual-tag.is-office {
@@ -484,12 +479,6 @@ const MARK_BLUE = [
   }
   :global(:root[data-brand-intro='playing']) .cvisual-tag {
     animation-play-state: paused;
-  }
-  @keyframes cvisual-tag-in {
-    from {
-      opacity: 0;
-      scale: 0.92;
-    }
   }
   @keyframes cvisual-tag-float {
     from {

@@ -139,7 +139,7 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
     overflow: hidden;
     /* Matches the 3:2 cover banners so their text is not cropped. */
     aspect-ratio: 3 / 2;
-    background: #edf1f2;
+    background: var(--surface-raised);
     color: inherit;
   }
 
@@ -200,10 +200,10 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
   .insight-card h2 {
     margin: 0.7rem 0 0.6rem;
     font-size: var(--type-card-heading-size);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.01em;
     word-spacing: normal;
-    line-height: 1.28;
+    line-height: 26px;
   }
 
   .insight-card h2 a {
@@ -228,12 +228,12 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
     gap: 0.75rem;
     margin-top: auto;
     padding-top: 1rem;
-    border-top: 1px solid #ece9e4;
+    border-top: 1px solid var(--line);
   }
 
   .insight-card-footer > p {
     margin: 0;
-    color: #8a929d;
+    color: var(--ink-muted);
     font-size: 0.75rem;
     line-height: 1.45;
   }
