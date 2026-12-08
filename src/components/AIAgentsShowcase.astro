@@ -479,6 +479,34 @@ const total = String(aiAgents.length).padStart(2, '0')
       transform: scale(1.14);
     }
   }
+  @media (max-width: 700px) {
+    .ai-agents {
+      padding-top: var(--space-7);
+    }
+    .ai-agents-heading {
+      margin-bottom: 1.5rem;
+    }
+    .ai-agents-deck {
+      display: flex;
+      gap: var(--space-3);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter, 16px);
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: var(--space-2);
+      scrollbar-width: none;
+    }
+    .ai-agents-deck::-webkit-scrollbar {
+      display: none;
+    }
+    .ai-agent {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+    .ai-agents-track {
+      padding-bottom: var(--space-7);
+    }
+  }
   @media (max-width: 560px) {
     .ai-agents h2 {
       font-size: var(--type-section-size);

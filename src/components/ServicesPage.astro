@@ -964,18 +964,46 @@ import TechExplorer from './TechExplorer.astro'
       font-weight: var(--type-section-weight);
     }
     .services-overview-grid {
-      gap: 0.7rem;
+      display: flex;
+      gap: var(--space-3);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter, 16px);
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: var(--space-2);
+      scrollbar-width: none;
     }
-    .service-overview-card {
-      min-height: 220px;
+    .services-overview-grid::-webkit-scrollbar {
+      display: none;
+    }
+    .services-overview-grid > :global(*) {
+      flex: 0 0 72%;
+      scroll-snap-align: start;
+      min-height: 200px;
     }
     .overview-card-copy {
       font-size: 0.75rem;
     }
+    .service-detail-list {
+      gap: 0.75rem;
+    }
     .service-detail {
       grid-template-columns: minmax(0, 1fr);
-      gap: 1.25rem;
-      padding-block: 1.5rem 2rem;
+      gap: 1rem;
+      padding: 1.25rem;
+    }
+    .service-detail-visual {
+      max-height: 160px;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+    }
+    .service-detail-description {
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .service-detail-challenge,
+    .service-detail-deliverable {
+      font-size: 0.82rem;
     }
     .service-detail-copy,
     .service-detail-reverse .service-detail-copy,

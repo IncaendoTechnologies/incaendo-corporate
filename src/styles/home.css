@@ -74,6 +74,16 @@
     justify-self: center;
   }
 }
+@media (max-width: 700px) {
+  .hero-section {
+    --hero-system-pad-top: 1.5rem;
+    --hero-system-pad-bottom: 2rem;
+    --hero-system-gap: 1.25rem;
+  }
+  .hero-section.hero-system .hero-visual {
+    max-height: 320px;
+  }
+}
 @media (max-width: 560px) {
   .hero-actions .button {
     width: 100%;
@@ -364,12 +374,23 @@
 
 @media (max-width: 700px) {
   .service-grid-home {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
     gap: var(--space-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter, 16px);
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--space-2);
+    scrollbar-width: none;
+  }
+  .service-grid-home::-webkit-scrollbar {
+    display: none;
   }
 
-  .service-card-featured {
-    min-height: 285px;
+  .service-grid-home > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    min-height: auto;
   }
 }
 

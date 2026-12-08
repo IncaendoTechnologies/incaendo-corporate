@@ -53,52 +53,58 @@ const mapUrl =
           </p>
         </div>
 
-        <nav aria-label="Services">
-          <p class="inc-footer-heading">Services</p>
-          <ul>
-            {homepageServices.map((service) => (
-              <li>
-                <a class="inc-footer-link" href={service.href}>
-                  {service.title}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Services" class="footer-nav-col">
+          <details class="footer-accordion">
+            <summary class="inc-footer-heading">Services</summary>
+            <ul>
+              {homepageServices.map((service) => (
+                <li>
+                  <a class="inc-footer-link" href={service.href}>
+                    {service.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
         </nav>
 
-        <nav aria-label="Company">
-          <p class="inc-footer-heading">Company</p>
-          <ul>
-            {companyLinks.map((link) => (
-              <li>
-                <a
-                  class="inc-footer-link"
-                  href={link.href}
-                  data-contact-page-link={link.contactPage ? '' : undefined}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Company" class="footer-nav-col">
+          <details class="footer-accordion">
+            <summary class="inc-footer-heading">Company</summary>
+            <ul>
+              {companyLinks.map((link) => (
+                <li>
+                  <a
+                    class="inc-footer-link"
+                    href={link.href}
+                    data-contact-page-link={link.contactPage ? '' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
         </nav>
 
-        <nav aria-label="Help and legal">
-          <p class="inc-footer-heading">Help &amp; legal</p>
-          <ul>
-            {helpLinks.map((link) => (
-              <li>
-                <a
-                  class="inc-footer-link"
-                  href={link.href}
-                  target={link.newTab ? '_blank' : undefined}
-                  rel={link.newTab ? 'noopener noreferrer' : undefined}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Help and legal" class="footer-nav-col">
+          <details class="footer-accordion">
+            <summary class="inc-footer-heading">Help &amp; legal</summary>
+            <ul>
+              {helpLinks.map((link) => (
+                <li>
+                  <a
+                    class="inc-footer-link"
+                    href={link.href}
+                    target={link.newTab ? '_blank' : undefined}
+                    rel={link.newTab ? 'noopener noreferrer' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
         </nav>
 
         <div class="inc-footer-contact">
@@ -306,6 +312,85 @@ const mapUrl =
     }
     .inc-footer-grid.site-footer-grid > nav[aria-label='Services'] {
       grid-column: 1 / -1;
+    }
+  }
+
+  /* Footer accordion: open by default on desktop, collapsed on mobile */
+  .footer-accordion {
+    border: none;
+  }
+  .footer-accordion > summary {
+    list-style: none;
+    cursor: default;
+  }
+  .footer-accordion > summary::-webkit-details-marker {
+    display: none;
+  }
+  .footer-accordion > summary::marker {
+    content: '';
+  }
+
+  @media (min-width: 701px) {
+    .footer-accordion > summary ~ * {
+      display: block !important;
+      pointer-events: auto;
+    }
+    .footer-accordion {
+      pointer-events: none;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .footer-accordion > summary {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0;
+      padding-bottom: 0.75rem;
+    }
+    .footer-accordion > summary::after {
+      content: '+';
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: var(--on-navy);
+      opacity: 0.6;
+      transition: transform 200ms ease;
+    }
+    .footer-accordion[open] > summary::after {
+      content: '−';
+    }
+    .footer-accordion > summary ~ ul {
+      padding-bottom: 0.5rem;
+    }
+    .footer-accordion:not([open]) > summary {
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+    .footer-accordion:not([open]) > summary .inc-footer-heading::after {
+      display: none;
+    }
+    .inc-footer-grid.site-footer-grid {
+      gap: var(--space-4) var(--space-5);
+    }
+    .footer-nav-col {
+      grid-column: 1 / -1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: var(--space-3);
+    }
+    .inc-footer-contact {
+      font-size: 0.8rem;
+    }
+    .inc-footer-contact address {
+      line-height: 1.4;
+    }
+    .inc-footer-contact .inc-footer-social {
+      margin-top: var(--space-3);
+    }
+    .inc-footer-brand p {
+      font-size: 0.8rem;
+      line-height: 1.4;
+      margin-top: var(--space-2);
     }
   }
 </style>

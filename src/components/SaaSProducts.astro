@@ -777,6 +777,68 @@ import CardIcon from './ui/CardIcon.astro'
       display: none;
     }
 
+    .saas-products {
+      display: flex;
+      gap: var(--space-3);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter, 16px);
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: var(--space-2);
+      scrollbar-width: none;
+    }
+    .saas-products::-webkit-scrollbar {
+      display: none;
+    }
+    .saas-products > :global(*) {
+      flex: 0 0 88%;
+      scroll-snap-align: start;
+    }
+
+    .saas-intro {
+      margin-bottom: 1.25rem;
+    }
+
+    .saas-lead {
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .saas-card-copy {
+      margin-bottom: 0.75rem;
+    }
+
+    .saas-product-desc {
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .saas-highlights {
+      margin-bottom: 0.5rem;
+      padding-top: 0.6rem;
+    }
+
+    .saas-highlights-title {
+      margin-bottom: 0.4rem;
+      font-size: 0.65rem;
+    }
+
+    .saas-highlights-list {
+      gap: 0.3rem 0.5rem;
+    }
+
+    .saas-highlights-list li {
+      font-size: 0.78rem;
+    }
+
+    .card-carousel-viewport {
+      aspect-ratio: 16 / 9;
+    }
+
+    .card-carousel-wrapper {
+      margin-bottom: 0.75rem;
+    }
+
     .carousel-nav-btn {
       width: 28px;
       height: 28px;
@@ -794,6 +856,10 @@ import CardIcon from './ui/CardIcon.astro'
 
     .carousel-dot.is-active {
       width: 16px;
+    }
+
+    .saas-card-actions {
+      padding-top: 0.6rem;
     }
   }
 

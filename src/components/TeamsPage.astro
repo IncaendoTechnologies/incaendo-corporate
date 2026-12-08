@@ -397,15 +397,58 @@ import { BadgeCheck, Code2, Handshake } from 'lucide-react'
       font-size: var(--type-section-size);
       font-weight: var(--type-section-weight);
     }
+    .team-section-heading {
+      margin-bottom: 1.25rem;
+    }
+    .team-section-heading > p {
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .team-profile-grid {
+      gap: 0.6rem;
+    }
     .team-profile-grid > :global(.team-profile) {
-      flex-basis: 100%;
+      flex-basis: calc((100% - 0.6rem) / 2);
+    }
+    .team-profile-grid > :global(.team-profile .team-avatar) {
+      aspect-ratio: 1 / 1;
+    }
+    .team-profile-grid > :global(.team-profile .team-profile-copy) {
+      min-height: auto;
+      padding: 0.5rem 0.2rem 0.15rem;
+    }
+    .team-profile-grid > :global(.team-profile h3) {
+      font-size: 0.8rem;
+      margin-bottom: 0.15rem;
+    }
+    .team-profile-grid > :global(.team-profile p) {
+      font-size: 0.68rem;
+    }
+    .team-profile-grid > :global(.team-profile) {
+      padding: 0.4rem;
     }
     .team-discipline-grid {
-      grid-template-columns: minmax(0, 1fr);
+      display: flex;
       gap: var(--space-3);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter, 16px);
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: var(--space-2);
+      scrollbar-width: none;
+    }
+    .team-discipline-grid::-webkit-scrollbar {
+      display: none;
+    }
+    .team-discipline {
+      flex: 0 0 72%;
+      scroll-snap-align: start;
     }
     .team-discipline h3 {
       margin-top: var(--space-4);
+    }
+    .team-expertise-heading {
+      margin-bottom: 1.25rem;
     }
   }
 </style>

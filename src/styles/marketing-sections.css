@@ -213,6 +213,25 @@
   align-items: stretch;
   gap: clamp(1rem, 1.8vw, 1.5rem);
 }
+@media (max-width: 700px) {
+  .awards-grid {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter, 16px);
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--space-2);
+    scrollbar-width: none;
+  }
+  .awards-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .award-card {
+    flex: 0 0 75%;
+    scroll-snap-align: start;
+  }
+}
 .award-card {
   --award-image-height: clamp(15rem, 25vw, 20rem);
 

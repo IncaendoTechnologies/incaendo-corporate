@@ -799,20 +799,41 @@ const displayName = (name) => name.replace('-', '‑')
     }
   }
 
-  /* Phone: two columns, icons kept prominent. */
+  /* Phone: horizontal scroll strip */
   @media (max-width: 600px) {
     .industries-intro {
-      margin-bottom: 2.5rem;
+      margin-bottom: 1.5rem;
     }
 
     .industry-row {
-      --icon-size: 56px;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2.5rem 1rem;
+      --icon-size: 52px;
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter, 16px);
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: var(--space-2);
+      scrollbar-width: none;
+    }
+    .industry-row::-webkit-scrollbar {
+      display: none;
     }
 
     .industry-item {
-      gap: 1rem;
+      flex: 0 0 auto;
+      min-width: 80px;
+      gap: 0.75rem;
+      scroll-snap-align: start;
+    }
+
+    .industry-name {
+      font-size: 0.78rem;
+      max-width: none;
+    }
+
+    .industries-cta {
+      margin-top: 1.25rem;
     }
   }
 
