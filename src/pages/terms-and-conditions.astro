@@ -12,7 +12,12 @@ import {
 } from 'lucide-react'
 ---
 
-<BaseLayout title={pages.terms.title} description={pages.terms.description}>
+<BaseLayout
+  title={pages.terms.title}
+  description={pages.terms.description}
+  breadcrumbs={[{ name: 'Home', path: '/' }]}
+  breadcrumbLabel="Terms & Conditions"
+>
   <main id="main-content" class="legal-page">
     <!-- =========================
          HERO

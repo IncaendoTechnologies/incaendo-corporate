@@ -8,6 +8,8 @@ import { pages } from '../data/site-content.js'
   title={pages.teams.title}
   description={pages.teams.description}
   pageType="AboutPage"
+  breadcrumbs={[{ name: 'Home', path: '/' }]}
+  breadcrumbLabel="Teams"
 >
   <main id="main-content">
     <TeamsPage />

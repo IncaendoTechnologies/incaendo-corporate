@@ -4,7 +4,12 @@ import AITechnologyPage from '../components/AITechnologyPage.astro'
 import { pages } from '../data/site-content.js'
 ---
 
-<BaseLayout title={pages.ai.title} description={pages.ai.description}>
+<BaseLayout
+  title={pages.ai.title}
+  description={pages.ai.description}
+  breadcrumbs={[{ name: 'Home', path: '/' }]}
+  breadcrumbLabel="AI & Applied Solutions"
+>
   <main id="main-content">
     <AITechnologyPage />
   </main>

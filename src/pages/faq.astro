@@ -4,9 +4,24 @@ import { faqs, pages } from '../data/site-content.js'
 import HeroHighlights from '../components/HeroHighlights.astro'
 import FaqHeroChat from '../components/FaqHeroChat.astro'
 import { Code2, Layers, LifeBuoy } from 'lucide-react'
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+}
 ---
 
-<BaseLayout title={pages.faq.title} description={pages.faq.description}>
+<BaseLayout
+  title={pages.faq.title}
+  description={pages.faq.description}
+  breadcrumbs={[{ name: 'Home', path: '/' }]}
+  breadcrumbLabel="FAQ"
+  schema={[faqSchema]}
+>
   <main id="main-content" class="faq-page">
     <section
       class="faq-hero hero-system hero-system--split hero-system--feature"
