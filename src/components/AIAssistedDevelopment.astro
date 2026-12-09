@@ -1205,8 +1205,8 @@ const capabilitiesRight = [
   }
 
   /* Phones: the cube sits in the middle with the six capabilities around it:
-     two above, one on each side, two below. The side cards show the title
-     only so they stay narrow. */
+     two above, one on each side, two below. Cards show the icon and title
+     only. */
   @media (max-width: 560px) {
     .ai-vis-section {
       padding-inline: 0;
@@ -1280,9 +1280,8 @@ const capabilitiesRight = [
       font-size: 0.72rem;
       line-height: 15px;
     }
-    /* Side cards: icon and title only. */
-    .ai-node-card[data-card-idx='2'] .ai-node-desc,
-    .ai-node-card[data-card-idx='3'] .ai-node-desc {
+    /* Every card: icon and title only. */
+    .ai-node-desc {
       display: none;
     }
     .ai-node-card[data-card-idx='2'] .ai-node-title,
