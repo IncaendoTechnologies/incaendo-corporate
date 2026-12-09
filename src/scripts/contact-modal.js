@@ -92,12 +92,7 @@ function initContactModal() {
   const restartTip = () => {
     hideTip()
     tipTimer = window.setTimeout(() => {
-      // On phones the bubble would cover the copyright line at the very end.
-      const atPhoneEnd =
-        window.matchMedia('(max-width: 600px)').matches &&
-        window.scrollY + window.innerHeight >
-          document.documentElement.scrollHeight - 160
-      if (!atPhoneEnd && !overlay.classList.contains('is-open')) {
+      if (!overlay.classList.contains('is-open')) {
         fab?.classList.add('is-tip-visible')
       }
     }, TIP_IDLE_MS)
