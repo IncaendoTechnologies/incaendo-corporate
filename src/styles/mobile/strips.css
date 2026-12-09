@@ -1,0 +1,20 @@
+/*
+ * Swipe strips: a row of cards that scrolls sideways on phones.
+ */
+
+/* Swipe strips (cards in one scrolling row). Each is its own positioning
+   context so visually-hidden text inside a card cannot sit outside the strip
+   and make the whole page scroll sideways. */
+.service-grid-home,
+.home-insights-grid,
+.awards-grid,
+.saas-products,
+.industry-row,
+.ai-agents-deck,
+.ai-capability-grid,
+.services-overview-grid,
+.team-discipline-grid {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}

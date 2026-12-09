@@ -1,26 +1,8 @@
 /*
- * Phone layout rules shared by every page.
+ * "Show details" folds (components/ui/MoreOnMobile.astro): everything is
+ * visible from 701px, a button on phones.
  */
 
-/* Swipe strips (cards in one scrolling row). Each is its own positioning
-   context so visually-hidden text inside a card cannot sit outside the strip
-   and make the whole page scroll sideways. */
-.service-grid-home,
-.home-insights-grid,
-.awards-grid,
-.saas-products,
-.industry-row,
-.ai-agents-deck,
-.ai-capability-grid,
-.services-overview-grid,
-.team-discipline-grid {
-  position: relative;
-  min-width: 0;
-  max-width: 100%;
-}
-
-/* "Show details" folds (components/ui/MoreOnMobile.astro): shown in full from
-   701px, a button below it. */
 .more-mobile > summary {
   list-style: none;
 }

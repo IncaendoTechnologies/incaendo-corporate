@@ -20,8 +20,10 @@
   padding-block: var(--section-space-md);
 }
 
-.home-page .section-faq .faq-item summary {
-  font-size: var(--type-card-title-size);
+@media (min-width: 701px) {
+  .home-page .section-faq .faq-item summary {
+    font-size: var(--type-card-title-size);
+  }
 }
 
 /*

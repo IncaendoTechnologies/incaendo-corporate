@@ -163,7 +163,7 @@ import ContactForm from './ContactForm.astro'
     transform-origin: 60% 90%;
   }
   .contact-fab.is-tip-visible .contact-fab-hand {
-    animation: contact-fab-wave 1.6s ease-in-out 3;
+    animation: contact-fab-wave 1.6s ease-in-out 10;
   }
   @keyframes contact-fab-wave {
     0%,
@@ -229,6 +229,12 @@ import ContactForm from './ContactForm.astro'
     }
     .contact-fab-tip::after {
       right: 14px;
+    }
+    /* Less room under the footer: the button is small and steps aside while
+       scrolling, so it needs far less than the wide-screen allowance. */
+    :global(footer.inc-footer),
+    :global(footer.nirvan-footer) {
+      padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
     }
   }
   @media (prefers-reduced-motion: reduce) {

@@ -489,6 +489,55 @@ const mapUrl =
     .inc-footer-contact .inc-footer-social {
       margin-top: var(--space-3);
     }
+    /* Brand row: the logo on the left, the two certificate marks to its
+       right with a clear gap; the tagline runs full width underneath. The
+       marks scale down on narrow phones so the row never overflows. */
+    .inc-footer-brand {
+      --cert-seal: clamp(44px, 14vw, 64px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-3) var(--space-4);
+    }
+    .inc-footer-brand > a {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .inc-footer-brand > a img {
+      margin-bottom: 0;
+    }
+    .inc-footer ul.footer-certificates {
+      grid-column: 2;
+      grid-row: 1;
+      flex-wrap: nowrap;
+      gap: var(--space-3);
+      margin: 0;
+    }
+    .inc-footer-brand .footer-certificate-seal img {
+      width: var(--cert-seal);
+    }
+    .inc-footer-brand .footer-certificate-card img {
+      width: calc(var(--cert-seal) * 1.06);
+    }
+    .inc-footer ul.footer-certificates > .footer-certificate-card {
+      height: auto;
+      padding: 4px;
+    }
+    .inc-footer-brand > p {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    /* Very small phones: a slightly smaller logo keeps the gap to the marks,
+       and the copyright line stops short of the call button. */
+    @media (max-width: 359px) {
+      .inc-footer-brand > a img {
+        width: auto;
+        height: 28px;
+      }
+      .inc-footer-legal {
+        padding-right: 64px;
+      }
+    }
     .inc-footer-brand p {
       font-size: 0.8rem;
       line-height: 1.4;
