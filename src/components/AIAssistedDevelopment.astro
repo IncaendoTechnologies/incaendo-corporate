@@ -1374,9 +1374,16 @@ const capabilitiesRight = [
 
   @media (max-width: 820px) {
     .aidev-bridge {
+      /* The dot sits level with the first line ("Explore ..."), not the middle
+         of the paragraph. */
+      align-items: start;
       grid-template-columns: 10px minmax(0, 1fr);
       gap: var(--space-3);
       padding: var(--space-4);
+    }
+
+    .aidev-bridge > .inc-callout-dot {
+      margin-top: 0.55rem;
     }
 
     .aidev-bridge-text {
