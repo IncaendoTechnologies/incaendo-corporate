@@ -312,6 +312,7 @@ export const projects = [
       'We built a machine learning engine that finds space inside video scenes and places matching adverts without pausing playback.',
     impact:
       'Scene analysis, space detection and advert matching, all automated.',
+    platforms: 'Web app',
   },
   {
     name: 'HRM Platform',
@@ -334,6 +335,8 @@ export const projects = [
       'We designed and developed an HR system covering employee records, leave, attendance, timesheets and payroll.',
     impact:
       'One system of record, with role-based views for employees, managers and HR.',
+    technologies: ['React', 'Next.js', 'Node.js', 'JavaScript'],
+    platforms: 'Web app',
   },
   {
     name: 'S. Chand Group',
