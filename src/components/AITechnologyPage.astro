@@ -747,7 +747,8 @@ import Card from './ui/Card.astro'
     padding-bottom: 6px;
     color: var(--orange);
     font-size: 0.75rem;
-    text-align: right;
+    line-height: 16px;
+    text-align: left;
   }
   .ai-card-meta-icon {
     display: grid;
@@ -879,8 +880,19 @@ import Card from './ui/Card.astro'
     .ai-detail-card {
       min-height: 0;
     }
+    /* Label on the left (its orange line under it), icon on the right. The
+       row always has room for two label lines, so every title lines up. */
     .ai-card-meta {
+      align-items: flex-start;
+      min-height: 46px;
       margin-bottom: 0.9rem;
+    }
+    .ai-card-meta-label {
+      min-width: 0;
+      flex: 1;
+    }
+    .ai-card-meta-icon {
+      margin-top: -2px;
     }
     .ai-detail-card > p {
       margin-bottom: 0.8rem;
