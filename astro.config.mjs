@@ -6,4 +6,9 @@ export default defineConfig({
   // Kept fixed so preview/staging builds never emit non-production URLs.
   site: 'https://www.incaendo.com',
   integrations: [react()],
+  vite: {
+    server: {
+      allowedHosts: ['harbor-ids-plays-blog.trycloudflare.com'],
+    },
+  },
 })
