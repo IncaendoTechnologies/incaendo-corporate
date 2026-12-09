@@ -381,7 +381,7 @@
   justify-content: space-between;
   gap: 1rem 1.5rem;
   flex-wrap: wrap;
-  margin: 0;
+  margin: 1.5rem 0 0;
 }
 .contact-form-card .form-submit-row .button {
   min-height: 52px;
@@ -652,7 +652,7 @@
   }
   .contact-form-card .form-submit-row .button {
     width: 100%;
-    justify-content: space-between;
+    justify-content: center;
   }
   .contact-direct-panel {
     grid-template-columns: minmax(0, 1fr);
