@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets'
+import { Image } from 'astro:assets'
 import { projects, projectCategories } from '../data/projects.js'
 import FilterBar from './FilterBar.astro'
 import Pagination from './Pagination.astro'
@@ -47,18 +47,6 @@ portfolio.splice(9, 0, ...pageBreak.flat())
 // The client's name for the facts row: the part before ", which …", whose
 // explanation is already in the card's note (Jubilant FoodWorks).
 const clientName = (project) => project.client.split(', which')[0]
-
-// A tiny copy of each screenshot, blurred behind it to fill the tall frame
-const backdrops = new Map(
-  await Promise.all(
-    portfolio
-      .filter((project) => project.image)
-      .map(async (project) => [
-        project.name,
-        (await getImage({ src: project.image, width: 48 })).src,
-      ]),
-  ),
-)
 
 const filterItems = projectCategories.map((category, index) => ({
   label: category,
@@ -183,10 +171,7 @@ const filterItems = projectCategories.map((category, index) => ({
           data-reveal-role="showcase"
         >
           {project.image ? (
-            <figure
-              class="project-row-media"
-              style={`--shot-backdrop: url('${backdrops.get(project.name)}'); --shot-width: ${project.image.width}px`}
-            >
+            <figure class="project-row-media">
               <Image
                 src={project.image}
                 alt={project.alt}
@@ -224,16 +209,6 @@ const filterItems = projectCategories.map((category, index) => ({
               </p>
             )}
             <MoreOnMobile>
-              {project.features && (
-                <div class="project-row-features">
-                  <span class="project-row-label">Key features</span>
-                  <ul>
-                    {project.features.map((feature) => (
-                      <li>{feature}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
               {(project.outcome || project.impact) && (
                 <p class="project-row-outcome">
                   <span class="project-row-label">Outcome</span>
@@ -682,40 +657,12 @@ const filterItems = projectCategories.map((category, index) => ({
     min-width: 0;
   }
 
-  /* Wide screens: a wider picture column whose frame runs the full height of
-     the card. The screenshot is shown whole (never cut or enlarged past its
-     own size) over a blurred copy of itself. */
+  /* Wide screens: picture and text share the card equally; the screenshot
+     fills its frame as it is, with nothing behind or around it. */
   @media (min-width: 1101px) {
     .project-row {
-      grid-template-columns: minmax(0, 53fr) minmax(0, 47fr);
-      align-items: stretch;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 2.5rem;
-    }
-    .project-row-copy {
-      align-self: center;
-    }
-    .project-row-media {
-      display: grid;
-      align-content: center;
-      justify-items: center;
-      aspect-ratio: auto;
-      isolation: isolate;
-    }
-    figure.project-row-media::before {
-      position: absolute;
-      z-index: -1;
-      inset: -32px;
-      background: var(--shot-backdrop) center / cover;
-      content: '';
-      filter: blur(24px) saturate(1.1);
-    }
-    figure.project-row-media img {
-      width: calc(100% - var(--space-5));
-      max-width: var(--shot-width);
-      height: auto;
-      aspect-ratio: 1.72;
-      border-radius: var(--radius-sm);
-      box-shadow: 0 18px 40px -20px rgb(15 33 54 / 55%);
     }
   }
 
@@ -773,42 +720,6 @@ const filterItems = projectCategories.map((category, index) => ({
     letter-spacing: 0.08em;
     line-height: 16px;
     text-transform: uppercase;
-  }
-
-  /* What the product does, as a two-column list */
-  .project-row-features {
-    max-width: 620px;
-    margin-top: var(--space-4);
-  }
-  .project-row-features ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-1) var(--space-4);
-    margin: var(--space-2) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .project-row-features li {
-    position: relative;
-    padding-left: var(--space-4);
-    color: var(--ink);
-    font-size: 14px;
-    line-height: 20px;
-  }
-  .project-row-features li::before {
-    position: absolute;
-    top: 7px;
-    left: 0;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--orange);
-    content: '';
-  }
-  @media (max-width: 560px) {
-    .project-row-features ul {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 
   /* Outcome: the project's result, highlighted */
