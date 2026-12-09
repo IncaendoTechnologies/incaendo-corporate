@@ -424,6 +424,13 @@ const mapUrl =
   }
 
   @media (min-width: 701px) {
+    /* A closed <details> hides its content itself, which a child's display
+       cannot undo, so the content part is shown directly. The script below
+       also opens the details for browsers without ::details-content. */
+    .footer-accordion::details-content {
+      content-visibility: visible;
+      display: contents;
+    }
     .footer-accordion > summary ~ * {
       display: block !important;
       pointer-events: auto;
@@ -487,3 +494,14 @@ const mapUrl =
     }
   }
 </style>
+
+<script>
+  // The footer menus are always open from 701px and collapsible below it.
+  const desktop = window.matchMedia('(min-width: 701px)')
+  const menus =
+    document.querySelectorAll<HTMLDetailsElement>('.footer-accordion')
+  if (desktop.matches) menus.forEach((menu) => (menu.open = true))
+  desktop.addEventListener('change', (event) => {
+    menus.forEach((menu) => (menu.open = event.matches))
+  })
+</script>
