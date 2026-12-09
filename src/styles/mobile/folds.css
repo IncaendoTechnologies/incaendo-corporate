@@ -57,8 +57,7 @@
 /* Phones: a card's diagram appears together with its details, so a closed
    card stays short. Browsers without :has() simply keep showing it. */
 @media (max-width: 700px) {
-  .service-detail:not(:has(.more-mobile[open])) .service-detail-visual,
-  .application-card:not(:has(.more-mobile[open])) .application-media {
+  .service-detail:not(:has(.more-mobile[open])) .service-detail-visual {
     display: none;
   }
 }

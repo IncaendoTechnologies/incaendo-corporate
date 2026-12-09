@@ -139,6 +139,7 @@ const applications = [
             <i data-application-progress></i>
           </span>
           <span class="application-hint">Scroll to explore</span>
+          <span class="application-hint application-hint-swipe">Swipe</span>
         </div>
         <ol class="application-deck">
           {applications.map((item, index) => (
@@ -159,8 +160,13 @@ const applications = [
                     {item.category}
                   </p>
                   <h3 id={`application-title-${index + 1}`}>{item.title}</h3>
-                  <p class="application-description">{item.scenario}</p>
+                  <p class="application-description application-description-main">
+                    {item.scenario}
+                  </p>
                   <MoreOnMobile>
+                    <p class="application-description application-description-fold">
+                      {item.scenario}
+                    </p>
                     <div class="application-involves">
                       <h4>What it can involve</h4>
                       <ul>
@@ -333,9 +339,35 @@ const applications = [
       })
     }
 
+    // Phones: the cards are a swipe strip. The counter and bar follow the
+    // card that is most in view.
+    const phone = window.matchMedia('(max-width: 700px)')
+    function updateStrip() {
+      slides.forEach((slide) => {
+        if (!(slide instanceof HTMLElement)) return
+        slide.style.removeProperty('transform')
+        slide.style.removeProperty('--dim')
+        slide.style.removeProperty('--lift')
+      })
+      if (!(deck instanceof HTMLElement)) return
+      const room = deck.scrollWidth - deck.clientWidth
+      const first = slides[0]
+      const step = first instanceof HTMLElement ? first.offsetWidth + 12 : 1
+      const index = clamp(
+        Math.round(deck.scrollLeft / step),
+        0,
+        slides.length - 1,
+      )
+      setActive(index)
+      if (progress instanceof HTMLElement && room > 0) {
+        progress.style.transform = `scaleX(${(index + 1) / slides.length})`
+      }
+    }
+
     function update() {
       frame = 0
-      if (pinned.matches) updatePinned()
+      if (phone.matches) updateStrip()
+      else if (pinned.matches) updatePinned()
       else updateFlow()
     }
 
@@ -357,6 +389,8 @@ const applications = [
     window.addEventListener('scroll', requestUpdate, { passive: true })
     window.addEventListener('resize', requestUpdate)
     pinned.addEventListener('change', reset)
+    phone.addEventListener('change', reset)
+    deck?.addEventListener('scroll', requestUpdate, { passive: true })
     reducedMotion.addEventListener('change', requestUpdate)
   }
 </script>
@@ -648,6 +682,114 @@ const applications = [
     }
     .application-card {
       min-height: 0;
+    }
+  }
+
+  /* Phones: the cards are a swipe strip, one card (and a peek of the next)
+     in view. Each card reads: number and name, picture, title, then a
+     "Show details" fold holding the rest. */
+  @media (max-width: 700px) {
+    .application-deck {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-inline: calc(var(--gutter, 16px) * -1);
+      padding: 0 var(--gutter, 16px) var(--space-2);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter, 16px);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .application-deck::-webkit-scrollbar {
+      display: none;
+    }
+    .application-slide {
+      flex: 0 0 86%;
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+    .application-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .application-copy {
+      display: contents;
+    }
+    .application-kicker {
+      order: 1;
+      margin: 0.2rem 0.3rem 0;
+    }
+    .application-media {
+      order: 2;
+    }
+    .application-copy h3 {
+      order: 3;
+      margin: 0 0.3rem;
+      font-size: 1.1rem;
+      line-height: 26px;
+    }
+    .application-description-main {
+      display: none;
+    }
+    .application-copy > :global(.more-mobile) {
+      order: 4;
+      margin: 0 0.3rem 0.3rem;
+    }
+    .application-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .application-hint:not(.application-hint-swipe) {
+      display: none;
+    }
+    .application-counter,
+    .application-hint-swipe {
+      color: var(--color-muted);
+      font-size: 0.75rem;
+      line-height: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .application-counter b {
+      color: var(--color-orange-text);
+    }
+    .application-progress-track {
+      flex: 1;
+      height: 3px;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      background: rgb(15 33 54 / 10%);
+    }
+    .application-progress-track i {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--color-orange);
+      transform: scaleX(calc(1 / var(--application-count)));
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+  }
+  .application-hint-swipe {
+    display: none;
+  }
+  @media (max-width: 700px) {
+    .application-hint-swipe {
+      display: inline;
+    }
+  }
+  /* Wider screens already show the whole text, so the fold's copy of the
+     description is not needed. */
+  @media (min-width: 701px) {
+    .application-description-fold {
+      display: none;
     }
   }
 
