@@ -1,0 +1,55 @@
+/*
+ * "Show details" folds (components/ui/MoreOnMobile.astro): everything is
+ * visible from 701px, a button on phones.
+ */
+
+.more-mobile > summary {
+  list-style: none;
+}
+.more-mobile > summary::-webkit-details-marker {
+  display: none;
+}
+.more-mobile-close,
+.more-mobile[open] .more-mobile-open {
+  display: none;
+}
+.more-mobile[open] .more-mobile-close {
+  display: inline;
+}
+.more-mobile-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-top: var(--space-2);
+  padding: 0;
+  color: var(--orange-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.more-mobile-toggle::after {
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  content: '';
+  transform: translateY(-0.1em) rotate(45deg);
+  transition: transform 200ms ease;
+}
+.more-mobile[open] > .more-mobile-toggle::after {
+  transform: translateY(0.1em) rotate(-135deg);
+}
+.more-mobile-toggle:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (min-width: 701px) {
+  .more-mobile > .more-mobile-toggle {
+    display: none;
+  }
+  .more-mobile::details-content {
+    content-visibility: visible;
+    display: contents;
+  }
+}

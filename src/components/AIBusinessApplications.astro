@@ -1,4 +1,5 @@
 ---
+import MoreOnMobile from './ui/MoreOnMobile.astro'
 import operationsImage from '../assets/ai-applications/workflow-automation.svg'
 import customerSupportImage from '../assets/ai-applications/customer-support.svg'
 import knowledgeImage from '../assets/ai-applications/knowledge-management.svg'
@@ -9,6 +10,7 @@ import employeeImage from '../assets/ai-applications/it-helpdesk.svg'
 const applications = [
   {
     title: 'Customers get answers sooner',
+    shortTitle: 'Customers get answers sooner',
     scenario:
       'Answers common questions from your approved help content, sorts and summarises incoming tickets, and drafts replies for your support team to check before sending.',
     value:
@@ -24,6 +26,7 @@ const applications = [
   },
   {
     title: 'Invoices without all the typing',
+    shortTitle: 'Invoices without all the typing',
     scenario:
       'Reads invoices, receipts, and purchase documents, extracts the key fields, and matches them against purchase orders before anything is entered into your accounting system.',
     value:
@@ -39,6 +42,7 @@ const applications = [
   },
   {
     title: 'Requests reach the right person',
+    shortTitle: 'Requests reach the right person',
     scenario:
       'Takes incoming requests such as approvals, onboarding steps, or orders, routes them to the right team, and updates connected systems as each step is completed.',
     value:
@@ -54,6 +58,7 @@ const applications = [
   },
   {
     title: 'Ask about your business in plain words',
+    shortTitle: 'Ask business in plain words',
     scenario:
       'Lets managers ask plain-language questions of prepared business data and compiles recurring summaries, such as weekly sales or operations reports.',
     value:
@@ -69,6 +74,7 @@ const applications = [
   },
   {
     title: 'Find the right answer, with proof',
+    shortTitle: 'Find the right answer, with proof',
     scenario:
       'Searches your policies, manuals, contracts, and internal documents, then answers employee questions with links to the source passages.',
     value:
@@ -84,6 +90,7 @@ const applications = [
   },
   {
     title: 'Everyday help without the waiting',
+    shortTitle: 'Everyday help, no waiting',
     scenario:
       'Handles common employee requests such as password resets, access requests, software how-tos, and HR policy questions, and opens a ticket when a person needs to step in.',
     value:
@@ -138,6 +145,7 @@ const applications = [
             <i data-application-progress></i>
           </span>
           <span class="application-hint">Scroll to explore</span>
+          <span class="application-hint application-hint-swipe">Swipe</span>
         </div>
         <ol class="application-deck">
           {applications.map((item, index) => (
@@ -157,20 +165,30 @@ const applications = [
                     <span>0{index + 1}</span>
                     {item.category}
                   </p>
-                  <h3 id={`application-title-${index + 1}`}>{item.title}</h3>
-                  <p class="application-description">{item.scenario}</p>
-                  <div class="application-involves">
-                    <h4>What it can involve</h4>
-                    <ul>
-                      {item.involves.map((point) => (
-                        <li>{point}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div class="application-value">
-                    <span>WHY IT CAN HELP</span>
-                    <p>{item.value}</p>
-                  </div>
+                  <h3 id={`application-title-${index + 1}`}>
+                    <span class="title-full">{item.title}</span>
+                    <span class="title-short">{item.shortTitle}</span>
+                  </h3>
+                  <p class="application-description application-description-main">
+                    {item.scenario}
+                  </p>
+                  <MoreOnMobile>
+                    <p class="application-description application-description-fold">
+                      {item.scenario}
+                    </p>
+                    <div class="application-involves">
+                      <h4>What it can involve</h4>
+                      <ul>
+                        {item.involves.map((point) => (
+                          <li>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div class="application-value">
+                      <span>WHY IT CAN HELP</span>
+                      <p>{item.value}</p>
+                    </div>
+                  </MoreOnMobile>
                 </div>
                 <figure class="application-media">
                   <item.image role="img" aria-label={item.alt} />
@@ -330,9 +348,35 @@ const applications = [
       })
     }
 
+    // Phones: the cards are a swipe strip. The counter and bar follow the
+    // card that is most in view.
+    const phone = window.matchMedia('(max-width: 700px)')
+    function updateStrip() {
+      slides.forEach((slide) => {
+        if (!(slide instanceof HTMLElement)) return
+        slide.style.removeProperty('transform')
+        slide.style.removeProperty('--dim')
+        slide.style.removeProperty('--lift')
+      })
+      if (!(deck instanceof HTMLElement)) return
+      const room = deck.scrollWidth - deck.clientWidth
+      const first = slides[0]
+      const step = first instanceof HTMLElement ? first.offsetWidth + 12 : 1
+      const index = clamp(
+        Math.round(deck.scrollLeft / step),
+        0,
+        slides.length - 1,
+      )
+      setActive(index)
+      if (progress instanceof HTMLElement && room > 0) {
+        progress.style.transform = `scaleX(${(index + 1) / slides.length})`
+      }
+    }
+
     function update() {
       frame = 0
-      if (pinned.matches) updatePinned()
+      if (phone.matches) updateStrip()
+      else if (pinned.matches) updatePinned()
       else updateFlow()
     }
 
@@ -354,6 +398,8 @@ const applications = [
     window.addEventListener('scroll', requestUpdate, { passive: true })
     window.addEventListener('resize', requestUpdate)
     pinned.addEventListener('change', reset)
+    phone.addEventListener('change', reset)
+    deck?.addEventListener('scroll', requestUpdate, { passive: true })
     reducedMotion.addEventListener('change', requestUpdate)
   }
 </script>
@@ -634,6 +680,142 @@ const applications = [
       top: calc(
         var(--site-header-height) + 1rem + var(--slide-index) * 0.55rem
       );
+    }
+  }
+
+  /* Phones: plain stacked cards. A card that opens taller than the screen
+     cannot stick and cover the next one. */
+  @media (max-width: 700px) {
+    .application-slide {
+      position: static;
+    }
+    .application-card {
+      min-height: 0;
+    }
+  }
+
+  /* Phones: the cards are a swipe strip, one card (and a peek of the next)
+     in view. Each card reads: number and name, picture, title, then a
+     "Show details" fold holding the rest. */
+  @media (max-width: 700px) {
+    .application-deck {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-inline: calc(var(--gutter, 16px) * -1);
+      padding: 0 var(--gutter, 16px) var(--space-2);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter, 16px);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .application-deck::-webkit-scrollbar {
+      display: none;
+    }
+    .application-slide {
+      flex: 0 0 86%;
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+    .application-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .application-copy {
+      display: contents;
+    }
+    .application-kicker {
+      order: 1;
+      margin: 0.2rem 0.3rem 0;
+    }
+    .application-media {
+      order: 2;
+    }
+    .application-copy h3 {
+      order: 3;
+      margin: 0 0.3rem;
+      /* Room for two lines on every card, so all cards are the same height. */
+      min-height: 52px;
+      font-size: 1.05rem;
+      line-height: 26px;
+    }
+    .application-description-main {
+      display: none;
+    }
+    .title-full {
+      display: none;
+    }
+    /* The toggle's own tap area already adds space under the title. */
+    .application-copy > :global(.more-mobile) :global(.more-mobile-toggle) {
+      margin-top: -0.6rem;
+    }
+    .application-copy > :global(.more-mobile) {
+      order: 4;
+      margin: 0 0.3rem 0.3rem;
+    }
+    .application-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .application-hint:not(.application-hint-swipe) {
+      display: none;
+    }
+    .application-counter,
+    .application-hint-swipe {
+      color: var(--color-muted);
+      font-size: 0.75rem;
+      line-height: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .application-counter b {
+      color: var(--color-orange-text);
+    }
+    .application-progress-track {
+      flex: 1;
+      height: 3px;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      background: rgb(15 33 54 / 10%);
+    }
+    .application-progress-track i {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--color-orange);
+      transform: scaleX(calc(1 / var(--application-count)));
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+  }
+  .application-hint-swipe {
+    display: none;
+  }
+  @media (max-width: 700px) {
+    .application-hint-swipe {
+      display: inline;
+    }
+  }
+  /* Wider screens already show the whole text, so the fold's copy of the
+     description is not needed. */
+  @media (max-width: 340px) {
+    .application-copy h3 {
+      font-size: 0.95rem;
+    }
+  }
+  @media (min-width: 701px) {
+    .title-short {
+      display: none;
+    }
+    .application-description-fold {
+      display: none;
     }
   }
 

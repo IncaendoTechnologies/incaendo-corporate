@@ -30,7 +30,7 @@ function markShown(key) {
 
 const markAllShown = () => Object.values(SHOWN_KEYS).forEach(markShown)
 // The "Book a call" bubble appears after the page has been still this long.
-const TIP_IDLE_MS = 2000
+const TIP_IDLE_MS = 3000
 let tipTimer = 0
 let autoOpenTimer = 0
 // Set by initContactModal; used again when a page returns from the
@@ -92,12 +92,7 @@ function initContactModal() {
   const restartTip = () => {
     hideTip()
     tipTimer = window.setTimeout(() => {
-      // On phones the bubble would cover the copyright line at the very end.
-      const atPhoneEnd =
-        window.matchMedia('(max-width: 600px)').matches &&
-        window.scrollY + window.innerHeight >
-          document.documentElement.scrollHeight - 160
-      if (!atPhoneEnd && !overlay.classList.contains('is-open')) {
+      if (!overlay.classList.contains('is-open')) {
         fab?.classList.add('is-tip-visible')
       }
     }, TIP_IDLE_MS)
@@ -160,6 +155,23 @@ function initContactModal() {
   }
   fab?.addEventListener('click', openByHand)
   window.addEventListener('scroll', restartTip, { passive: true })
+
+  // On phones the button steps aside while the page moves (see ContactModal.astro).
+  const phone = window.matchMedia('(max-width: 700px)')
+  let scrollTimer = 0
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!phone.matches) return
+      fab?.classList.add('is-scrolling')
+      window.clearTimeout(scrollTimer)
+      scrollTimer = window.setTimeout(
+        () => fab?.classList.remove('is-scrolling'),
+        450,
+      )
+    },
+    { passive: true },
+  )
   restartTip()
 
   startAutoOpen = () => {

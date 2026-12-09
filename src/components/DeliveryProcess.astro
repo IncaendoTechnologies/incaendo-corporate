@@ -2058,37 +2058,38 @@ const stages = [
     }
   }
 
-  /* Phones: compact rows, illustration beside the text */
+  /* Phones: a swipe strip (drag with a mouse too). One card is in view with a
+     peek of the next; each reads illustration, number and title, text. */
   @media (max-width: 520px) {
     .delivery-stages {
-      grid-template-columns: minmax(0, 1fr);
+      position: relative;
+      display: flex;
+      grid-auto-rows: auto;
+      align-items: stretch;
+      gap: 0.75rem;
+      margin-inline: calc(var(--gutter, 16px) * -1);
+      padding: 0 var(--gutter, 16px) 0.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter, 16px);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      cursor: grab;
+    }
+    .delivery-stages::-webkit-scrollbar {
+      display: none;
+    }
+    .delivery-stages.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      user-select: none;
     }
     .delivery-stage,
     .delivery-stage:nth-child(4),
     .delivery-stage:nth-child(5) {
-      display: grid;
+      flex: 0 0 82%;
       grid-column: auto;
-      grid-template-areas:
-        'art head'
-        'art text';
-      grid-template-columns: 96px minmax(0, 1fr);
-      align-items: center;
-      column-gap: 0.75rem;
-      padding: 0.5rem 0.75rem 0.5rem 0.5rem;
-    }
-    .delivery-stage-art {
-      grid-area: art;
-    }
-    .delivery-stage-head {
-      grid-area: head;
-      align-self: end;
-      margin: 0 0 0.3rem;
-    }
-    .delivery-stage p {
-      grid-area: text;
-      align-self: start;
-      margin: 0;
-      font-size: 0.84rem;
+      scroll-snap-align: start;
     }
   }
 
@@ -2103,3 +2104,39 @@ const stages = [
     }
   }
 </style>
+
+<script>
+  // Mouse drag for the phone-width strip (touch swipes natively).
+  document.querySelectorAll('.delivery-stages').forEach((strip) => {
+    if (!(strip instanceof HTMLElement)) return
+    let startX = 0
+    let startLeft = 0
+    let down = false
+    let moved = false
+    strip.addEventListener('pointerdown', (event) => {
+      if (
+        event.pointerType !== 'mouse' ||
+        strip.scrollWidth <= strip.clientWidth
+      )
+        return
+      down = true
+      moved = false
+      startX = event.clientX
+      startLeft = strip.scrollLeft
+    })
+    window.addEventListener('pointermove', (event) => {
+      if (!down) return
+      const dx = event.clientX - startX
+      if (Math.abs(dx) > 4) {
+        moved = true
+        strip.classList.add('is-dragging')
+      }
+      if (moved) strip.scrollLeft = startLeft - dx
+    })
+    window.addEventListener('pointerup', () => {
+      if (!down) return
+      down = false
+      strip.classList.remove('is-dragging')
+    })
+  })
+</script>

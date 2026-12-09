@@ -1,0 +1,124 @@
+/*
+ * FAQ on phones (Home and the FAQ page share .faq-list / .faq-item): each
+ * question is its own card with a number, a round plus/minus button and an
+ * answer that eases open. Only one answer is open at a time
+ * (scripts/faq-accordion.js). From 701px the desktop styles apply.
+ */
+@media (max-width: 700px) {
+  .faq-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .faq-list {
+    display: grid;
+    gap: var(--space-3);
+    border-top: 0;
+    counter-reset: faq;
+  }
+
+  .faq-item {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-1);
+    counter-increment: faq;
+    scroll-margin-top: calc(var(--site-header-height, 64px) + 12px);
+    transition:
+      border-color var(--motion-fast) var(--ease-out),
+      box-shadow var(--motion-fast) var(--ease-out);
+  }
+  .faq-item[open] {
+    border-color: color-mix(in srgb, var(--orange) 40%, var(--line));
+    box-shadow:
+      var(--shadow-2),
+      inset 3px 0 0 var(--orange);
+  }
+
+  .faq-item summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--space-3);
+    min-height: 64px;
+    padding: var(--space-4);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .faq-item summary::before {
+    min-width: 1.5rem;
+    padding-top: 0.15rem;
+    color: var(--orange-text);
+    content: counter(faq, decimal-leading-zero);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .faq-item summary:active {
+    background: color-mix(in srgb, var(--orange) 6%, transparent);
+  }
+  .faq-item summary:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: -2px;
+  }
+  .faq-question-text {
+    padding-right: 0;
+  }
+
+  /* Round plus/minus button; filled orange while open. */
+  .faq-mark {
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid color-mix(in srgb, var(--orange) 55%, var(--line));
+    border-radius: 50%;
+    transition:
+      background var(--motion-fast) var(--ease-out),
+      border-color var(--motion-fast) var(--ease-out);
+  }
+  .faq-mark::before,
+  .faq-mark::after {
+    top: calc(50% - 1px);
+    left: calc(50% - 6px);
+    width: 12px;
+    height: 2px;
+    border-radius: 1px;
+  }
+  .faq-item[open] .faq-mark {
+    border-color: var(--orange);
+    background: var(--orange);
+  }
+  .faq-item[open] .faq-mark::before,
+  .faq-item[open] .faq-mark::after {
+    background: #fff;
+  }
+
+  /* The answer lines up under the question text, past the number. */
+  .faq-answer {
+    padding: 0 var(--space-4) var(--space-4)
+      calc(var(--space-4) + 1.5rem + var(--space-3));
+  }
+  .faq-item[open] .faq-answer {
+    animation: faq-reveal 260ms var(--ease-out);
+  }
+  .faq-answer p {
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+}
+
+@keyframes faq-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item[open] .faq-answer {
+    animation: none;
+  }
+}

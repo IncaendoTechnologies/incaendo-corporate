@@ -163,7 +163,7 @@ import ContactForm from './ContactForm.astro'
     transform-origin: 60% 90%;
   }
   .contact-fab.is-tip-visible .contact-fab-hand {
-    animation: contact-fab-wave 1.6s ease-in-out 3;
+    animation: contact-fab-wave 1s ease-in-out 10;
   }
   @keyframes contact-fab-wave {
     0%,
@@ -193,6 +193,48 @@ import ContactForm from './ContactForm.astro'
     :global(footer.inc-footer),
     :global(footer.nirvan-footer) {
       padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  /* Phones: a smaller button that steps out of the way while the page is
+     scrolling, so it does not sit on top of the text being read. */
+  @media (max-width: 700px) {
+    .contact-fab {
+      right: var(--space-3);
+      bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+      width: 52px;
+      height: 52px;
+      border-width: 2px;
+      transition:
+        transform var(--motion-fast) var(--ease-out),
+        opacity 200ms var(--ease-out);
+    }
+    .contact-fab-icon {
+      width: 24px;
+      height: 24px;
+    }
+    .contact-fab.is-scrolling:not(:focus-visible) {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.9);
+    }
+    .contact-fab-tip {
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      font-size: 15px;
+      line-height: 20px;
+    }
+    .contact-fab-tip .contact-fab-hand {
+      width: 20px;
+      height: 20px;
+    }
+    .contact-fab-tip::after {
+      right: 14px;
+    }
+    /* Less room under the footer: the button is small and steps aside while
+       scrolling, so it needs far less than the wide-screen allowance. */
+    :global(footer.inc-footer),
+    :global(footer.nirvan-footer) {
+      padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
     }
   }
   @media (prefers-reduced-motion: reduce) {

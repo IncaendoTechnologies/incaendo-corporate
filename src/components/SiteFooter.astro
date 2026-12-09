@@ -424,6 +424,13 @@ const mapUrl =
   }
 
   @media (min-width: 701px) {
+    /* A closed <details> hides its content itself, which a child's display
+       cannot undo, so the content part is shown directly. The script below
+       also opens the details for browsers without ::details-content. */
+    .footer-accordion::details-content {
+      content-visibility: visible;
+      display: contents;
+    }
     .footer-accordion > summary ~ * {
       display: block !important;
       pointer-events: auto;
@@ -442,15 +449,17 @@ const mapUrl =
       margin-bottom: 0;
       padding-bottom: 0.75rem;
     }
-    .footer-accordion > summary::after {
+    /* The heading's ::after is its orange rule, so the plus or minus sits in
+       ::before, ordered to the right. The rule shows only while open. */
+    .footer-accordion > summary::before {
+      order: 2;
       content: '+';
       font-size: 1.25rem;
       font-weight: 300;
       color: var(--on-navy);
       opacity: 0.6;
-      transition: transform 200ms ease;
     }
-    .footer-accordion[open] > summary::after {
+    .footer-accordion[open] > summary::before {
       content: '−';
     }
     .footer-accordion > summary ~ ul {
@@ -460,7 +469,7 @@ const mapUrl =
       padding-bottom: 0;
       margin-bottom: 0;
     }
-    .footer-accordion:not([open]) > summary .inc-footer-heading::after {
+    .footer-accordion:not([open]) > summary::after {
       display: none;
     }
     .inc-footer-grid.site-footer-grid {
@@ -480,6 +489,55 @@ const mapUrl =
     .inc-footer-contact .inc-footer-social {
       margin-top: var(--space-3);
     }
+    /* Brand row: the logo on the left, the two certificate marks to its
+       right with a clear gap; the tagline runs full width underneath. The
+       marks scale down on narrow phones so the row never overflows. */
+    .inc-footer-brand {
+      --cert-seal: clamp(44px, 14vw, 64px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-3) var(--space-4);
+    }
+    .inc-footer-brand > a {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .inc-footer-brand > a img {
+      margin-bottom: 0;
+    }
+    .inc-footer ul.footer-certificates {
+      grid-column: 2;
+      grid-row: 1;
+      flex-wrap: nowrap;
+      gap: var(--space-3);
+      margin: 0;
+    }
+    .inc-footer-brand .footer-certificate-seal img {
+      width: var(--cert-seal);
+    }
+    .inc-footer-brand .footer-certificate-card img {
+      width: calc(var(--cert-seal) * 1.06);
+    }
+    .inc-footer ul.footer-certificates > .footer-certificate-card {
+      height: auto;
+      padding: 4px;
+    }
+    .inc-footer-brand > p {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    /* Very small phones: a slightly smaller logo keeps the gap to the marks,
+       and the copyright line stops short of the call button. */
+    @media (max-width: 359px) {
+      .inc-footer-brand > a img {
+        width: auto;
+        height: 28px;
+      }
+      .inc-footer-legal {
+        padding-right: 64px;
+      }
+    }
     .inc-footer-brand p {
       font-size: 0.8rem;
       line-height: 1.4;
@@ -487,3 +545,14 @@ const mapUrl =
     }
   }
 </style>
+
+<script>
+  // The footer menus are always open from 701px and collapsible below it.
+  const desktop = window.matchMedia('(min-width: 701px)')
+  const menus =
+    document.querySelectorAll<HTMLDetailsElement>('.footer-accordion')
+  if (desktop.matches) menus.forEach((menu) => (menu.open = true))
+  desktop.addEventListener('change', (event) => {
+    menus.forEach((menu) => (menu.open = event.matches))
+  })
+</script>

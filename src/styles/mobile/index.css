@@ -1,0 +1,8 @@
+/*
+ * Phone layout rules shared by several pages, one file per pattern.
+ * Rules that belong to a single component stay in that component's <style>.
+ * See docs/mobile-responsive.md.
+ */
+@import './strips.css';
+@import './folds.css';
+@import './faq.css';

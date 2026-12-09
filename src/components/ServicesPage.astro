@@ -155,6 +155,7 @@ const serviceDetails = [
 import Card from './ui/Card.astro'
 import CardIcon from './ui/CardIcon.astro'
 import TechExplorer from './TechExplorer.astro'
+import MoreOnMobile from './ui/MoreOnMobile.astro'
 ---
 
 <div class="services-page">
@@ -305,38 +306,45 @@ import TechExplorer from './TechExplorer.astro'
                 {service.eyebrow}
               </p>
               <h3 id={`${service.id}-title`}>{service.title}</h3>
-              <p class="service-detail-description">{service.description}</p>
-              <div class="service-detail-challenge">
-                <span>BUSINESS CHALLENGE</span>
-                <p>{service.challenge}</p>
-              </div>
-              <div class="service-detail-scope">
-                <h4>How we can help</h4>
-                <ul>
-                  {service.capabilities.map((capability) => (
-                    <li>{capability}</li>
-                  ))}
-                </ul>
-              </div>
-              <div class="service-detail-deliverable">
-                <span>Potential outcome</span>
-                <p>{service.deliverables}</p>
-              </div>
-              <a
-                class="text-link service-detail-link"
-                href={service.link}
-                target={service.link === '/contact' ? undefined : '_blank'}
-                rel={
-                  service.link === '/contact'
-                    ? undefined
-                    : 'noopener noreferrer'
-                }
-              >
-                {service.linkLabel}{' '}
-                <span class="link-arrow" aria-hidden="true">
-                  →
-                </span>
-              </a>
+              <p class="service-detail-description service-detail-description-main">
+                {service.description}
+              </p>
+              <MoreOnMobile>
+                <p class="service-detail-description service-detail-description-fold">
+                  {service.description}
+                </p>
+                <div class="service-detail-challenge">
+                  <span>BUSINESS CHALLENGE</span>
+                  <p>{service.challenge}</p>
+                </div>
+                <div class="service-detail-scope">
+                  <h4>How we can help</h4>
+                  <ul>
+                    {service.capabilities.map((capability) => (
+                      <li>{capability}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="service-detail-deliverable">
+                  <span>Potential outcome</span>
+                  <p>{service.deliverables}</p>
+                </div>
+                <a
+                  class="text-link service-detail-link"
+                  href={service.link}
+                  target={service.link === '/contact' ? undefined : '_blank'}
+                  rel={
+                    service.link === '/contact'
+                      ? undefined
+                      : 'noopener noreferrer'
+                  }
+                >
+                  {service.linkLabel}{' '}
+                  <span class="link-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </MoreOnMobile>
             </div>
 
             <div class="service-detail-visual">
@@ -965,18 +973,67 @@ import TechExplorer from './TechExplorer.astro'
     .overview-card-copy {
       font-size: 0.75rem;
     }
+    /* "What the work can include": a swipe strip. Each card reads number
+       and name, picture, title, then a "Show details" fold. */
     .service-detail-list {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-inline: calc(var(--gutter, 16px) * -1);
+      padding: 0 var(--gutter, 16px) var(--space-2);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter, 16px);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .service-detail-list::-webkit-scrollbar {
+      display: none;
+    }
+    .service-detail,
+    .service-detail-reverse {
+      display: flex;
+      flex: 0 0 86%;
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 0;
       gap: 0.75rem;
+      padding: 0.85rem;
+      scroll-snap-align: start;
+      /* Reveal animation would keep off-screen cards hidden. */
+      opacity: 1 !important;
+      transform: none !important;
     }
-    .service-detail {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1rem;
-      padding: 1.25rem;
+    .service-detail-copy {
+      display: contents;
     }
-    .service-detail-visual {
-      max-height: 160px;
-      overflow: hidden;
+    .service-detail-kicker {
+      order: 1;
+      margin: 0.2rem 0.3rem 0;
+    }
+    .service-detail-visual,
+    .service-detail-reverse .service-detail-visual {
+      order: 2;
       border-radius: var(--radius-md);
+    }
+    .service-detail-copy h3 {
+      order: 3;
+      /* Two lines of room, so every card is the same height. */
+      min-height: 52px;
+      margin: 0 0.3rem;
+      font-size: 1.05rem;
+      line-height: 26px;
+    }
+    .service-detail-description-main {
+      display: none;
+    }
+    .service-detail-copy > :global(.more-mobile) {
+      order: 4;
+      margin: 0 0.3rem 0.3rem;
+    }
+    .service-detail-copy > :global(.more-mobile) :global(.more-mobile-toggle) {
+      margin-top: -0.6rem;
     }
     .service-detail-description {
       font-size: 0.85rem;
@@ -985,12 +1042,6 @@ import TechExplorer from './TechExplorer.astro'
     .service-detail-challenge,
     .service-detail-deliverable {
       font-size: 0.82rem;
-    }
-    .service-detail-copy,
-    .service-detail-reverse .service-detail-copy,
-    .service-detail-visual,
-    .service-detail-reverse .service-detail-visual {
-      order: initial;
     }
     .experience-panel {
       grid-template-columns: minmax(0, 1fr);
@@ -1029,6 +1080,11 @@ import TechExplorer from './TechExplorer.astro'
       grid-row: span 2;
     }
   }
+  @media (min-width: 701px) {
+    .service-detail-description-fold {
+      display: none;
+    }
+  }
   @media (max-width: 430px) {
     .services-overview-grid {
       grid-template-columns: minmax(0, 1fr);
@@ -1053,3 +1109,25 @@ import TechExplorer from './TechExplorer.astro'
     }
   }
 </style>
+
+<script>
+  // On phones the cards sit in a sideways strip, so a link to a card (from
+  // the overview) also brings that card into view inside the strip.
+  const showCard = () => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    const card = id && document.getElementById(id)
+    const list = card?.closest('.service-detail-list')
+    if (
+      card &&
+      list instanceof HTMLElement &&
+      list.scrollWidth > list.clientWidth
+    ) {
+      list.scrollTo({
+        left: card.offsetLeft - list.offsetLeft - 16,
+        behavior: 'instant',
+      })
+    }
+  }
+  window.addEventListener('hashchange', showCard)
+  showCard()
+</script>

@@ -124,6 +124,10 @@ const faqSchema = {
   </main>
 </BaseLayout>
 
+<script>
+  import '../scripts/faq-accordion.js'
+</script>
+
 <style>
   .faq-page {
     background-color: var(--color-paper);
@@ -257,34 +261,38 @@ const faqSchema = {
     margin-bottom: 1.25rem;
   }
 
-  .faq-accordion-wrap {
-    background: var(--color-white);
-    border: 0;
-    border-radius: var(--radius-large);
-    padding: clamp(1.5rem, 3.5vw, 2.5rem);
-    box-shadow: var(--shadow-1);
-  }
+  /* The white panel around the list is for wider screens; on phones each
+     question is its own card (styles/mobile/faq.css). */
+  @media (min-width: 701px) {
+    .faq-accordion-wrap {
+      background: var(--color-white);
+      border: 0;
+      border-radius: var(--radius-large);
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      box-shadow: var(--shadow-1);
+    }
 
-  .faq-accordion-wrap .faq-list {
-    border-top: none;
-  }
+    .faq-accordion-wrap .faq-list {
+      border-top: none;
+    }
 
-  .faq-accordion-wrap .faq-item {
-    border-bottom: 1px solid var(--color-line);
-    padding-block: 0.4rem;
-  }
+    .faq-accordion-wrap .faq-item {
+      border-bottom: 1px solid var(--color-line);
+      padding-block: 0.4rem;
+    }
 
-  .faq-accordion-wrap .faq-item:last-child {
-    border-bottom: none;
-  }
+    .faq-accordion-wrap .faq-item:last-child {
+      border-bottom: none;
+    }
 
-  .faq-accordion-wrap .faq-item summary {
-    font-size: 1.05rem;
-    padding-block: 0.8rem;
-  }
+    .faq-accordion-wrap .faq-item summary {
+      font-size: 1.05rem;
+      padding-block: 0.8rem;
+    }
 
-  .faq-question-text {
-    padding-right: 1rem;
-    line-height: 1.45;
+    .faq-question-text {
+      padding-right: 1rem;
+      line-height: 1.45;
+    }
   }
 </style>
