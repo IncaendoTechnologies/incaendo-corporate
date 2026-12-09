@@ -1,4 +1,5 @@
 ---
+import MoreOnMobile from './ui/MoreOnMobile.astro'
 import { aiAgents, agentWorkflowClaim } from '../data/ai-agents.js'
 
 const total = String(aiAgents.length).padStart(2, '0')
@@ -75,32 +76,35 @@ const total = String(aiAgents.length).padStart(2, '0')
                 <div class="ai-agent-copy">
                   <p class="ai-agent-kicker">
                     <span>
-                      {String(index + 1).padStart(2, '0')} / {total}
+                      {String(index + 1).padStart(2, '0')}
+                      <i class="ai-agent-of-total"> / {total}</i>
                     </span>
                     {agent.capability}
                   </p>
                   <h3 id={`ai-agent-${agent.id}`}>{agent.name}</h3>
-                  <p class="ai-agent-description">{agent.description}</p>
-                  <div class="ai-agent-outcomes">
-                    <h4>HOW IT DELIVERS OUTCOMES</h4>
-                    <ul>
-                      {agent.outcomes.map((point) => (
-                        <li>{point}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  {agent.related && (
-                    <p class="ai-agent-related">
-                      <span>RELATED PROJECT</span>
-                      <a href="/projects">
-                        {agent.related.project}{' '}
-                        <span class="link-arrow" aria-hidden="true">
-                          →
-                        </span>
-                      </a>
-                      <small>{agent.related.note}</small>
-                    </p>
-                  )}
+                  <MoreOnMobile>
+                    <p class="ai-agent-description">{agent.description}</p>
+                    <div class="ai-agent-outcomes">
+                      <h4>HOW IT DELIVERS OUTCOMES</h4>
+                      <ul>
+                        {agent.outcomes.map((point) => (
+                          <li>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    {agent.related && (
+                      <p class="ai-agent-related">
+                        <span>RELATED PROJECT</span>
+                        <a href="/projects">
+                          {agent.related.project}{' '}
+                          <span class="link-arrow" aria-hidden="true">
+                            →
+                          </span>
+                        </a>
+                        <small>{agent.related.note}</small>
+                      </p>
+                    )}
+                  </MoreOnMobile>
                 </div>
               </article>
             </li>
@@ -545,11 +549,67 @@ const total = String(aiAgents.length).padStart(2, '0')
       display: none;
     }
     .ai-agent {
-      flex: 0 0 82%;
+      flex: 0 0 86%;
+      min-width: 0;
       scroll-snap-align: start;
+    }
+    .ai-agents-deck {
+      align-items: flex-start;
+    }
+    /* Each card reads: number and capability, picture, name, then a
+       "Show details" fold. Names get room for two lines so every card is
+       the same height. */
+    .ai-agent-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .ai-agent-copy {
+      display: contents;
+    }
+    .ai-agent-media {
+      order: 2;
+      margin: 0;
+    }
+    .ai-agent-kicker {
+      order: 1;
+      margin: 0.2rem 0.3rem 0;
+    }
+    .ai-agent-of-total {
+      display: none;
+    }
+    .ai-agent-kicker {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ai-agent-copy h3 {
+      order: 3;
+      min-height: 52px;
+      margin: 0 0.3rem;
+      font-size: 1.05rem;
+      line-height: 26px;
+    }
+    .ai-agent-copy > :global(.more-mobile) {
+      order: 4;
+      margin: 0 0.3rem 0.3rem;
+    }
+    .ai-agent-copy > :global(.more-mobile) :global(.more-mobile-toggle) {
+      margin-top: -0.6rem;
     }
     .ai-agents-track {
       padding-bottom: var(--space-7);
+    }
+  }
+  @media (max-width: 340px) {
+    .ai-agent-copy h3 {
+      font-size: 0.95rem;
+    }
+    .ai-agent-kicker {
+      gap: 0.5rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
     }
   }
   @media (max-width: 560px) {
