@@ -1093,7 +1093,7 @@ import MoreOnMobile from './ui/MoreOnMobile.astro'
   // the overview) also brings that card into view inside the strip.
   const showCard = () => {
     const id = decodeURIComponent(window.location.hash.slice(1))
-    const card = id && document.getElementById(id)
+    const card = id ? document.getElementById(id) : null
     const list = card?.closest('.service-detail-list')
     if (
       card &&
