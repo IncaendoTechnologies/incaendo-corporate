@@ -1,4 +1,5 @@
 ---
+import MoreOnMobile from './ui/MoreOnMobile.astro'
 import operationsImage from '../assets/ai-applications/workflow-automation.svg'
 import customerSupportImage from '../assets/ai-applications/customer-support.svg'
 import knowledgeImage from '../assets/ai-applications/knowledge-management.svg'
@@ -159,18 +160,20 @@ const applications = [
                   </p>
                   <h3 id={`application-title-${index + 1}`}>{item.title}</h3>
                   <p class="application-description">{item.scenario}</p>
-                  <div class="application-involves">
-                    <h4>What it can involve</h4>
-                    <ul>
-                      {item.involves.map((point) => (
-                        <li>{point}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div class="application-value">
-                    <span>WHY IT CAN HELP</span>
-                    <p>{item.value}</p>
-                  </div>
+                  <MoreOnMobile>
+                    <div class="application-involves">
+                      <h4>What it can involve</h4>
+                      <ul>
+                        {item.involves.map((point) => (
+                          <li>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div class="application-value">
+                      <span>WHY IT CAN HELP</span>
+                      <p>{item.value}</p>
+                    </div>
+                  </MoreOnMobile>
                 </div>
                 <figure class="application-media">
                   <item.image role="img" aria-label={item.alt} />
@@ -634,6 +637,17 @@ const applications = [
       top: calc(
         var(--site-header-height) + 1rem + var(--slide-index) * 0.55rem
       );
+    }
+  }
+
+  /* Phones: plain stacked cards. A card that opens taller than the screen
+     cannot stick and cover the next one. */
+  @media (max-width: 700px) {
+    .application-slide {
+      position: static;
+    }
+    .application-card {
+      min-height: 0;
     }
   }
 

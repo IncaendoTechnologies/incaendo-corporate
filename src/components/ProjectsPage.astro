@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets'
 import { projects, projectCategories } from '../data/projects.js'
 import FilterBar from './FilterBar.astro'
 import Pagination from './Pagination.astro'
+import MoreOnMobile from './ui/MoreOnMobile.astro'
 
 // Hero collage: four different case studies, no repeats.
 const heroShots = ['Domino’s', 'TOMO', 'The Seam'].flatMap((name) => {
@@ -216,62 +217,70 @@ const filterItems = projectCategories.map((category, index) => ({
             </div>
             <h3 id={`project-${index + 1}-heading`}>{project.name}</h3>
             <p class="project-row-overview">{project.description}</p>
-            {project.features && (
-              <div class="project-row-features">
-                <span class="project-row-label">Key features</span>
-                <ul>
-                  {project.features.map((feature) => (
-                    <li>{feature}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
             {(project.outcome || project.impact) && (
-              <p class="project-row-outcome">
+              <p class="project-row-outcome project-row-outcome-phone">
                 <span class="project-row-label">Outcome</span>
                 {project.outcome ?? project.impact}
               </p>
             )}
-            {(clientName(project) !== project.name ||
-              project.platforms ||
-              project.launched) && (
-              <dl class="project-row-facts">
-                {clientName(project) !== project.name && (
-                  <div>
-                    <dt class="project-row-label">Client</dt>
-                    <dd>{clientName(project)}</dd>
-                  </div>
-                )}
-                {project.platforms && (
-                  <div>
-                    <dt class="project-row-label">Platforms</dt>
-                    <dd>{project.platforms}</dd>
-                  </div>
-                )}
-                {project.launched && (
-                  <div>
-                    <dt class="project-row-label">Launched</dt>
-                    <dd>{project.launched}</dd>
-                  </div>
-                )}
-              </dl>
-            )}
-            {project.technologies && (
-              <div class="project-row-stack">
-                <span class="project-row-label">Built with</span>
-                <ul aria-label="Technologies">
-                  {project.technologies.map((technology) => (
-                    <li class="inc-badge">{technology}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {project.note && (
-              <div class="inc-callout inc-callout-info project-row-note">
-                <span class="inc-callout-dot" aria-hidden="true" />
-                <p>{project.note}</p>
-              </div>
-            )}
+            <MoreOnMobile>
+              {project.features && (
+                <div class="project-row-features">
+                  <span class="project-row-label">Key features</span>
+                  <ul>
+                    {project.features.map((feature) => (
+                      <li>{feature}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {(project.outcome || project.impact) && (
+                <p class="project-row-outcome">
+                  <span class="project-row-label">Outcome</span>
+                  {project.outcome ?? project.impact}
+                </p>
+              )}
+              {(clientName(project) !== project.name ||
+                project.platforms ||
+                project.launched) && (
+                <dl class="project-row-facts">
+                  {clientName(project) !== project.name && (
+                    <div>
+                      <dt class="project-row-label">Client</dt>
+                      <dd>{clientName(project)}</dd>
+                    </div>
+                  )}
+                  {project.platforms && (
+                    <div>
+                      <dt class="project-row-label">Platforms</dt>
+                      <dd>{project.platforms}</dd>
+                    </div>
+                  )}
+                  {project.launched && (
+                    <div>
+                      <dt class="project-row-label">Launched</dt>
+                      <dd>{project.launched}</dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+              {project.technologies && (
+                <div class="project-row-stack">
+                  <span class="project-row-label">Built with</span>
+                  <ul aria-label="Technologies">
+                    {project.technologies.map((technology) => (
+                      <li class="inc-badge">{technology}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {project.note && (
+                <div class="inc-callout inc-callout-info project-row-note">
+                  <span class="inc-callout-dot" aria-hidden="true" />
+                  <p>{project.note}</p>
+                </div>
+              )}
+            </MoreOnMobile>
           </div>
         </article>
       ))}
@@ -946,7 +955,18 @@ const filterItems = projectCategories.map((category, index) => ({
     }
   }
 
+  /* The outcome is also shown above the fold on phones (a copy, so the
+     folded one is hidden there to avoid repeating it). */
+  .project-row-outcome-phone {
+    display: none;
+  }
   @media (max-width: 700px) {
+    .project-row-outcome-phone {
+      display: block;
+    }
+    :global(.more-mobile) .project-row-outcome {
+      display: none;
+    }
     .portfolio-section {
       padding-block: var(--space-7);
     }

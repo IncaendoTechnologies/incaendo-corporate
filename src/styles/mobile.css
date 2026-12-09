@@ -1,0 +1,82 @@
+/*
+ * Phone layout rules shared by every page.
+ */
+
+/* Swipe strips (cards in one scrolling row). Each is its own positioning
+   context so visually-hidden text inside a card cannot sit outside the strip
+   and make the whole page scroll sideways. */
+.service-grid-home,
+.home-insights-grid,
+.awards-grid,
+.saas-products,
+.industry-row,
+.ai-agents-deck,
+.ai-capability-grid,
+.services-overview-grid,
+.team-discipline-grid {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* "Show details" folds (components/ui/MoreOnMobile.astro): shown in full from
+   701px, a button below it. */
+.more-mobile > summary {
+  list-style: none;
+}
+.more-mobile > summary::-webkit-details-marker {
+  display: none;
+}
+.more-mobile-close,
+.more-mobile[open] .more-mobile-open {
+  display: none;
+}
+.more-mobile[open] .more-mobile-close {
+  display: inline;
+}
+.more-mobile-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-top: var(--space-2);
+  padding: 0;
+  color: var(--orange-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.more-mobile-toggle::after {
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  content: '';
+  transform: translateY(-0.1em) rotate(45deg);
+  transition: transform 200ms ease;
+}
+.more-mobile[open] > .more-mobile-toggle::after {
+  transform: translateY(0.1em) rotate(-135deg);
+}
+.more-mobile-toggle:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (min-width: 701px) {
+  .more-mobile > .more-mobile-toggle {
+    display: none;
+  }
+  .more-mobile::details-content {
+    content-visibility: visible;
+    display: contents;
+  }
+}
+
+/* Phones: a card's diagram appears together with its details, so a closed
+   card stays short. Browsers without :has() simply keep showing it. */
+@media (max-width: 700px) {
+  .service-detail:not(:has(.more-mobile[open])) .service-detail-visual,
+  .application-card:not(:has(.more-mobile[open])) .application-media {
+    display: none;
+  }
+}

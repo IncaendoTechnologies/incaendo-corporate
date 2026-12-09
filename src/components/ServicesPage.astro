@@ -155,6 +155,7 @@ const serviceDetails = [
 import Card from './ui/Card.astro'
 import CardIcon from './ui/CardIcon.astro'
 import TechExplorer from './TechExplorer.astro'
+import MoreOnMobile from './ui/MoreOnMobile.astro'
 ---
 
 <div class="services-page">
@@ -306,22 +307,24 @@ import TechExplorer from './TechExplorer.astro'
               </p>
               <h3 id={`${service.id}-title`}>{service.title}</h3>
               <p class="service-detail-description">{service.description}</p>
-              <div class="service-detail-challenge">
-                <span>BUSINESS CHALLENGE</span>
-                <p>{service.challenge}</p>
-              </div>
-              <div class="service-detail-scope">
-                <h4>How we can help</h4>
-                <ul>
-                  {service.capabilities.map((capability) => (
-                    <li>{capability}</li>
-                  ))}
-                </ul>
-              </div>
-              <div class="service-detail-deliverable">
-                <span>Potential outcome</span>
-                <p>{service.deliverables}</p>
-              </div>
+              <MoreOnMobile>
+                <div class="service-detail-challenge">
+                  <span>BUSINESS CHALLENGE</span>
+                  <p>{service.challenge}</p>
+                </div>
+                <div class="service-detail-scope">
+                  <h4>How we can help</h4>
+                  <ul>
+                    {service.capabilities.map((capability) => (
+                      <li>{capability}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="service-detail-deliverable">
+                  <span>Potential outcome</span>
+                  <p>{service.deliverables}</p>
+                </div>
+              </MoreOnMobile>
               <a
                 class="text-link service-detail-link"
                 href={service.link}

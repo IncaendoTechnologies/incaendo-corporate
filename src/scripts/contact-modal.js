@@ -160,6 +160,23 @@ function initContactModal() {
   }
   fab?.addEventListener('click', openByHand)
   window.addEventListener('scroll', restartTip, { passive: true })
+
+  // On phones the button steps aside while the page moves (see ContactModal.astro).
+  const phone = window.matchMedia('(max-width: 700px)')
+  let scrollTimer = 0
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!phone.matches) return
+      fab?.classList.add('is-scrolling')
+      window.clearTimeout(scrollTimer)
+      scrollTimer = window.setTimeout(
+        () => fab?.classList.remove('is-scrolling'),
+        450,
+      )
+    },
+    { passive: true },
+  )
   restartTip()
 
   startAutoOpen = () => {

@@ -1,0 +1,38 @@
+---
+/*
+ * Content that is always visible on wider screens and folded behind a
+ * "Show details" button on phones, to keep long pages short. It is a native
+ * <details>, so it works without scripting; the script only keeps it open
+ * from 701px up (and for browsers without ::details-content).
+ */
+interface Props {
+  openLabel?: string
+  closeLabel?: string
+  class?: string
+}
+const {
+  openLabel = 'Show details',
+  closeLabel = 'Show less',
+  class: className,
+} = Astro.props
+---
+
+<details class:list={['more-mobile', className]} data-more-mobile>
+  <summary class="more-mobile-toggle">
+    <span class="more-mobile-open">{openLabel}</span>
+    <span class="more-mobile-close">{closeLabel}</span>
+  </summary>
+  <div class="more-mobile-body">
+    <slot />
+  </div>
+</details>
+
+<script>
+  const desktop = window.matchMedia('(min-width: 701px)')
+  const items =
+    document.querySelectorAll<HTMLDetailsElement>('[data-more-mobile]')
+  if (desktop.matches) items.forEach((item) => (item.open = true))
+  desktop.addEventListener('change', (event) => {
+    items.forEach((item) => (item.open = event.matches))
+  })
+</script>

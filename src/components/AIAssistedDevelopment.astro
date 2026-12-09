@@ -1204,6 +1204,53 @@ const capabilitiesRight = [
     }
   }
 
+  /* Phones: the six capabilities sit in two columns under the cube instead
+     of one long list. */
+  @media (max-width: 560px) {
+    .ai-vis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .ai-center-stage {
+      grid-column: 1 / -1;
+    }
+    .ai-cards-col {
+      display: contents;
+    }
+    .ai-node-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: 8px;
+      padding: 12px;
+    }
+    .ai-node-divider {
+      display: none;
+    }
+    .ai-vis-section {
+      padding-inline: 0;
+    }
+    .ai-node-card {
+      animation: none !important;
+    }
+    .ai-node-card,
+    .ai-cards-col.is-left .ai-node-card.is-indented,
+    .ai-cards-col.is-right .ai-node-card.is-indented {
+      margin: 0 !important;
+      transform: none;
+    }
+    .ai-node-title {
+      font-size: 0.9rem;
+      line-height: 20px;
+      overflow-wrap: anywhere;
+    }
+    .ai-node-desc {
+      font-size: 0.72rem;
+      line-height: 15px;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ai-cube-3d-rig,
     .ai-cube-ambient-glow,
