@@ -1,9 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { faqs, pages } from '../data/site-content.js'
-import HeroHighlights from '../components/HeroHighlights.astro'
 import FaqHeroChat from '../components/FaqHeroChat.astro'
-import { Code2, Layers, LifeBuoy } from 'lucide-react'
 
 const faqSchema = {
   '@type': 'FAQPage',
@@ -49,27 +47,6 @@ const faqSchema = {
               Ask our team <span aria-hidden="true">→</span>
             </a>
           </div>
-          <HeroHighlights
-            tone="dark"
-            label="What the answers cover"
-            items={[
-              {
-                icon: Layers,
-                title: 'Services and technologies',
-                text: 'What we build and the tools we use.',
-              },
-              {
-                icon: Code2,
-                title: 'Custom development',
-                text: 'How projects are planned, built and delivered.',
-              },
-              {
-                icon: LifeBuoy,
-                title: 'Ongoing support',
-                text: 'Help after launch, maintenance and updates.',
-              },
-            ]}
-          />
         </div>
         <div
           class="faq-hero-visual hero-system__visual reveal"

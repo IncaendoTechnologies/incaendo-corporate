@@ -3,7 +3,6 @@
    Copy follows the shared hero system; the visual is a summary "document"
    with three topic cards that explain what the page covers. Each page passes
    its own wording and lucide icons, so both heroes stay in one place. */
-import HeroHighlights from './HeroHighlights.astro'
 
 interface Card {
   icon: any
@@ -16,8 +15,6 @@ interface Props {
   titleLead: string
   titleAccent: string
   description: string
-  /** Three highlights under the actions (shared HeroHighlights) */
-  points: [Card, Card, Card]
   doc: {
     icon: any
     label: string
@@ -32,7 +29,7 @@ interface Props {
   cards: [Card, Card, Card]
 }
 
-const { headingId, titleLead, titleAccent, description, points, doc, cards } =
+const { headingId, titleLead, titleAccent, description, doc, cards } =
   Astro.props
 const DocIcon = doc.icon
 const StatusIcon = doc.statusIcon
@@ -57,8 +54,6 @@ const StatusIcon = doc.statusIcon
           Talk to our team
         </a>
       </div>
-
-      <HeroHighlights label="What this page covers" items={points} />
     </div>
 
     <div

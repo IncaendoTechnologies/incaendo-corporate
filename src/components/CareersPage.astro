@@ -6,8 +6,6 @@ const listingIncludes = [
   'How applicant information is handled',
 ]
 import CareersHeroDesk from './CareersHeroDesk.astro'
-import HeroHighlights from './HeroHighlights.astro'
-import { Code2, Compass, MapPin } from 'lucide-react'
 ---
 
 <section
@@ -37,26 +35,6 @@ import { Code2, Compass, MapPin } from 'lucide-react'
           Explore our projects <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <HeroHighlights
-        label="About working at Incaendo"
-        items={[
-          {
-            icon: MapPin,
-            title: 'Based in Noida, India',
-            text: 'Our office is in Sector 2, Noida.',
-          },
-          {
-            icon: Code2,
-            title: 'Software, web, mobile and AI',
-            text: 'Client projects across these areas.',
-          },
-          {
-            icon: Compass,
-            title: 'Know the work first',
-            text: 'See our projects and technologies before you apply.',
-          },
-        ]}
-      />
     </div>
 
     <div

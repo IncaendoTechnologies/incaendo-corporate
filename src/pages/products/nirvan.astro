@@ -2,7 +2,6 @@
 import StandaloneLayout from '../../layouts/StandaloneLayout.astro'
 import Card from '../../components/ui/Card.astro'
 import CardIcon from '../../components/ui/CardIcon.astro'
-import HeroHighlights from '../../components/HeroHighlights.astro'
 import { Image } from 'astro:assets'
 import logo from '../../assets/incaendo-logo.png'
 // Real NIRVAN product screenshot (inpatient operations dashboard).
@@ -352,27 +351,6 @@ const softwareSchema = [
               Explore features
             </a>
           </div>
-
-          <HeroHighlights
-            label="Built for healthcare operations"
-            items={[
-              {
-                icon: Building2,
-                title: 'Designed for clinics and hospital networks',
-                text: 'For the day-to-day work of healthcare teams.',
-              },
-              {
-                icon: ShieldCheck,
-                title: 'Role-based security and compliance',
-                text: 'Each person sees what their role allows.',
-              },
-              {
-                icon: Network,
-                title: 'Cloud or on-premise ready',
-                text: 'Deploy the way your organisation needs.',
-              },
-            ]}
-          />
         </div>
 
         <div class="nirvan-hero-visual hero-system__visual reveal">

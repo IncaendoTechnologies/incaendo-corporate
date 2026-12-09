@@ -3,7 +3,6 @@ import AIAgentsShowcase from './AIAgentsShowcase.astro'
 import AIPracticalPath from './AIPracticalPath.astro'
 import AIBusinessApplications from './AIBusinessApplications.astro'
 import AIAssistedDevelopment from './AIAssistedDevelopment.astro'
-import HeroHighlights from './HeroHighlights.astro'
 import {
   Workflow,
   MessageSquareText,
@@ -11,7 +10,6 @@ import {
   Bot,
   Blocks,
   ShieldCheck,
-  Database,
 } from 'lucide-react'
 
 const capabilities = [
@@ -183,26 +181,6 @@ import Card from './ui/Card.astro'
             </span>
           </a>
         </div>
-        <HeroHighlights
-          label="How our AI work fits your business"
-          items={[
-            {
-              icon: Database,
-              title: 'Connected to your data',
-              text: 'Works with your business data and existing systems.',
-            },
-            {
-              icon: ShieldCheck,
-              title: 'Clear boundaries',
-              text: 'Quality, access and human judgment stay in your control.',
-            },
-            {
-              icon: Workflow,
-              title: 'Built for everyday work',
-              text: 'Applications and integrations your team actually uses.',
-            },
-          ]}
-        />
       </div>
 
       <div
@@ -599,8 +577,8 @@ import Card from './ui/Card.astro'
   /* Side by side, the heading lines up with the top figure card */
   @media (min-width: 901px) {
     .ai-tech-hero {
-      --hero-system-pad-top: var(--space-9);
-      --hero-system-pad-bottom: var(--space-9);
+      --hero-system-pad-top: 3.5rem;
+      --hero-system-pad-bottom: 2rem;
     }
     .ai-tech-hero-copy {
       margin-top: 0;

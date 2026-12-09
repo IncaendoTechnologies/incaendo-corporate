@@ -260,6 +260,55 @@
   }
 }
 
+/* Inner-page heroes (everything except Home): the heading sits close under
+   the header, the visual is a little smaller and there is less space below, so
+   the next section starts to show on a normal screen. Home keeps its own,
+   larger rhythm (its hero carries the .hero-section class). */
+@media (min-width: 901px) {
+  .hero-system:not(.hero-section) {
+    --hero-system-pad-top: 3.5rem;
+    --hero-system-pad-bottom: 2rem;
+    --hero-system-stage: clamp(18rem, 26vw, 23rem);
+    --hero-system-visual-max: 33rem;
+  }
+
+  .hero-system.hero-system--feature:not(.hero-section) {
+    --hero-system-visual-max: 35rem;
+  }
+
+  /* Teams keeps its full-size visual (the cards stay readable); only the iN
+     mark inside it is made smaller, in TeamHeroMark. Projects keeps a little
+     more room under its content. */
+  .hero-system.hero-system--feature.team-hero:not(.hero-section) {
+    --hero-system-visual-max: 46rem;
+  }
+
+  .hero-system.projects-hero:not(.hero-section) {
+    --hero-system-pad-bottom: 3.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-system:not(.hero-section) {
+    --hero-system-gap: 1.5rem;
+    --hero-system-pad-top: 2.25rem;
+    --hero-system-pad-bottom: 2rem;
+  }
+
+  .hero-system.projects-hero:not(.hero-section) {
+    --hero-system-pad-bottom: 3rem;
+  }
+
+  .hero-system.hero-system--split:not(.hero-section) .hero-system__visual {
+    width: min(100%, 26rem);
+  }
+
+  .hero-system.hero-system--split.team-hero:not(.hero-section)
+    .hero-system__visual {
+    width: min(100%, 34rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-system__motion {
     animation: none !important;

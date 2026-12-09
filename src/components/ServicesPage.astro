@@ -7,8 +7,6 @@ import MobileAppVisual from './services/MobileAppVisual.astro'
 import EnterpriseVisual from './services/EnterpriseVisual.astro'
 import DeliveryProcess from './DeliveryProcess.astro'
 import ServicesHeroEcosystem from './ServicesHeroEcosystem.astro'
-import HeroHighlights from './HeroHighlights.astro'
-import { Cpu, Layers, RefreshCw } from 'lucide-react'
 
 const serviceDetails = [
   {
@@ -190,26 +188,6 @@ import MoreOnMobile from './ui/MoreOnMobile.astro'
             </span>
           </a>
         </div>
-        <HeroHighlights
-          label="How we work with you"
-          items={[
-            {
-              icon: RefreshCw,
-              title: 'Support across the product lifecycle',
-              text: 'From requirements through launch and improvement.',
-            },
-            {
-              icon: Layers,
-              title: 'Built around your systems',
-              text: 'We start from your requirements and existing systems.',
-            },
-            {
-              icon: Cpu,
-              title: 'Web, mobile, cloud and AI',
-              text: 'Websites, apps, enterprise platforms and automation.',
-            },
-          ]}
-        />
       </div>
 
       <div class="services-hero-feature hero-system__visual reveal">
