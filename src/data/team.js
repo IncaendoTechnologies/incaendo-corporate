@@ -4,7 +4,7 @@
 // headshot instead.
 export const teamMembers = [
   {
-    name: 'Arunesh Singh',
+    name: 'Arunesh Kumar',
     designation: 'Software Engineer',
     group: 'engineering',
     description:
