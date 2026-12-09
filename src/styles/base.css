@@ -176,6 +176,55 @@ textarea {
   background: var(--surface-subtle);
   color: var(--color-ink);
 }
+/* Outline button that fills with blue liquid on hover; the label turns
+   white. The liquid is a large rounded square rising from below, slowly
+   turning so its top edge ripples. */
+.button-liquid {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
+}
+.button-liquid::before {
+  position: absolute;
+  z-index: -1;
+  top: 100%;
+  left: 50%;
+  width: 260%;
+  aspect-ratio: 1;
+  border-radius: 42%;
+  background: var(--blue);
+  content: '';
+  transform: translateX(-50%) rotate(0deg);
+  transition: top 0.7s var(--ease-out);
+}
+.button-liquid:hover,
+.button-liquid:focus-visible {
+  border-color: var(--blue);
+  background: transparent;
+  color: var(--color-white);
+}
+.button-liquid:hover::before,
+.button-liquid:focus-visible::before {
+  top: -40px;
+  animation: liquid-spin 5s linear infinite;
+}
+@keyframes liquid-spin {
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-liquid::before {
+    transition: none;
+  }
+  .button-liquid:hover::before,
+  .button-liquid:focus-visible::before {
+    animation: none;
+  }
+}
 /* On navy (`inc-btn-on-navy`): white outline and label. */
 .button-light {
   border-color: var(--color-white);
