@@ -17,11 +17,12 @@ const circleNames = [...inCircles, 'Amit Kumar Yadav', 'Sheetal Tanwar']
 const circleFaces = circleNames.flatMap((name) =>
   teamMembers.filter((member) => member.name === name),
 )
-// Arunesh appears only in the circles, as the fourth clear face.
+// The fourth clear face is Amit's photo. His card shows Arunesh's photo, so the
+// two images are swapped between the card and the circle.
 const circles = [
   ...circleFaces.slice(0, inCircles.length),
   {
-    name: 'Arunesh',
+    name: 'Amit Kumar Yadav',
     image: '/team/photos/arunesh.webp',
     objectPosition: '50% 30%',
   },
