@@ -163,7 +163,6 @@ const MARK = [
       0 40px 70px -30px rgb(0 0 0 / 55%),
       0 0 0 1px rgb(255 255 255 / 6%),
       0 0 6cqi 0.5cqi rgb(238 93 16 / 18%);
-    animation: fc-rise 800ms var(--ease-out) 250ms both;
   }
   .fc-head {
     display: flex;
@@ -281,9 +280,7 @@ const MARK = [
       0 14px 24px -8px rgb(0 0 0 / 35%),
       0 0 3.6cqi 0.6cqi rgb(238 93 16 / 30%);
     color: var(--orange-text);
-    animation:
-      fc-pop 700ms var(--ease-out) calc(600ms + var(--i) * 160ms) both,
-      fc-float 7s ease-in-out calc(var(--i) * -1.5s) infinite alternate;
+    animation: fc-float 7s ease-in-out calc(var(--i) * -1.5s) infinite alternate;
   }
   .fc-tile svg {
     width: 50%;
@@ -339,7 +336,6 @@ const MARK = [
     color: rgb(255 255 255 / 85%);
     font-size: clamp(10px, 2.2cqi, 13.5px);
     font-weight: 600;
-    animation: fc-pop 700ms var(--ease-out) 1.2s both;
   }
   .fc-chip b {
     display: grid;
@@ -362,18 +358,6 @@ const MARK = [
     stroke-width: 2.2;
   }
 
-  @keyframes fc-rise {
-    from {
-      opacity: 0;
-      translate: 0 18px;
-    }
-  }
-  @keyframes fc-pop {
-    from {
-      opacity: 0;
-      scale: 0.85;
-    }
-  }
   @keyframes fc-float {
     to {
       translate: 0 -8px;

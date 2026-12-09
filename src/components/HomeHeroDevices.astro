@@ -10,7 +10,7 @@ const stats = [
     icon: 'projects',
     tone: 'orange',
     slot: 'top-left',
-    cardDelay: '350ms',
+    cardDelay: '150ms',
     floatDelay: '0s',
   },
   {
@@ -20,7 +20,7 @@ const stats = [
     icon: 'years',
     tone: 'blue',
     slot: 'top-right',
-    cardDelay: '480ms',
+    cardDelay: '220ms',
     floatDelay: '-1.8s',
   },
   {
@@ -30,7 +30,7 @@ const stats = [
     icon: 'experts',
     tone: 'blue',
     slot: 'bottom-left',
-    cardDelay: '610ms',
+    cardDelay: '290ms',
     floatDelay: '-3.2s',
   },
   {
@@ -40,7 +40,7 @@ const stats = [
     icon: 'industries',
     tone: 'orange',
     slot: 'bottom-right',
-    cardDelay: '870ms',
+    cardDelay: '430ms',
     floatDelay: '-4.6s',
   },
 ]
@@ -376,8 +376,8 @@ const stats = [
 
       <!-- 5th Card: AI Automation Integration -->
       <li
-        class="home-stat-card home-stat-card-ai slot-bottom-center"
-        style="--card-delay: 740ms; --float-delay: -5.4s;"
+        class="home-stat-card home-stat-card-ai slot-laptop-edge"
+        style="--card-delay: 360ms; --float-delay: -5.4s;"
       >
         <span class="home-stat-icon" aria-hidden="true">
           <svg
@@ -400,25 +400,6 @@ const stats = [
     </ul>
   </div>
 </div>
-
-<script is:inline>
-  ;(() => {
-    const panel = document.currentScript.previousElementSibling
-    if (
-      matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      !('IntersectionObserver' in window)
-    )
-      return
-    panel.setAttribute('data-stats-pending', '')
-    setTimeout(() => {
-      if (!panel.dataset.statsReady) panel.removeAttribute('data-stats-pending')
-    }, 3000)
-  })()
-</script>
-
-<script>
-  import '../scripts/hero-stats.js'
-</script>
 
 <style>
   .home-tech-visual {
@@ -458,9 +439,7 @@ const stats = [
     content: '';
     pointer-events: none;
     filter: blur(22px);
-    animation:
-      home-glow-arrive 800ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both,
-      home-glow-breathe 8s ease-in-out 1s infinite alternate;
+    animation: home-glow-breathe 8s ease-in-out 1s infinite alternate;
   }
 
   .home-visual-scene {
@@ -485,7 +464,6 @@ const stats = [
       rgb(253 237 227 / 0%) 72%
     );
     box-shadow: 0 30px 50px -30px rgb(194 76 18 / 22%);
-    animation: home-glow-arrive 900ms ease 250ms both;
   }
 
   /* Laptop Styling */
@@ -501,9 +479,7 @@ const stats = [
     width: 71%;
     margin: 0;
     filter: drop-shadow(0 24px 34px rgb(16 27 45 / 13%));
-    animation:
-      home-device-arrive 760ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both,
-      home-laptop-float 10s ease-in-out 960ms infinite;
+    animation: home-laptop-float 10s ease-in-out 780ms infinite;
   }
 
   .home-laptop-screen,
@@ -816,9 +792,7 @@ const stats = [
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 45%),
       0 16px 30px rgb(16 27 45 / 20%);
-    animation:
-      home-device-arrive 800ms cubic-bezier(0.16, 1, 0.3, 1) 320ms both,
-      home-phone-float 9s ease-in-out 1120ms infinite;
+    animation: home-phone-float 9s ease-in-out 850ms infinite;
   }
 
   .home-phone-screen {
@@ -906,8 +880,6 @@ const stats = [
     font-size: 6.6px;
     font-weight: 650;
     white-space: nowrap;
-    animation: home-row-in 500ms var(--ease-out) calc(900ms + var(--r) * 110ms)
-      both;
   }
 
   .home-phone-row > span:nth-child(2) {
@@ -945,24 +917,19 @@ const stats = [
   .home-stat-card {
     position: absolute;
     display: flex;
-    width: 30%;
+    /* One size for all five */
+    width: 33%;
     height: 16%;
     align-items: center;
-    gap: clamp(6px, 1.8cqi, 11px);
-    padding: clamp(8px, 1.7cqi, 11px);
-    border: 1px solid rgb(16 27 45 / 6%);
-    border-radius: clamp(14px, 3cqi, 22px);
-    background: #ffffff;
-    box-shadow:
-      0 1px 0 rgb(255 255 255 / 95%) inset,
-      0 22px 40px -14px rgb(16 27 45 / 16%),
-      0 2px 6px rgb(16 27 45 / 4%);
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-2);
     pointer-events: auto;
-    animation:
-      home-card-arrive 650ms cubic-bezier(0.16, 1, 0.3, 1)
-        var(--card-delay, 400ms) both,
-      home-stat-float 7.4s ease-in-out
-        calc(var(--card-delay, 400ms) + 650ms + var(--float-delay, 0s)) infinite;
+    animation: home-stat-float 7.4s ease-in-out
+      calc(var(--card-delay, 400ms) + 600ms + var(--float-delay, 0s)) infinite;
     transition:
       transform 300ms var(--ease-out),
       border-color 300ms ease,
@@ -989,13 +956,39 @@ const stats = [
     bottom: 2%;
   }
 
-  .home-stat-card-ai.slot-bottom-center {
-    left: 34.5%;
-    bottom: 0.5%;
-    width: 31%;
-    height: 15%;
-    border-color: rgb(201 84 43 / 22%);
-    background: linear-gradient(135deg, #ffffff, #fff9f5);
+  /* Just below "Insights" on the laptop, straddling its left edge. */
+  .home-stat-card-ai.slot-laptop-edge {
+    /* follows the "Insights" label as the laptop scales */
+    top: calc(35% + 69px);
+    left: -2%; /* stays clear of the graph */
+  }
+
+  /* A soft light sweeps across each card now and then, in turn. */
+  .home-stat-card::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        110deg,
+        transparent 35%,
+        color-mix(in srgb, var(--orange) 14%, transparent) 50%,
+        transparent 65%
+      )
+      no-repeat;
+    background-position: 200% 0;
+    background-size: 300% 100%;
+    content: '';
+    pointer-events: none;
+    animation: home-card-flash 8s ease-in-out var(--card-delay, 400ms) infinite;
+  }
+  @keyframes home-card-flash {
+    0% {
+      background-position: 200% 0;
+    }
+    18%,
+    100% {
+      background-position: -100% 0;
+    }
   }
 
   .home-stat-icon {
@@ -1004,7 +997,7 @@ const stats = [
     flex: none;
     aspect-ratio: 1;
     place-items: center;
-    color: var(--color-orange);
+    color: var(--orange-text);
   }
 
   .home-stat-icon svg {
@@ -1024,7 +1017,7 @@ const stats = [
     align-items: baseline;
     color: var(--color-navy);
     font-family: var(--font-heading);
-    font-size: clamp(1.15rem, 4.6cqi, 1.6rem);
+    font-size: 1.75rem;
     font-weight: 800;
     letter-spacing: -0.04em;
     word-spacing: 0.04em;
@@ -1048,8 +1041,9 @@ const stats = [
     justify-self: end;
   }
 
-  .home-tech-visual[data-stats-pending] .home-stat-number-live {
-    visibility: hidden;
+  /* Hold the entrance while the first-visit brand intro covers the page. */
+  :global(:root[data-brand-intro='playing']) .home-tech-visual * {
+    animation-play-state: paused;
   }
 
   .home-stat-suffix {
@@ -1061,10 +1055,10 @@ const stats = [
   .home-stat-label {
     display: block;
     color: var(--color-body);
-    font-size: clamp(0.58rem, 1.75cqi, 0.68rem);
+    font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.2;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .home-stat-card-ai .home-stat-copy {
@@ -1074,7 +1068,7 @@ const stats = [
   .home-stat-card-title {
     color: var(--color-navy);
     font-family: var(--font-heading);
-    font-size: clamp(0.85rem, 3.1cqi, 1.15rem);
+    font-size: 1.25rem;
     font-weight: 750;
     letter-spacing: -0.025em;
     word-spacing: 0.025em;
@@ -1091,44 +1085,11 @@ const stats = [
   @media (hover: hover) {
     .home-stat-card:hover {
       z-index: 10;
-      border-color: rgb(201 84 43 / 28%);
+      border-color: var(--orange);
       box-shadow:
-        0 1px 0 #fff inset,
-        0 18px 36px rgb(16 27 45 / 12%),
-        0 4px 10px rgb(16 27 45 / 5%);
+        var(--shadow-2),
+        0 22px 38px -18px color-mix(in srgb, var(--orange) 55%, transparent);
       transform: translateY(-4px) scale(1.02);
-    }
-  }
-
-  /* Keyframe Animations */
-  @keyframes home-glow-arrive {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes home-device-arrive {
-    from {
-      opacity: 0;
-      transform: var(--device-tilt) translateY(18px);
-    }
-    to {
-      opacity: 1;
-      transform: var(--device-tilt);
-    }
-  }
-
-  @keyframes home-card-arrive {
-    from {
-      opacity: 0;
-      transform: translateY(14px) scale(0.93);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
     }
   }
 
@@ -1167,12 +1128,6 @@ const stats = [
     to {
       opacity: 0.8;
       scale: 1.04;
-    }
-  }
-  @keyframes home-row-in {
-    from {
-      opacity: 0;
-      translate: 6px 0;
     }
   }
   /* One 8s cycle shared by the dashboard: draw, hold, fade, repeat */
@@ -1260,6 +1215,16 @@ const stats = [
     }
   }
 
+  /* Narrower stage: one step down the type scale so the cards still fit */
+  @container (max-width: 579px) {
+    .home-stat-value {
+      font-size: 1.25rem;
+    }
+    .home-stat-card-title {
+      font-size: 1rem;
+    }
+  }
+
   @container (max-width: 440px) {
     .home-visual-stage {
       display: flex;
@@ -1333,11 +1298,12 @@ const stats = [
       position: relative;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
       gap: 0.65rem;
     }
 
     .home-stat-card,
-    .home-stat-card-ai.slot-bottom-center {
+    .home-stat-card-ai.slot-laptop-edge {
       position: relative;
       inset: auto;
       width: auto;
@@ -1346,28 +1312,39 @@ const stats = [
       min-height: 64px;
     }
 
-    .home-stat-card-ai.slot-bottom-center {
+    /* The fifth card sits centred, the same size as the others. */
+    .home-stat-card-ai.slot-laptop-edge {
       grid-column: 1 / -1;
-      min-height: 56px;
+      width: calc(50% - 0.325rem);
+      justify-self: center;
     }
 
     .home-stat-icon {
       width: 32px;
     }
 
+    .home-stat-card {
+      min-width: 0;
+    }
+
     .home-stat-label {
-      font-size: clamp(0.68rem, 2.5cqi, 0.82rem);
+      font-size: clamp(0.75rem, 2.5cqi, 0.82rem);
       white-space: normal;
     }
 
     .home-stat-value {
-      font-size: clamp(1.15rem, 4.5cqi, 1.55rem);
+      font-size: 1.25rem;
+    }
+
+    .home-stat-card-title {
+      font-size: 0.875rem;
     }
   }
 
   /* Accessibility: Prefers Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
     .home-platform,
+    .home-stat-card::after,
     .home-phone-row,
     .dash-line,
     .dash-area,

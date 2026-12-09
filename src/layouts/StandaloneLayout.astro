@@ -3,7 +3,6 @@ import '../styles/global.css'
 import ContactModal from '../components/ContactModal.astro'
 import HubSpotTracking from '../components/HubSpotTracking.astro'
 import SEO from '../components/SEO.astro'
-import EntranceMotionBoot from '../components/EntranceMotionBoot.astro'
 
 const {
   title = 'NIRVAN | Healthcare CRM & hospital management platform',
@@ -20,7 +19,6 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f7f4" />
-    <EntranceMotionBoot />
     <SEO
       title={title}
       description={description}
@@ -45,9 +43,7 @@ const {
     </a>
     <slot />
     <ContactModal />
-    <script>
-      import '../scripts/motion.js'
-    </script>
+    <script></script>
   </body>
 </html>
 

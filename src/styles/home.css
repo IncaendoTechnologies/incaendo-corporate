@@ -35,8 +35,6 @@
   --hero-feature-columns: minmax(0, 40rem) minmax(0, 1fr);
   --hero-system-title-size: var(--type-hero-h1-size);
   --hero-system-gap: clamp(2.5rem, 5vw, 4.5rem);
-  --hero-system-pad-top: clamp(3rem, 5.4vw, 5rem);
-  --hero-system-pad-bottom: clamp(3rem, 4.8vw, 4.5rem);
 }
 .hero-section .hero-system__title {
   max-width: none;
@@ -137,8 +135,7 @@
   .review-marquee-group[aria-hidden='true'] {
     display: none;
   }
-  .award-card:hover,
-  .award-card:hover .award-image {
+  .award-card:hover {
     transform: none;
   }
 }
@@ -257,7 +254,7 @@
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
-  color: var(--color-navy-soft);
+  color: var(--ink);
   font-size: var(--type-meta-size);
   font-weight: 500;
   line-height: 1.4;
@@ -301,14 +298,17 @@
   transform: translateX(3px);
 }
 
-/* Keep the service-card accent visible at rest; hover adds only a gentle lift. */
+/* Service cards: white card with orange effects, using design system colours
+   only (lighter shades are those same colours made transparent). */
 .section-services .service-card-featured.card--role-effect {
-  border-color: rgb(194 76 18 / 28%);
-  background-color: color-mix(in srgb, var(--orange-soft) 55%, var(--surface));
+  border-color: var(--line);
+  background-color: var(--surface);
 }
 
 .section-services .service-card-featured.card--role-effect::before {
+  background: var(--orange);
   transform: scaleX(1);
+  opacity: 0.55;
 }
 
 .section-services .service-card-featured.card--role-effect::after {
@@ -318,16 +318,18 @@
   width: 62%;
   background: radial-gradient(
     closest-side,
-    rgb(238 93 16 / 25%),
-    rgb(238 93 16 / 12%) 48%,
+    color-mix(in srgb, var(--orange) 14%, transparent),
+    color-mix(in srgb, var(--orange) 6%, transparent) 48%,
     transparent 100%
   );
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
+/* Light orange icon circle with an orange icon */
 .section-services .service-card-featured.card--role-effect .inc-card-icon {
-  background: var(--action);
-  color: var(--on-action);
+  background: var(--orange-soft);
+  color: var(--orange-text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--orange) 18%, transparent);
 }
 
 .section-services .service-card-featured.card--role-effect h3 {
@@ -342,12 +344,18 @@
 
 .section-services .service-card-featured.card--role-effect:hover,
 .section-services .service-card-featured.card--role-effect:focus-within {
-  background-color: color-mix(in srgb, var(--orange-soft) 55%, var(--surface));
-  border-color: rgb(194 76 18 / 48%);
+  background-color: var(--surface);
+  border-color: var(--orange);
   box-shadow:
     var(--shadow-2),
-    0 22px 38px -18px rgb(194 76 18 / 38%);
+    0 22px 38px -18px color-mix(in srgb, var(--orange) 55%, transparent);
   transform: translateY(-8px);
+}
+
+.section-services .service-card-featured.card--role-effect:hover::before,
+.section-services
+  .service-card-featured.card--role-effect:focus-within::before {
+  opacity: 1;
 }
 
 .section-services .service-card-featured.card--role-effect:hover::after,
@@ -401,4 +409,9 @@
     transform: none;
     transition: none;
   }
+}
+
+/* Card titles: design system line height */
+.service-grid-home h3 {
+  line-height: 26px;
 }

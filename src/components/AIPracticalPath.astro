@@ -334,7 +334,7 @@ const workflowSteps = [
 <style>
   .ai-path {
     /* One rhythm for the section edges and the gaps between its blocks */
-    --ai-space: clamp(4.5rem, 7vw, 6.5rem);
+    --ai-space: var(--section-space-md);
     padding-block: var(--ai-space);
     border-block: 1px solid var(--color-line);
   }
@@ -412,7 +412,8 @@ const workflowSteps = [
     gap: 0.5rem;
     margin: 0 auto 1.6rem;
     color: var(--color-muted);
-    font-size: 0.82rem;
+    font-size: 0.875rem;
+    line-height: 20px;
     font-weight: 600;
     letter-spacing: 0.02em;
   }
@@ -453,8 +454,6 @@ const workflowSteps = [
       box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
       border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
       background 0.25s ease;
-    animation: overviewCardIn 0.55s var(--ease-out) both;
-    animation-delay: calc(var(--card-i, 0) * 80ms + 100ms);
   }
 
   .ai-overview-card::before {
@@ -469,17 +468,6 @@ const workflowSteps = [
     opacity: 0;
     transform: scaleX(0.4);
     transition: all 0.25s ease;
-  }
-
-  @keyframes overviewCardIn {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
   }
 
   .ai-overview-card:hover,
@@ -536,11 +524,11 @@ const workflowSteps = [
   .ai-overview-card-title {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: 0.98rem;
+    font-size: 1.125rem;
     font-weight: 700;
     letter-spacing: -0.015em;
     color: var(--color-navy);
-    line-height: 1.3;
+    line-height: 26px;
     text-align: center;
     transition: color 0.2s ease;
     flex-grow: 1;
@@ -658,7 +646,8 @@ const workflowSteps = [
     .ai-cards-hint-wrap {
       margin: 0 0 0.9rem;
       justify-content: flex-start;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
+      line-height: 16px;
       text-align: left;
     }
     .ai-overview-row {
@@ -725,7 +714,8 @@ const workflowSteps = [
       flex-grow: 0;
       justify-content: flex-start;
       padding: 0;
-      font-size: 0.95rem;
+      font-size: 1.125rem;
+      line-height: 26px;
       text-align: left;
     }
     .ai-overview-bridge {
@@ -839,6 +829,7 @@ const workflowSteps = [
     gap: 0.48rem;
     color: var(--color-muted);
     font-size: 0.75rem;
+    line-height: 16px;
     font-weight: 800;
     letter-spacing: 0.12em;
   }
@@ -860,7 +851,7 @@ const workflowSteps = [
     height: 30px;
     place-items: center;
     padding: 0;
-    border: 1px solid #e3ded6;
+    border: 1px solid var(--line);
     border-radius: 50%;
     background: #fff;
     color: var(--color-ink);
@@ -890,7 +881,7 @@ const workflowSteps = [
     opacity: 0.35;
   }
   .ai-demo-arrow:disabled:hover {
-    border-color: #e3ded6;
+    border-color: var(--line);
     background: #fff;
     color: var(--color-ink);
   }
@@ -902,6 +893,7 @@ const workflowSteps = [
     margin: 0.6rem 0 0;
     color: var(--color-muted);
     font-size: 0.75rem;
+    line-height: 16px;
     font-weight: 600;
   }
   .ai-demo-swipe-hint span {
@@ -920,7 +912,8 @@ const workflowSteps = [
   .ai-demo-count {
     white-space: nowrap;
     color: var(--color-ink);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
+    line-height: 16px;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
   }
@@ -974,6 +967,7 @@ const workflowSteps = [
     display: block;
     color: var(--color-orange-text);
     font-size: 0.75rem;
+    line-height: 16px;
     font-weight: 800;
     letter-spacing: 0.11em;
   }
@@ -990,8 +984,8 @@ const workflowSteps = [
     max-width: 920px;
     margin: 0;
     color: var(--color-body);
-    font-size: 0.94rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 24px;
   }
 
   /* Diagram primitives */
@@ -1054,18 +1048,6 @@ const workflowSteps = [
     opacity: 1;
     transform: none;
   }
-  /* Only the entry is animated; hiding is instant so a block never fades
-     out first (e.g. when the page reloads scrolled to this section). */
-  [data-ai-experience][data-motion-ready] .ai-reveal.is-visible {
-    transition:
-      opacity 550ms var(--ease-out),
-      transform 550ms var(--ease-out);
-  }
-  [data-ai-experience][data-motion-ready] .ai-reveal:not(.is-visible) {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
   @media (max-width: 991px) {
     .ai-workflow-demo {
       max-width: 100%;
@@ -1074,7 +1056,7 @@ const workflowSteps = [
 
   @media (max-width: 767px) {
     .ai-path {
-      --ai-space: 3.75rem;
+      --ai-space: var(--section-space-md);
     }
     .ai-workflow-heading {
       text-align: left;

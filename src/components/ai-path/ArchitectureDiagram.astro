@@ -360,7 +360,7 @@ const { name } = Astro.props
   }
   .dg-node--active {
     border-color: rgb(194 76 18 / 34%);
-    background: #fffaf6;
+    background: var(--orange-soft);
     box-shadow: var(--shadow-1);
   }
   .dg-node--core {
@@ -388,11 +388,11 @@ const { name } = Astro.props
     color: var(--color-orange-text);
   }
   .dg-node--core .dg-tag {
-    color: #f2b79f;
+    color: var(--orange-soft);
   }
   .dg-title {
     color: var(--color-ink);
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 700;
     line-height: 1.3;
   }
@@ -402,7 +402,7 @@ const { name } = Astro.props
   .dg-text {
     margin: 0;
     color: var(--color-body);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     line-height: 1.45;
   }
   .dg-node--core .dg-text {
@@ -413,9 +413,9 @@ const { name } = Astro.props
     padding: 0.6rem 0.7rem;
     border-radius: var(--radius-md) var(--radius-md) var(--radius-md)
       var(--radius-sm);
-    background: #f6f3ee;
+    background: var(--surface-raised);
     color: var(--color-ink);
-    font-size: 0.82rem;
+    font-size: 0.875rem;
     font-weight: 600;
     line-height: 1.45;
   }
@@ -433,7 +433,7 @@ const { name } = Astro.props
     border-radius: 999px;
     background: #fff;
     color: var(--color-ink);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.3;
   }
@@ -486,7 +486,7 @@ const { name } = Astro.props
   .dg-spec dd {
     margin: 0;
     color: var(--color-ink);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.4;
   }
@@ -506,7 +506,7 @@ const { name } = Astro.props
     border-radius: var(--radius-md);
     background: #fff;
     color: var(--color-ink);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
   }
   .dg-files i {
@@ -533,7 +533,7 @@ const { name } = Astro.props
   }
   .dg-tools i {
     min-width: 22px;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
   }
   .dg-stages {
     display: grid;
@@ -549,7 +549,7 @@ const { name } = Astro.props
     align-items: center;
     gap: 0.45rem;
     color: var(--color-ink);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.35;
     counter-increment: stage;
@@ -639,7 +639,7 @@ const { name } = Astro.props
     align-items: center;
     gap: 0.5rem;
     color: var(--color-ink);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 600;
   }
   .dg-matches i {
@@ -663,7 +663,7 @@ const { name } = Astro.props
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: #f2b79f;
+    background: var(--orange-soft);
     animation: dg-typing 1.2s ease-in-out infinite;
   }
   .dg-typing i:nth-child(2) {
@@ -684,7 +684,7 @@ const { name } = Astro.props
     align-items: baseline;
     gap: 0.45rem;
     color: var(--color-ink);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.35;
   }
@@ -1001,7 +1001,7 @@ const { name } = Astro.props
     padding-block: 0.5rem;
     border-bottom: 1px solid #f0eeeb;
     color: var(--color-ink);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
   }
   .dg-signals em {

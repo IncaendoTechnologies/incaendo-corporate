@@ -33,31 +33,18 @@ const filterItems = [
     aria-labelledby="insights-page-heading"
   >
     <div class="site-container insights-hero-inner hero-system__inner">
-      <div
-        class="insights-hero-copy hero-system__copy reveal"
-        data-reveal-stagger
-      >
-        <h1
-          id="insights-page-heading"
-          class="hero-system__title"
-          data-reveal-item
-        >
+      <div class="insights-hero-copy hero-system__copy">
+        <h1 id="insights-page-heading" class="hero-system__title">
           The thinking behind <span>better digital solutions.</span>
         </h1>
-        <p
-          class="insights-hero-description hero-system__description"
-          data-reveal-item
-        >
+        <p class="insights-hero-description hero-system__description">
           Explore practical insights, emerging technologies, and proven
           approaches to building digital products that solve real business
           challenges and create lasting value. Written by the engineers and
           leads who build our clients’ products, with guides, case studies and
           lessons from real projects.
         </p>
-        <div
-          class="insights-hero-actions hero-system__actions"
-          data-reveal-item
-        >
+        <div class="insights-hero-actions hero-system__actions">
           <a class="button button-primary" href="#article-archive">
             Explore insights <span aria-hidden="true">↘</span>
           </a>
@@ -70,7 +57,6 @@ const filterItems = [
         </div>
         <HeroHighlights
           label="What you will find here"
-          data-reveal-item
           items={[
             {
               icon: BookOpen,
@@ -342,18 +328,7 @@ const filterItems = [
       update(true)
     })
 
-    // The site-wide scroll-reveal (src/scripts/motion.js) fires once for
-    // this grid via IntersectionObserver and animates every
-    // [data-reveal-item] it finds at that moment. If cards beyond page 1
-    // are already hidden when that fires, GSAP sets their pre-animation
-    // (invisible) state and never revisits them, so they'd stay invisible
-    // forever even after a later page change unhides them. Waiting two
-    // animation frames lets that one-time reveal run first.
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        update()
-      })
-    })
+    update()
   }
 
   setupInsights()

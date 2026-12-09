@@ -2,48 +2,137 @@
 /*
  * Client proof row (Incaendo Design System, "Web pages": "Proof early: client
  * logos in a quiet row"). A calm surface-raised band straight after the hero:
- * a "Trusted by teams at" label and the approved client logos in two
- * continuous, responsive marquee rows, then a design system Callout
- * (inc-callout-info) naming the delivery partner and text-only clients.
+ * a "Trusted by teams at" label and the client logos in three
+ * continuous, responsive marquee rows.
  */
-// Only logos approved for the logo wall in the Company content (design
-// system, November 2026). CarDekho, Policybazaar, ShopClues and S Chand are
-// named in text only; SpiceJet, Spritz, HealthKart and Playmob are not shown.
-import activate from '../assets/svg/activate.svg'
+// The logo wall. In assets/client-logos, the .svg files and essel-group.png are
+// the brands' own artwork (git history, brand site or Wikimedia Commons); the
+// .webp files were cut out of the logo sheets supplied on 8 December 2026 and
+// are only as sharp as those sheets, so swap them when originals arrive.
+// BuddyHub, CoSpark, Juvalia, Kunaao, VegFru and Hey! Food is Ready were redrawn
+// from the sheets in flat colour (taglines and reflections too small or faint to
+// keep were left out). living-foodz.webp is from Wikimedia Commons.
+// NOT SHOWN: CarDekho, Policybazaar, ShopClues, S Chand, SpiceJet, Spritz,
+// HealthKart and Playmob are not approved for the logo wall in the Company
+// content (design system, November 2026). Their imports and rows are kept in
+// comments below; uncomment both only once a logo is approved.
+// import cardekho from '../assets/client-logos/cardekho.svg'
+// import policybazaar from '../assets/client-logos/policybazaar.svg'
+// import shopclues from '../assets/client-logos/shopclues.webp'
+// import spicejet from '../assets/client-logos/spicejet.svg'
+// import spritz from '../assets/client-logos/spritz.webp'
+// import healthkart from '../assets/client-logos/healthkart.webp'
+// import playmob from '../assets/client-logos/playmob.webp'
 import dominos from '../assets/svg/dominos.svg'
-import italia from '../assets/svg/italia.svg'
 import jubilant from '../assets/svg/jubilant.svg'
 import procterGamble from '../assets/svg/ProcterGamble.svg'
-import theSeam from '../assets/svg/the seam.svg'
-import uflex from '../assets/svg/uflex.svg'
-import vmc from '../assets/svg/VMC.svg'
 import zeeMedia from '../assets/svg/ZeeMedia.svg'
+import uflex from '../assets/svg/uflex.svg'
+import italia from '../assets/svg/italia.svg'
+import theSeam from '../assets/svg/the seam.svg'
+import vmc from '../assets/svg/VMC.svg'
+import activate from '../assets/svg/activate.svg'
+import smash from '../assets/client-logos/smash.webp'
+import juvalia from '../assets/client-logos/juvalia.webp'
+import hereAndNow from '../assets/client-logos/here-and-now.webp'
+import buddyhub from '../assets/client-logos/buddyhub.webp'
+import keventers from '../assets/client-logos/keventers.webp'
+import designdeal from '../assets/client-logos/designdeal.webp'
+import heyFood from '../assets/client-logos/hey-food-is-ready.webp'
+import kunaao from '../assets/client-logos/kunaao.webp'
+import educomp from '../assets/client-logos/educomp.webp'
+import cospark from '../assets/client-logos/cospark.webp'
+import vegfru from '../assets/client-logos/vegfru.webp'
+import essel from '../assets/client-logos/essel-group.png'
+import cSquare from '../assets/client-logos/c-square.webp'
+import jubilantLife from '../assets/client-logos/jubilant-lifesciences.webp'
+import tomo from '../assets/client-logos/tomo.webp'
+import jubilantBiosys from '../assets/client-logos/jubilant-biosys.webp'
+import jubilantPharmova from '../assets/client-logos/jubilant-pharmova.webp'
+import dunkin from '../assets/client-logos/dunkin-donuts.svg'
+import recce from '../assets/client-logos/recce.webp'
+import livingFoodz from '../assets/client-logos/living-foodz.webp'
+import landmark from '../assets/client-logos/landmark-group.svg'
+import scoopwhoop from '../assets/client-logos/scoopwhoop.webp'
+import floweraura from '../assets/client-logos/floweraura.webp'
 
-const logos = [
-  { src: dominos, alt: 'Domino’s Pizza', height: 40 },
-  { src: jubilant, alt: 'Jubilant FoodWorks', height: 76 },
-  { src: procterGamble, alt: 'P&G', height: 74 },
-  { src: zeeMedia, alt: 'Zee Media', height: 56, maxWidth: 230 },
-  { src: uflex, alt: 'UFLEX', height: 42 },
-  { src: italia, alt: 'Good Morning Italia', height: 26, maxWidth: 300 },
-  { src: theSeam, alt: 'The Seam', height: 44, maxWidth: 240 },
-  { src: vmc, alt: 'Vidyamandir Classes (VMC)', height: 62 },
-  { src: activate, alt: 'Activate Studio', height: 70 },
+// `ratio` is width : height of the visible mark, `ink` the share of that box
+// it fills, `pad` any empty margin inside the file (width, height).
+const logo = (src, alt, ratio, ink, pad = [1, 1], boost = 1) => {
+  // Same visual weight for all: every mark gets a similar area, a little more
+  // when it is thin and light, a little less when it is a solid block.
+  const area = 6500 * (0.3 / ink) ** 0.35
+  // `boost` enlarges, by eye, marks whose lettering is very small.
+  const height =
+    boost * Math.min(Math.max(Math.sqrt(area / ratio), 23), 76, 190 / ratio)
+  return {
+    src,
+    alt,
+    width: Math.round(height * ratio * pad[0]),
+    height: Math.round(height * pad[1]),
+  }
+}
+
+// Three rows, the middle one moving the other way. Every logo appears once.
+const rowOne = [
+  logo(dominos, 'Domino’s Pizza', 4.58, 0.32, [1.056, 1.129]),
+  logo(keventers, 'Keventers', 2.03, 0.98, [1, 1], 1.4),
+  logo(jubilant, 'Jubilant FoodWorks', 1.38, 0.27, [1.128, 1.13]),
+  logo(cSquare, 'C²', 1, 0.9),
+  logo(italia, 'Good Morning Italia', 17.2, 0.39, [1.024, 1.529]),
+  logo(essel, 'Essel Group', 1.5, 0.16),
+  logo(dunkin, 'Dunkin’ Donuts', 2.59, 0.66),
+  logo(smash, 'Smash', 3.3, 0.43),
+  logo(tomo, 'TOMO', 1.29, 0.99),
+  logo(floweraura, 'FlowerAura', 2.82, 0.19),
+  logo(cospark, 'CoSpark', 3.87, 0.19, [1, 1], 1.1),
 ]
-// Two rows moving in opposite directions. Each row has its own logos (the
-// first five, then the other four), so as the rows pass each other the
-// same logo never sits above or below itself. Each set repeats to fill its
-// row so neither runs short on wide screens.
-const ROW_ITEMS = 10
-const fill = (set) =>
-  Array.from({ length: ROW_ITEMS }, (_, i) => set[i % set.length])
+const rowTwo = [
+  logo(procterGamble, 'P&G', 1, 0.69, [1, 1]),
+  logo(recce, 'Recce', 1, 0.95),
+  logo(theSeam, 'The Seam', 5.4, 0.43, [1.01, 1.055]),
+  logo(jubilantBiosys, 'Jubilant Biosys', 1.32, 0.29),
+  logo(zeeMedia, 'Zee Media', 2.22, 0.37, [1, 1]),
+  logo(designdeal, 'DesignDeal', 12.5, 0.3),
+  logo(heyFood, 'Hey! Food is Ready', 1, 0.93, [1, 1], 1.2),
+  logo(livingFoodz, 'Living Foodz', 1.74, 0.41, [1, 1], 1.15),
+  logo(jubilantLife, 'Jubilant LifeSciences', 1.36, 0.34),
+  logo(educomp, 'Educomp', 2.74, 0.27),
+  logo(vegfru, 'VegFru', 1.61, 0.3),
+]
+const rowThree = [
+  logo(uflex, 'UFLEX', 3.27, 0.54, [1.066, 1.122]),
+  logo(juvalia, 'Juvalia & You', 3.33, 0.2, [1, 1], 1.1),
+  logo(scoopwhoop, 'ScoopWhoop', 1.2, 0.99),
+  logo(buddyhub, 'BuddyHub', 2.39, 0.2, [1, 1], 1.15),
+  logo(kunaao, 'Kunaao', 6.74, 0.26, [1, 1], 1.12),
+  logo(vmc, 'Vidyamandir Classes (VMC)', 1.44, 0.91, [1, 1]),
+  logo(landmark, 'Landmark Group', 4.55, 0.22, [1, 1], 1.12),
+  logo(hereAndNow, 'Here & Now', 1.9, 0.41),
+  logo(activate, 'Activate Studio', 1, 0.79, [1.087, 1.087]),
+  logo(jubilantPharmova, 'Jubilant Pharmova', 1.27, 0.27),
+]
+
+// Hidden until approved. Move a line into one of the rows to show it.
+// logo(cardekho, 'CarDekho', 3.68, 0.26, [1.15, 1.35]),
+// logo(policybazaar, 'Policybazaar', 3.82, 0.37, [1.07, 1.05]),
+// logo(shopclues, 'ShopClues', 5.56, 0.61),
+// logo(spicejet, 'SpiceJet', 3.68, 0.29),
+// logo(spritz, 'Spritz', 2.74, 0.27),
+// logo(healthkart, 'HealthKart', 4.69, 0.38),
+// logo(playmob, 'Playmob', 1.77, 0.29),
+
+// All rows move at the same steady speed however many logos they hold.
+const PIXELS_PER_SECOND = 38
+const GAP = 56
+const seconds = (set) =>
+  Math.round(
+    set.reduce((sum, item) => sum + item.width + GAP, 0) / PIXELS_PER_SECOND,
+  )
 const logoRows = [
-  { id: 'client-row-one', logos: fill(logos.slice(0, 5)), direction: 'left' },
-  {
-    id: 'client-row-two',
-    logos: fill(logos.slice(5)),
-    direction: 'right',
-  },
+  { id: 'client-row-one', logos: rowOne, direction: 'left' },
+  { id: 'client-row-two', logos: rowTwo, direction: 'right' },
+  { id: 'client-row-three', logos: rowThree, direction: 'left' },
 ]
 ---
 
@@ -81,6 +170,7 @@ const logoRows = [
               row.direction === 'right' && 'client-row-track-reverse',
             ]}
             data-marquee-track
+            style={`animation-duration: ${seconds(row.logos)}s`}
           >
             {[0, 1].map((copyIndex) => (
               <ul
@@ -95,10 +185,10 @@ const logoRows = [
                   >
                     <img
                       src={logo.src.src}
-                      width={Math.round(logo.height * logo.src.width / logo.src.height)}
+                      width={logo.width}
                       height={logo.height}
                       alt={copyIndex === 0 ? logo.alt : ''}
-                      style={`--logo-height: ${logo.height}px; --logo-max: ${logo.maxWidth ?? 190}px`}
+                      style={`--logo-width: ${logo.width}px; --logo-height: ${logo.height}px`}
                       loading="lazy"
                       decoding="async"
                     />
@@ -109,14 +199,6 @@ const logoRows = [
           </div>
         </div>
       ))}
-    </div>
-    <div class="inc-callout inc-callout-info client-row-note reveal">
-      <span class="inc-callout-dot" aria-hidden="true"></span>
-      <p>
-        <strong>Domino’s and Dunkin’</strong> were delivered through Jubilant
-        FoodWorks. We have also worked with{' '}
-        <strong>CarDekho, Policybazaar, ShopClues and S Chand</strong>.
-      </p>
     </div>
   </div>
 </section>
@@ -181,17 +263,16 @@ const logoRows = [
     display: flex;
     flex: 0 0 auto;
     align-items: center;
-    gap: clamp(1rem, 2vw, 2rem);
+    gap: 3.5rem;
     margin: 0;
     padding: 0;
-    padding-right: clamp(1rem, 2vw, 2rem);
+    padding-right: 3.5rem;
     list-style: none;
   }
 
   .client-row-item {
     display: flex;
-    min-height: var(--tap-min);
-    width: clamp(10rem, 13vw, 12rem);
+    min-height: 6rem;
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
@@ -199,8 +280,8 @@ const logoRows = [
 
   .client-row-item img {
     display: block;
-    width: auto;
-    max-width: min(100%, var(--logo-max, 190px));
+    width: var(--logo-width);
+    max-width: none;
     height: var(--logo-height);
     object-fit: contain;
     /* Logos keep their own colours (a deliberate choice over the Company
@@ -208,17 +289,6 @@ const logoRows = [
     filter: none;
     opacity: 1;
     object-position: center;
-  }
-
-  /* Callout under the logos, left-aligned with the header and sized to
-     its text. */
-  .client-row-note {
-    width: fit-content;
-    max-width: 100%;
-    margin: var(--space-5) 0 0;
-  }
-  .client-row-note p {
-    margin: 0;
   }
 
   @keyframes client-logo-scroll {
@@ -245,15 +315,15 @@ const logoRows = [
       gap: 0.5rem;
     }
     .client-row-list {
-      gap: 0.75rem;
-      padding-right: 0.75rem;
+      gap: 2.25rem;
+      padding-right: 2.25rem;
     }
     .client-row-item {
-      width: 8.5rem;
+      min-height: 4rem;
     }
     .client-row-item img {
-      max-width: 100%;
-      max-height: calc(var(--logo-height) * 0.78);
+      width: calc(var(--logo-width) * 0.76);
+      height: calc(var(--logo-height) * 0.76);
     }
   }
 

@@ -1503,7 +1503,10 @@ const stages = [
     min-width: 0;
     flex-direction: column;
     padding: 0.45rem 0.45rem 1.25rem;
+    /* Brand tint, so the cards stand apart from the light section */
+    border: 1px solid rgb(194 76 18 / 22%);
     border-radius: var(--radius-lg);
+    background: var(--orange-soft);
     box-shadow: var(--shadow-1);
     transition:
       transform var(--duration-standard) var(--ease-out),
@@ -1564,7 +1567,7 @@ const stages = [
     flex: none;
     padding: 0.18rem 0.5rem;
     border-radius: 999px;
-    background: #f8eee8;
+    background: var(--surface);
     color: var(--color-orange-text);
     font-size: 0.75rem;
     font-weight: 800;

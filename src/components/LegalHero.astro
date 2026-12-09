@@ -45,7 +45,7 @@ const StatusIcon = doc.statusIcon
   <div class="legal-hero-ambient" aria-hidden="true"></div>
 
   <div class="site-container legal-hero-wrap hero-system__inner">
-    <div class="legal-hero-copy hero-system__copy reveal">
+    <div class="legal-hero-copy hero-system__copy">
       <h1 id={headingId} class="hero-system__title">
         {titleLead} <em class="hero-system__accent">{titleAccent}</em>
       </h1>
@@ -204,7 +204,6 @@ const StatusIcon = doc.statusIcon
     grid-row: 1 / span 3;
     position: relative;
     z-index: 1;
-    animation: legal-rise 700ms var(--ease-out) 150ms both;
   }
 
   .legal-doc {
@@ -350,8 +349,6 @@ const StatusIcon = doc.statusIcon
     background: color-mix(in srgb, var(--color-white) 92%, transparent);
     box-shadow: 0 16px 36px -14px
       color-mix(in srgb, var(--color-navy) 22%, transparent);
-    animation: legal-rise 600ms var(--ease-out) calc(450ms + var(--i) * 140ms)
-      both;
     transition:
       translate 260ms var(--ease-out),
       border-color 260ms ease,
@@ -428,18 +425,6 @@ const StatusIcon = doc.statusIcon
     color: var(--color-body);
     font-size: 0.75rem;
     line-height: 1.45;
-  }
-
-  /* ---------- Motion ---------- */
-  @keyframes legal-rise {
-    from {
-      opacity: 0;
-      transform: translateY(18px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
   }
 
   @keyframes legal-float {

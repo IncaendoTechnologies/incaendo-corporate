@@ -55,9 +55,11 @@ const tone = tones[index % tones.length]
     flex-direction: column;
     min-width: 0;
     padding: 0.75rem;
-    border: 1px solid rgb(15 33 54 / 9%);
+    border: 1px solid rgb(194 76 18 / 22%);
+    border-top: 4px solid var(--orange);
     border-radius: var(--radius-medium);
-    background: linear-gradient(145deg, #fff 0%, #fbf9f6 100%);
+    background: linear-gradient(180deg, #fff 62%, var(--orange-soft) 100%);
+    box-shadow: var(--shadow-1);
     transition:
       transform 240ms var(--ease-out),
       border-color 240ms ease,
@@ -65,8 +67,8 @@ const tone = tones[index % tones.length]
   }
 
   .team-profile:hover {
-    transform: translateY(-3px);
-    border-color: rgb(168 65 33 / 32%);
+    transform: translateY(-6px);
+    border-color: var(--orange);
     box-shadow: var(--shadow-2);
   }
 
@@ -122,9 +124,10 @@ const tone = tones[index % tones.length]
     display: flex;
     min-height: 4.25rem;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 0.65rem;
     padding: 0.85rem 0.35rem 0.35rem;
+    text-align: center;
     min-width: 0;
   }
 
@@ -133,21 +136,43 @@ const tone = tones[index % tones.length]
   }
 
   .team-profile h3 {
-    margin: 0 0 0.3rem;
+    margin: 0 0 0.45rem;
     overflow-wrap: anywhere;
     color: var(--color-navy);
-    font-size: 0.97rem;
-    font-weight: 600;
+    font-size: 1.1rem;
+    font-weight: 700;
     letter-spacing: -0.01em;
     word-spacing: normal;
     line-height: 1.35;
   }
 
   .team-profile p {
+    display: inline-block;
     margin: 0;
-    color: var(--color-muted);
-    font-size: 0.76rem;
+    padding: 3px 12px;
+    border: 1px solid rgb(194 76 18 / 30%);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--orange-text);
+    font-size: 0.8rem;
+    font-weight: 700;
     line-height: 1.45;
+  }
+
+  @media (max-width: 600px) {
+    .team-profile {
+      padding: 0.5rem;
+    }
+    .team-profile-copy {
+      padding-inline: 0;
+    }
+    .team-profile h3 {
+      font-size: 0.95rem;
+    }
+    .team-profile p {
+      padding-inline: 6px;
+      font-size: 0.7rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

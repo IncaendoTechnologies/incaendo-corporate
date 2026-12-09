@@ -1,0 +1,125 @@
+---
+// The client's requirement, how we work through it, and the result expected.
+// Only the connecting lines move.
+import { Check, ClipboardList, Settings, Target } from 'lucide-react'
+import '../../styles/service-visuals.css'
+
+const columns = [
+  {
+    x: 18,
+    title: 'REQUIREMENT',
+    heading: 'Client needs',
+    icon: ClipboardList,
+    items: [
+      ['Orders typed', 'twice'],
+      ['Approvals stuck', 'in email'],
+      ['No single view', 'of stock'],
+    ],
+  },
+  {
+    x: 217,
+    title: 'PROCESS',
+    heading: 'What we do',
+    icon: Settings,
+    items: [
+      ['Map the', 'workflow'],
+      ['Connect ERP,', 'CRM and HR'],
+      ['Roll out', 'role by role'],
+    ],
+  },
+  {
+    x: 416,
+    title: 'EXPECTED RESULT',
+    heading: 'What you get',
+    icon: Target,
+    items: [
+      ['Enter once,', 'use everywhere'],
+      ['Approvals you', 'can track'],
+      ['Live view for', 'managers'],
+    ],
+  },
+]
+const { label } = Astro.props
+---
+
+<svg class="sv" viewBox="0 0 600 400" role="img" aria-label={label}>
+  {columns.map((c, col) => (
+    <g>
+      <text x={c.x + 83} y="34" text-anchor="middle" class="sv-label">
+        {c.title}
+      </text>
+      <rect x={c.x} y="48" width="166" height="334" rx="14" class="sv-card" />
+      <rect
+        x={c.x}
+        y="48"
+        width="166"
+        height="76"
+        rx="14"
+        fill={col === 2 ? '#e3f2e9' : col === 1 ? '#0f2136' : '#fdede3'}
+      />
+      <c.icon
+        x={c.x + 71}
+        y="60"
+        width="24"
+        height="24"
+        color={col === 2 ? '#1d7446' : col === 1 ? '#ff8a3d' : '#c24c12'}
+      />
+      <text
+        x={c.x + 83}
+        y="107"
+        text-anchor="middle"
+        class:list={['sv-h', col === 1 && 'sv-on']}
+        font-size="13"
+      >
+        {c.heading}
+      </text>
+      {c.items.map((lines, i) => (
+        <g>
+          <rect
+            x={c.x + 10}
+            y={138 + i * 80}
+            width="146"
+            height="64"
+            rx="10"
+            class="sv-soft"
+          />
+          {col === 2 && (
+            <g>
+              <circle cx={c.x + 26} cy={170 + i * 80} r="8" fill="#1d7446" />
+              <Check
+                x={c.x + 20}
+                y={164 + i * 80}
+                width="12"
+                height="12"
+                color="#fff"
+                stroke-width="3.5"
+              />
+            </g>
+          )}
+          {lines.map((line, n) => (
+            <text
+              x={c.x + (col === 2 ? 40 : 22)}
+              y={166 + i * 80 + n * 17}
+              font-size="12"
+            >
+              {line}
+            </text>
+          ))}
+        </g>
+      ))}
+    </g>
+  ))}
+
+  {[0, 1, 2].map((i) => (
+    <g>
+      <path class="sv-flow" d={`M176 ${170 + i * 80}h48`} />
+      <path class="sv-flow" d={`M375 ${170 + i * 80}h48`} />
+      <path
+        d={`M222 ${165 + i * 80}l7 5-7 5M421 ${165 + i * 80}l7 5-7 5`}
+        fill="none"
+        stroke="var(--action)"
+        stroke-width="2"
+      />
+    </g>
+  ))}
+</svg>

@@ -1,0 +1,85 @@
+/* Shared by the SVG visuals in components/services (Services page). Motion is
+   continuous and decorative only; nothing waits for it to become visible. */
+.sv {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-body, inherit);
+  font-size: 12px;
+  /* The same warm ground behind all six */
+  background: radial-gradient(circle at 50% 45%, #ffd9bf, #fdf3ec 72%);
+}
+.sv text {
+  fill: var(--ink);
+}
+.sv .sv-h {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+.sv .sv-label {
+  fill: var(--orange-text);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.sv .sv-muted {
+  fill: var(--ink-muted);
+  font-size: 10.5px;
+}
+.sv .sv-on {
+  fill: #fff;
+}
+.sv-card {
+  fill: var(--surface);
+  stroke: var(--line);
+  filter: drop-shadow(0 5px 9px rgb(15 33 54 / 12%));
+}
+.sv-soft {
+  fill: var(--surface-raised);
+}
+.sv-flow {
+  fill: none;
+  stroke: var(--action);
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+  stroke-linecap: round;
+  animation: sv-dash 1.1s linear infinite;
+}
+/* An orange outline that visits each step in turn. --i is the step, 0 to 3. */
+.sv-step {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 2.5;
+  opacity: 0;
+  animation: sv-step 8s linear calc(var(--i) * 2s) infinite;
+}
+.sv-float {
+  animation: sv-float 5s ease-in-out infinite alternate;
+}
+
+@keyframes sv-dash {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+@keyframes sv-step {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  27%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sv-float {
+  to {
+    translate: 0 -7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv * {
+    animation: none !important;
+  }
+}
