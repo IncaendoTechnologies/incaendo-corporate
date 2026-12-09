@@ -30,7 +30,7 @@ function markShown(key) {
 
 const markAllShown = () => Object.values(SHOWN_KEYS).forEach(markShown)
 // The "Book a call" bubble appears after the page has been still this long.
-const TIP_IDLE_MS = 2000
+const TIP_IDLE_MS = 3000
 let tipTimer = 0
 let autoOpenTimer = 0
 // Set by initContactModal; used again when a page returns from the

@@ -287,19 +287,10 @@
   transition: transform var(--duration-standard) var(--ease-out);
 }
 
-.service-card-featured:hover .service-card-explore,
-.service-card-featured:focus-within .service-card-explore {
-  color: var(--color-orange-dark);
-}
-
-.service-card-featured:hover .service-card-explore span:last-child,
-.service-card-featured:focus-within .service-card-explore span:last-child {
-  transform: translateX(3px);
-}
-
 /* Service cards: white card with orange effects, using design system colours
    only (lighter shades are those same colours made transparent). */
 .section-services .service-card-featured.card--role-effect {
+  --card-rest-shadow: none;
   border-color: var(--line);
   background-color: var(--surface);
 }
@@ -341,32 +332,39 @@
   color: var(--orange-text);
 }
 
+/* The cards are static: hovering, touching or focusing one changes nothing
+   (the shared Card lift / orange hover is switched off for this grid). */
 .section-services .service-card-featured.card--role-effect:hover,
 .section-services .service-card-featured.card--role-effect:focus-within {
   background-color: var(--surface);
-  border-color: var(--orange);
-  box-shadow:
-    var(--shadow-2),
-    0 22px 38px -18px color-mix(in srgb, var(--orange) 55%, transparent);
-  transform: translateY(-8px);
+  border-color: var(--line);
+  box-shadow: var(--card-rest-shadow);
+  transform: none;
 }
 
 .section-services .service-card-featured.card--role-effect:hover::before,
 .section-services
   .service-card-featured.card--role-effect:focus-within::before {
-  opacity: 1;
+  opacity: 0.55;
 }
 
 .section-services .service-card-featured.card--role-effect:hover::after,
 .section-services .service-card-featured.card--role-effect:focus-within::after {
-  opacity: 1;
+  opacity: 0.6;
 }
 
 .section-services .service-card-featured.card--role-effect:hover .inc-card-icon,
 .section-services
   .service-card-featured.card--role-effect:focus-within
   .inc-card-icon {
-  transform: rotate(-8deg) scale(1.1);
+  transform: none;
+  background: var(--orange-soft);
+  color: var(--orange-text);
+}
+
+.section-services .service-card-featured.card--role-effect:hover h3,
+.section-services .service-card-featured.card--role-effect:focus-within h3 {
+  color: var(--orange-text);
 }
 
 @media (max-width: 899px) {
