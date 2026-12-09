@@ -496,6 +496,15 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
     }
   }
 
+  @media (max-width: 639px) {
+    .ai-experience {
+      padding-block: var(--space-6) var(--space-5);
+    }
+    .ai-intro-description {
+      font-size: 0.88rem;
+    }
+  }
+
   /* Below 1280px the staggered cards no longer fit beside the copy */
   @media (max-width: 1279px) {
     .ai-experience-intro {
@@ -524,23 +533,48 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
   @media (max-width: 560px) {
     .ai-apps-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.6rem;
+      gap: 0.5rem;
     }
-    /* Two narrow columns: icon above the text so the words have the full
-       card width instead of being cut off beside the icon. */
     .ai-app {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.55rem;
-      padding: 0.8rem;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 0.7rem;
+    }
+    .ai-app-copy span {
+      display: none;
     }
     .ai-app-copy strong {
-      font-size: 0.95rem;
+      font-size: 0.82rem;
       overflow-wrap: anywhere;
     }
+    .ai-app-icon {
+      width: 28px;
+      height: 28px;
+    }
+    .ai-app-icon svg {
+      width: 16px;
+    }
+    .ai-apps-panel {
+      padding: clamp(0.75rem, 1.5vw, 1.25rem);
+    }
     .ai-apps-mark {
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       border-radius: var(--radius-md);
+    }
+    .ai-apps-mark svg {
+      width: 18px;
+    }
+    .ai-apps-head {
+      gap: 0.65rem;
+      margin-bottom: 0.6rem;
+    }
+    .ai-apps-head h3 {
+      font-size: 0.85rem;
+    }
+    .ai-apps-head p {
+      font-size: 0.75rem;
     }
   }
 

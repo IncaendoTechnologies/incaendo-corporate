@@ -309,21 +309,24 @@ const logoRows = [
 
   @media (max-width: 639px) {
     .client-row-inner {
-      padding-block: var(--space-6);
+      padding-block: var(--space-5);
     }
     .client-row-marquees {
       gap: 0.5rem;
+    }
+    .client-row-viewport:nth-child(n + 2) {
+      display: none;
     }
     .client-row-list {
       gap: 2.25rem;
       padding-right: 2.25rem;
     }
     .client-row-item {
-      min-height: 4rem;
+      min-height: 3.5rem;
     }
     .client-row-item img {
-      width: calc(var(--logo-width) * 0.76);
-      height: calc(var(--logo-height) * 0.76);
+      width: calc(var(--logo-width) * 0.7);
+      height: calc(var(--logo-height) * 0.7);
     }
   }
 
