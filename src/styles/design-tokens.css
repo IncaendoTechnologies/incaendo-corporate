@@ -115,12 +115,12 @@
    */
   --content-width: 1320px; /* the site's original frame; wider screens use 1440px */
   --gutter: var(--gutter-mobile);
-  --section-space-sm: var(--space-8);
-  --section-space-md: var(--space-8);
-  --section-space-lg: var(--space-8);
-  --space-section: var(--space-8);
-  --hero-space-top: var(--space-8);
-  --hero-space-bottom: var(--space-8);
+  --section-space-sm: var(--space-7);
+  --section-space-md: var(--space-7);
+  --section-space-lg: var(--space-7);
+  --space-section: var(--space-7);
+  --hero-space-top: var(--space-6);
+  --hero-space-bottom: var(--space-7);
   --hero-gap: var(--space-6);
   --hero-stage-height: clamp(24rem, 34vw, 32rem);
   --hero-visual-max: 41rem;

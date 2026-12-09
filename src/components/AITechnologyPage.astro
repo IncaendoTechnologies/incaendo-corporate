@@ -840,23 +840,38 @@ import Card from './ui/Card.astro'
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
+  @media (max-width: 700px) {
+    .ai-capability-grid {
+      display: flex;
+      gap: var(--space-3);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter, 16px);
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: var(--space-2);
+      scrollbar-width: none;
+    }
+    .ai-capability-grid::-webkit-scrollbar {
+      display: none;
+    }
+    .ai-capability-grid > :global(*) {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+    }
+  }
   @media (max-width: 560px) {
     .ai-tech-page h2 {
       font-size: var(--type-section-size);
       font-weight: var(--type-section-weight);
     }
     .section {
-      padding-block: var(--section-space-md);
+      padding-block: 3rem;
     }
     .ai-section-heading {
-      margin-bottom: 1.7rem;
+      margin-bottom: 1.25rem;
     }
     .ai-section-heading > p {
       font-size: var(--type-intro-size);
-    }
-    .ai-capability-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.7rem;
     }
     .ai-capabilities-cta {
       margin-top: 1.6rem;

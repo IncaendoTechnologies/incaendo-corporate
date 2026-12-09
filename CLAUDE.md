@@ -1,0 +1,5 @@
+- Run `nvm use` in this directory to select the project runtime before other commands.
+- Put HubSpot portal, form, region and field settings in `src/scripts/hubspot-form.js`.
+- List duplicate and non-indexable routes in `src/data/seo.js`.
+- Replace content notices only with verified, approved information before launch.
+- Check `Incaendo/tokens.json` as the source of `Incaendo/tokens.css`.

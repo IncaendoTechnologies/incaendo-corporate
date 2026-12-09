@@ -62,7 +62,12 @@
  * class and main prefix let this win over the components' own spacing.
  */
 :root {
-  --section-header-gap: var(--space-6);
+  --section-header-gap: var(--space-5);
+}
+@media (min-width: 768px) {
+  :root {
+    --section-header-gap: var(--space-6);
+  }
 }
 @media (min-width: 1024px) {
   :root {
