@@ -5,6 +5,7 @@ import SiteFooter from '../components/SiteFooter.astro'
 import CtaBand from '../components/CtaBand.astro'
 import ContactModal from '../components/ContactModal.astro'
 import HubSpotTracking from '../components/HubSpotTracking.astro'
+import Analytics from '../components/Analytics.astro'
 import SEO from '../components/SEO.astro'
 import { Image } from 'astro:assets'
 import introLogo from '../assets/incaendo-mark.png'
@@ -62,6 +63,7 @@ const {
       onload="this.media='all'"
     />
     <HubSpotTracking />
+    <Analytics />
   </head>
   <body>
     <div class="site-intro" data-site-intro aria-hidden="true" inert>
