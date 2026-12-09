@@ -288,6 +288,8 @@ export const projects = [
       'We engineered a dealer management platform for vehicle subscriptions: inventory, pricing, delivery and payments.',
     impact:
       'Customers, logistics and payments connected in one subscription platform.',
+    technologies: ['PHP', 'Next.js'],
+    platforms: 'Web',
   },
   {
     name: 'Admott',
