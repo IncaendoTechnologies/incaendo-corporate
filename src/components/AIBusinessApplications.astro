@@ -10,7 +10,7 @@ import employeeImage from '../assets/ai-applications/it-helpdesk.svg'
 const applications = [
   {
     title: 'Customers get answers sooner',
-    shortTitle: 'Faster customer answers',
+    shortTitle: 'Customers get answers sooner',
     scenario:
       'Answers common questions from your approved help content, sorts and summarises incoming tickets, and drafts replies for your support team to check before sending.',
     value:
@@ -26,7 +26,7 @@ const applications = [
   },
   {
     title: 'Invoices without all the typing',
-    shortTitle: 'Invoices without typing',
+    shortTitle: 'Invoices without all the typing',
     scenario:
       'Reads invoices, receipts, and purchase documents, extracts the key fields, and matches them against purchase orders before anything is entered into your accounting system.',
     value:
@@ -42,7 +42,7 @@ const applications = [
   },
   {
     title: 'Requests reach the right person',
-    shortTitle: 'Right person, first time',
+    shortTitle: 'Requests reach the right person',
     scenario:
       'Takes incoming requests such as approvals, onboarding steps, or orders, routes them to the right team, and updates connected systems as each step is completed.',
     value:
@@ -58,7 +58,7 @@ const applications = [
   },
   {
     title: 'Ask about your business in plain words',
-    shortTitle: 'Ask in plain words',
+    shortTitle: 'Ask business in plain words',
     scenario:
       'Lets managers ask plain-language questions of prepared business data and compiles recurring summaries, such as weekly sales or operations reports.',
     value:
@@ -74,7 +74,7 @@ const applications = [
   },
   {
     title: 'Find the right answer, with proof',
-    shortTitle: 'Answers, with proof',
+    shortTitle: 'Find the right answer, with proof',
     scenario:
       'Searches your policies, manuals, contracts, and internal documents, then answers employee questions with links to the source passages.',
     value:
@@ -736,8 +736,8 @@ const applications = [
     .application-copy h3 {
       order: 3;
       margin: 0 0.3rem;
-      /* Phones use a short title that fits on one line, so every card is the
-         same height. */
+      /* Room for two lines on every card, so all cards are the same height. */
+      min-height: 52px;
       font-size: 1.05rem;
       line-height: 26px;
     }
