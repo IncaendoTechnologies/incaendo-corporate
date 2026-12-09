@@ -727,6 +727,9 @@ const applications = [
     .application-copy h3 {
       order: 3;
       margin: 0 0.3rem;
+      /* Room for two lines on every card, so a longer title does not make
+         its card taller than the rest. */
+      min-height: 52px;
       font-size: 1.1rem;
       line-height: 26px;
     }
