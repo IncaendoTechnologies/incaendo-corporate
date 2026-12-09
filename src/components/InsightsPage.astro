@@ -1,8 +1,6 @@
 ---
 import InsightCard from './InsightCard.astro'
 import InsightsHeroLatest from './InsightsHeroLatest.astro'
-import HeroHighlights from './HeroHighlights.astro'
-import { BookOpen, Code2, Compass } from 'lucide-react'
 import FilterBar from './FilterBar.astro'
 import Pagination from './Pagination.astro'
 import {
@@ -55,26 +53,6 @@ const filterItems = [
             </span>
           </a>
         </div>
-        <HeroHighlights
-          label="What you will find here"
-          items={[
-            {
-              icon: BookOpen,
-              title: 'Case studies',
-              text: 'How we delivered real client projects.',
-            },
-            {
-              icon: Code2,
-              title: 'Software and web development',
-              text: 'Practical guides from the teams who build.',
-            },
-            {
-              icon: Compass,
-              title: 'Industry perspectives',
-              text: 'Choosing the right partner and approach.',
-            },
-          ]}
-        />
       </div>
       <InsightsHeroLatest />
     </div>
