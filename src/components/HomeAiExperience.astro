@@ -526,6 +526,17 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.6rem;
     }
+    /* Two narrow columns: icon above the text so the words have the full
+       card width instead of being cut off beside the icon. */
+    .ai-app {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
+      padding: 0.8rem;
+    }
+    .ai-app-copy strong {
+      font-size: 0.95rem;
+      overflow-wrap: anywhere;
+    }
     .ai-apps-mark {
       width: 36px;
       height: 36px;

@@ -78,9 +78,6 @@
     --hero-system-pad-bottom: 2rem;
     --hero-system-gap: 1.25rem;
   }
-  .hero-section.hero-system .hero-visual {
-    max-height: 320px;
-  }
 }
 @media (max-width: 560px) {
   .hero-actions .button {

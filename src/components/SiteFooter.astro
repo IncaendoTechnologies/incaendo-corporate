@@ -449,15 +449,17 @@ const mapUrl =
       margin-bottom: 0;
       padding-bottom: 0.75rem;
     }
-    .footer-accordion > summary::after {
+    /* The heading's ::after is its orange rule, so the plus or minus sits in
+       ::before, ordered to the right. The rule shows only while open. */
+    .footer-accordion > summary::before {
+      order: 2;
       content: '+';
       font-size: 1.25rem;
       font-weight: 300;
       color: var(--on-navy);
       opacity: 0.6;
-      transition: transform 200ms ease;
     }
-    .footer-accordion[open] > summary::after {
+    .footer-accordion[open] > summary::before {
       content: '−';
     }
     .footer-accordion > summary ~ ul {
@@ -467,7 +469,7 @@ const mapUrl =
       padding-bottom: 0;
       margin-bottom: 0;
     }
-    .footer-accordion:not([open]) > summary .inc-footer-heading::after {
+    .footer-accordion:not([open]) > summary::after {
       display: none;
     }
     .inc-footer-grid.site-footer-grid {
