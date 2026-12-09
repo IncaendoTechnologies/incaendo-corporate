@@ -10,6 +10,7 @@ import employeeImage from '../assets/ai-applications/it-helpdesk.svg'
 const applications = [
   {
     title: 'Customers get answers sooner',
+    shortTitle: 'Faster customer answers',
     scenario:
       'Answers common questions from your approved help content, sorts and summarises incoming tickets, and drafts replies for your support team to check before sending.',
     value:
@@ -25,6 +26,7 @@ const applications = [
   },
   {
     title: 'Invoices without all the typing',
+    shortTitle: 'Invoices without typing',
     scenario:
       'Reads invoices, receipts, and purchase documents, extracts the key fields, and matches them against purchase orders before anything is entered into your accounting system.',
     value:
@@ -40,6 +42,7 @@ const applications = [
   },
   {
     title: 'Requests reach the right person',
+    shortTitle: 'Right person, first time',
     scenario:
       'Takes incoming requests such as approvals, onboarding steps, or orders, routes them to the right team, and updates connected systems as each step is completed.',
     value:
@@ -55,6 +58,7 @@ const applications = [
   },
   {
     title: 'Ask about your business in plain words',
+    shortTitle: 'Ask in plain words',
     scenario:
       'Lets managers ask plain-language questions of prepared business data and compiles recurring summaries, such as weekly sales or operations reports.',
     value:
@@ -70,6 +74,7 @@ const applications = [
   },
   {
     title: 'Find the right answer, with proof',
+    shortTitle: 'Answers, with proof',
     scenario:
       'Searches your policies, manuals, contracts, and internal documents, then answers employee questions with links to the source passages.',
     value:
@@ -85,6 +90,7 @@ const applications = [
   },
   {
     title: 'Everyday help without the waiting',
+    shortTitle: 'Everyday help, no waiting',
     scenario:
       'Handles common employee requests such as password resets, access requests, software how-tos, and HR policy questions, and opens a ticket when a person needs to step in.',
     value:
@@ -159,7 +165,10 @@ const applications = [
                     <span>0{index + 1}</span>
                     {item.category}
                   </p>
-                  <h3 id={`application-title-${index + 1}`}>{item.title}</h3>
+                  <h3 id={`application-title-${index + 1}`}>
+                    <span class="title-full">{item.title}</span>
+                    <span class="title-short">{item.shortTitle}</span>
+                  </h3>
                   <p class="application-description application-description-main">
                     {item.scenario}
                   </p>
@@ -727,14 +736,20 @@ const applications = [
     .application-copy h3 {
       order: 3;
       margin: 0 0.3rem;
-      /* Room for two lines on every card, so a longer title does not make
-         its card taller than the rest. */
-      min-height: 52px;
-      font-size: 1.1rem;
+      /* Phones use a short title that fits on one line, so every card is the
+         same height. */
+      font-size: 1.05rem;
       line-height: 26px;
     }
     .application-description-main {
       display: none;
+    }
+    .title-full {
+      display: none;
+    }
+    /* The toggle's own tap area already adds space under the title. */
+    .application-copy > :global(.more-mobile) :global(.more-mobile-toggle) {
+      margin-top: -0.6rem;
     }
     .application-copy > :global(.more-mobile) {
       order: 4;
@@ -790,7 +805,15 @@ const applications = [
   }
   /* Wider screens already show the whole text, so the fold's copy of the
      description is not needed. */
+  @media (max-width: 340px) {
+    .application-copy h3 {
+      font-size: 0.95rem;
+    }
+  }
   @media (min-width: 701px) {
+    .title-short {
+      display: none;
+    }
     .application-description-fold {
       display: none;
     }
