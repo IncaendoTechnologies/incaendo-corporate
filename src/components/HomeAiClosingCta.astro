@@ -113,26 +113,7 @@
     opacity: 1;
     transform: none;
   }
-  /* Only the entry is animated; hiding is instant so a block never fades
-     out first (e.g. when the page reloads scrolled to this section). */
-  [data-ai-experience][data-motion-ready] .ai-reveal.is-visible {
-    transition:
-      opacity 950ms var(--ease-out),
-      transform 950ms var(--ease-out);
-  }
-  [data-ai-experience][data-motion-ready] .ai-reveal:not(.is-visible) {
-    opacity: 0;
-    transform: translateY(26px);
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    [data-ai-experience][data-motion-ready] .ai-reveal,
-    [data-ai-experience][data-motion-ready] .ai-reveal:not(.is-visible),
-    [data-ai-experience][data-motion-ready] .ai-reveal.is-visible {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
   }
 
   @media (max-width: 767px) {

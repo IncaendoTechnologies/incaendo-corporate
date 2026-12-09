@@ -6,7 +6,6 @@ import CtaBand from '../components/CtaBand.astro'
 import ContactModal from '../components/ContactModal.astro'
 import HubSpotTracking from '../components/HubSpotTracking.astro'
 import SEO from '../components/SEO.astro'
-import EntranceMotionBoot from '../components/EntranceMotionBoot.astro'
 import { Image } from 'astro:assets'
 import introLogo from '../assets/incaendo-mark.png'
 
@@ -30,7 +29,6 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f7f4" />
-    <EntranceMotionBoot />
     <script is:inline>
       try {
         const introSeen = sessionStorage.getItem('incaendo-brand-intro-seen')
@@ -55,10 +53,10 @@ const {
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
@@ -115,7 +113,6 @@ const {
     <SiteFooter />
     <ContactModal />
     <script>
-      import '../scripts/motion.js'
       import '../scripts/ai-showcase.js'
       import '../scripts/site-intro.js'
       import '../scripts/marquee-drag.js'

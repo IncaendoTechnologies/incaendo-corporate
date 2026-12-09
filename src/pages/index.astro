@@ -6,7 +6,8 @@ import ServiceGrid from '../components/ServiceGrid.astro'
 import FAQList from '../components/FAQList.astro'
 import AICapabilityShowcase from '../components/AICapabilityShowcase.astro'
 import ClientLogoRow from '../components/ClientLogoRow.astro'
-import ReviewMarquee from '../components/ReviewMarquee.astro'
+// Hidden for now; restore this import and <ReviewMarquee /> below together.
+// import ReviewMarquee from '../components/ReviewMarquee.astro'
 import IndustriesPower from '../components/IndustriesPower.astro'
 import SaaSProducts from '../components/SaaSProducts.astro'
 import HomeInsights from '../components/HomeInsights.astro'
@@ -32,7 +33,7 @@ import CtaBand from '../components/CtaBand.astro'
       aria-labelledby="home-hero-title"
     >
       <div class="site-container hero-layout hero-system__inner">
-        <div class="hero-copy hero-system__copy reveal">
+        <div class="hero-copy hero-system__copy">
           <h1 class="hero-system__title" id="home-hero-title">
             <span class="hero-headline-line">
               Engineering{' '}
@@ -116,7 +117,8 @@ import CtaBand from '../components/CtaBand.astro'
 
     <HomeAiClosingCta />
 
-    <ReviewMarquee />
+    {/* Hidden for now: "The people we work with" */}
+    {/* <ReviewMarquee /> */}
 
     <section class="awards-section" aria-labelledby="awards-heading">
       <div class="site-container awards-content">

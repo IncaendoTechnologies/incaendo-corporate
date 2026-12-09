@@ -171,10 +171,6 @@ const homeArticles = publishedBlogArticles.slice(0, 3)
     transition: transform 500ms var(--ease-out);
   }
 
-  .home-insights-grid :global(.insight-card:hover .insight-photo) {
-    transform: scale(1.035);
-  }
-
   @media (max-width: 900px) {
     .home-insights-intro {
       grid-template-columns: minmax(0, 1.1fr) minmax(220px, 0.7fr);
@@ -245,10 +241,5 @@ const homeArticles = publishedBlogArticles.slice(0, 3)
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .home-insights-grid :global(.insight-photo),
-    .home-insights-grid :global(.insight-card:hover .insight-photo) {
-      transition: none;
-      transform: none;
-    }
-  }
+    .home-insights-grid :global(.insight-photo),  }
 </style>

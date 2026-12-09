@@ -478,15 +478,29 @@ html[data-brand-intro='playing'] .site-intro {
   overflow: hidden;
 }
 
-/* Standalone links keep a 24px minimum tap height (WCAG 2.2 target size) */
-.insight-read-link,
-.article-back-link,
-.contact-hero-email,
-.solution-cta-link,
-.home-project-link,
-.contact-direct-address a,
-.contact-grid-item a {
+/* Standalone links keep a 24px minimum tap height (WCAG 2.2 target size).
+   :where() adds no weight, so the 44px touch rule above still wins. */
+:where(
+  .insight-read-link,
+  .article-back-link,
+  .contact-hero-email,
+  .solution-cta-link,
+  .home-project-link,
+  .contact-direct-address a,
+  .contact-grid-item a
+) {
   display: inline-flex;
   min-height: 24px;
   align-items: center;
+}
+
+@media (pointer: coarse) {
+  .inc-footer-link {
+    min-width: var(--tap-min);
+  }
+  .inc-footer-brand > a {
+    display: inline-flex;
+    min-height: var(--tap-min);
+    align-items: center;
+  }
 }

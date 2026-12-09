@@ -43,9 +43,6 @@
 .service-card:first-child {
   border-left: 1px solid var(--color-line);
 }
-.service-card:hover {
-  background: #f2eee9;
-}
 .service-card-top {
   display: flex;
   align-items: center;

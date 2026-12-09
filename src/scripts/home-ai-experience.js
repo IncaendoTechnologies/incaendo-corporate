@@ -47,38 +47,9 @@ function setupAiExperience(root) {
   )
   observer.observe(root)
 
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return
-        entry.target.classList.add('is-visible')
-        revealObserver.unobserve(entry.target)
-      })
-    },
-    { threshold: 0.08 },
-  )
-  const revealsInView = []
-  root.querySelectorAll('.ai-reveal').forEach((element) => {
-    const rect = element.getBoundingClientRect()
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      revealsInView.push(element)
-    } else {
-      revealObserver.observe(element)
-    }
-  })
-  // Two frames so on-screen blocks render hidden once before their entry.
-  root.dataset.motionReady = 'true'
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      revealsInView.forEach((element) => element.classList.add('is-visible'))
-    })
-  })
-
   const dispose = () => {
     observer.disconnect()
-    revealObserver.disconnect()
     delete root.dataset.aiReady
-    delete root.dataset.motionReady
     delete root.dataset.aiPaused
     mounted.delete(dispose)
   }

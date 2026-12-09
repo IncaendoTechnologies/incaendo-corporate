@@ -22,6 +22,13 @@
 .contact-hero-copy h1 span {
   color: var(--color-orange-text);
 }
+/* On phones the heading is three lines in the web font but two in the
+   fallback shown while it loads; hold three so nothing below it jumps. */
+@media (max-width: 413px) {
+  .contact-hero-copy h1 {
+    min-height: 3lh;
+  }
+}
 .contact-hero-email {
   display: inline-flex;
   align-items: center;
@@ -118,12 +125,18 @@
 }
 .contact-form-card .form-field-error {
   display: block;
-  color: var(--color-orange-text);
-  font-size: 0.84rem;
+  color: var(--danger);
+  font-size: 0.875rem;
+  font-weight: 700;
   line-height: 1.4;
 }
-.contact-form-card .form-field [aria-invalid='true'] {
-  border-color: var(--color-orange-dark);
+.contact-form-card .form-field [aria-invalid='true'],
+.contact-form-card .form-field [aria-invalid='true']:focus {
+  border-color: var(--danger);
+}
+.contact-form-card .contact-privacy-consent input[aria-invalid='true'] {
+  outline: 2px solid var(--danger);
+  outline-offset: 1px;
 }
 .contact-form-card .form-field input,
 .contact-form-card .form-field select,
@@ -256,7 +269,7 @@
 .contact-form-card
   .phone-input:has(input[type='tel'][aria-invalid='true'])
   .phone-country-button {
-  border-color: var(--color-orange-dark);
+  border-color: var(--danger);
 }
 .contact-form-card .phone-country-menu {
   position: absolute;
@@ -484,16 +497,23 @@
 }
 .contact-detail-symbol {
   display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgb(232 160 128 / 32%);
   border-radius: 50%;
-  color: #ff9a62;
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 600;
+  background: var(--orange);
+  color: #fff;
+}
+/* Email, phone and office share one icon style, as on the hero cards. */
+.contact-detail-symbol svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
 }
 .contact-direct-email > span:nth-child(2) {
   display: grid;
@@ -523,9 +543,6 @@
   align-items: flex-start;
   gap: 0.9rem;
   padding-block: 1.1rem 1.5rem;
-}
-.contact-pin-symbol {
-  font-size: 1.15rem;
 }
 .contact-direct-address address {
   margin: 0.35rem 0 0.7rem;
@@ -814,6 +831,11 @@
   margin-bottom: 0.75rem;
 }
 
+/* Contact page: "Direct engineering partnership" in white. */
+.contact-value-section .value-panel-message .eyebrow {
+  color: var(--on-navy);
+}
+
 .value-panel-message h2 {
   margin-bottom: 0.85rem;
   color: var(--on-navy);
@@ -849,16 +871,15 @@
     gap var(--duration-fast) ease;
 }
 
+/* The link and its arrow stay white on navy. */
 .value-panel-message .text-link:hover {
-  color: var(--orange);
+  color: var(--on-navy);
   gap: 0.6rem;
-}
-.value-panel:hover .value-panel-message .text-link,
-.value-panel:focus-within .value-panel-message .text-link {
-  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .value-panel-message .text-link .link-arrow {
-  color: var(--orange);
+  color: var(--on-navy);
 }
 
 .value-panel-points {
