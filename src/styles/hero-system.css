@@ -295,6 +295,11 @@
   .hero-system.services-hero:not(.hero-section) {
     --hero-system-visual-max: 37rem;
   }
+
+  .hero-system.projects-hero:not(.hero-section) {
+    --hero-system-visual-max: 38rem;
+    --hero-system-pad-bottom: 4rem;
+  }
 }
 
 @media (max-width: 900px) {
