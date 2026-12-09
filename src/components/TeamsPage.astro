@@ -17,14 +17,15 @@ const circleNames = [...inCircles, 'Amit Kumar Yadav', 'Sheetal Tanwar']
 const circleFaces = circleNames.flatMap((name) =>
   teamMembers.filter((member) => member.name === name),
 )
-// The fourth clear face is Amit; Arunesh appears only here, as a blurred circle.
+// Arunesh appears only in the circles, as the fourth clear face.
 const circles = [
-  ...circleFaces,
+  ...circleFaces.slice(0, inCircles.length),
   {
     name: 'Arunesh',
     image: '/team/photos/arunesh.webp',
     objectPosition: '50% 30%',
   },
+  ...circleFaces.slice(inCircles.length),
 ]
 const leadershipRows = [
   {
