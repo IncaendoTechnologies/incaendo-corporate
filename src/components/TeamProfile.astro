@@ -32,8 +32,8 @@ const tone = tones[index % tones.length]
         src={member.image}
         alt={member.name}
         loading="lazy"
-        width="800"
-        height="1000"
+        width="720"
+        height="900"
       />
     ) : member.avatar ? (
       <img src={member.avatar} alt="" loading="lazy" width="400" height="500" />
@@ -116,7 +116,7 @@ const tone = tones[index % tones.length]
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center center;
   }
 

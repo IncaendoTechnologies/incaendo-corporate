@@ -12,16 +12,21 @@ const pick = (designations) =>
   )
 // Not given a card: they appear in the circles above the note at the end,
 // followed by blurred ones that stand for the rest of the team.
-const inCircles = ['Bhasker Verma', 'Balram Nikam']
-const circleNames = [
-  ...inCircles,
-  'Yogesh',
-  'Amit Kumar Yadav',
-  'Sheetal Tanwar',
-]
-const circles = circleNames.flatMap((name) =>
+const inCircles = ['Yogesh', 'Bhasker Verma', 'Balram Nikam']
+const circleNames = [...inCircles, 'Amit Kumar Yadav', 'Sheetal Tanwar']
+const circleFaces = circleNames.flatMap((name) =>
   teamMembers.filter((member) => member.name === name),
 )
+// Arunesh appears only in the circles, as the fourth clear face.
+const circles = [
+  ...circleFaces.slice(0, inCircles.length),
+  {
+    name: 'Arunesh',
+    image: '/team/photos/arunesh.webp',
+    objectPosition: '50% 30%',
+  },
+  ...circleFaces.slice(inCircles.length),
+]
 const leadershipRows = [
   {
     title: 'Founders & Director',
@@ -339,8 +344,8 @@ const leadershipRows = [
   }
 
   /* Design system callout, centred under the team cards */
-  /* Overlapping faces: the first clear, the second a little faded, the rest
-     blurred, to suggest there are more of the team */
+  /* Overlapping faces: the first four clear, the rest blurred, to suggest
+     there are more of the team */
   .team-circles {
     display: flex;
     justify-content: center;
@@ -368,9 +373,6 @@ const leadershipRows = [
   .team-circles span:nth-child(2) {
     z-index: 4;
   }
-  .team-circles span:nth-child(2) img {
-    opacity: 0.65;
-  }
   .team-circles span:nth-child(3) {
     z-index: 3;
   }
@@ -380,17 +382,16 @@ const leadershipRows = [
   .team-circles span:nth-child(5) {
     z-index: 1;
   }
+  .team-circles span:nth-child(6) {
+    z-index: 0;
+  }
   /* Scaled up so the blur does not leave a pale rim */
-  .team-circles span:nth-child(n + 3) img {
-    filter: blur(5px);
-    opacity: 0.7;
+  .team-circles span:nth-child(n + 5) img {
+    filter: blur(6px);
+    opacity: 0.6;
     transform: scale(1.2);
   }
-  .team-circles span:nth-child(4) img {
-    filter: blur(7px);
-    opacity: 0.55;
-  }
-  .team-circles span:nth-child(5) img {
+  .team-circles span:nth-child(6) img {
     filter: blur(9px);
     opacity: 0.4;
   }
