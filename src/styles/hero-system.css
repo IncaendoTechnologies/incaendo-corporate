@@ -283,8 +283,17 @@
     --hero-system-visual-max: 46rem;
   }
 
-  .hero-system.projects-hero:not(.hero-section) {
+  /* Projects, Services and Contact get the same breathing room under the
+     content as AI, Teams and Insights; the Services visual is a little
+     larger. */
+  .hero-system:is(.projects-hero, .services-hero, .contact-hero):not(
+      .hero-section
+    ) {
     --hero-system-pad-bottom: 3.5rem;
+  }
+
+  .hero-system.services-hero:not(.hero-section) {
+    --hero-system-visual-max: 37rem;
   }
 }
 
@@ -295,7 +304,9 @@
     --hero-system-pad-bottom: 2rem;
   }
 
-  .hero-system.projects-hero:not(.hero-section) {
+  .hero-system:is(.projects-hero, .services-hero, .contact-hero):not(
+      .hero-section
+    ) {
     --hero-system-pad-bottom: 3rem;
   }
 
