@@ -59,6 +59,11 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
           simplify operations, improve customer experiences, and unlock new
           opportunities for growth.
         </p>
+        <ul class="ai-intro-points ai-reveal" style="--ai-d: 75ms">
+          <li>Start with one workflow, then extend what works</li>
+          <li>Your people keep the final say on every decision</li>
+          <li>Built to fit the tools your teams already use</li>
+        </ul>
         <div class="ai-apps-head ai-reveal" style="--ai-d: 100ms">
           <span class="ai-apps-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
@@ -171,6 +176,35 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
     color: var(--color-body);
     font-size: var(--type-intro-size);
     line-height: var(--type-intro-line-height);
+  }
+
+  /* Short supporting points: wide screens only (phones keep the section short) */
+  .ai-intro-points {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ai-intro-points li {
+    position: relative;
+    padding-left: 1.6rem;
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .ai-intro-points li + li {
+    margin-top: 0.55rem;
+  }
+  .ai-intro-points li::before {
+    position: absolute;
+    top: 0.5em;
+    left: 0;
+    width: 0.9rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-orange);
+    content: '';
   }
 
   /* Global .text-link, at the Home link size (see .home-page .text-link) */
@@ -511,8 +545,17 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
       grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
       gap: clamp(2rem, 3.5vw, 3.5rem);
     }
+    /* Copy runs the full height of the cards panel: the label lines up with
+       its top edge and the link with its bottom edge. */
+    .ai-experience-intro {
+      align-items: stretch;
+    }
     .ai-intro-copy {
+      align-content: space-between;
       gap: 1rem;
+    }
+    .ai-intro-points {
+      display: block;
     }
     .ai-experience h2 {
       font-size: clamp(1.75rem, 1.1rem + 1.4vw, 2.25rem);
