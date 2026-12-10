@@ -92,18 +92,6 @@ const total = String(aiAgents.length).padStart(2, '0')
                         ))}
                       </ul>
                     </div>
-                    {agent.related && (
-                      <p class="ai-agent-related">
-                        <span>RELATED PROJECT</span>
-                        <a href="/projects">
-                          {agent.related.project}{' '}
-                          <span class="link-arrow" aria-hidden="true">
-                            →
-                          </span>
-                        </a>
-                        <small>{agent.related.note}</small>
-                      </p>
-                    )}
                   </MoreOnMobile>
                 </div>
               </article>
@@ -284,8 +272,7 @@ const total = String(aiAgents.length).padStart(2, '0')
     border-left: 2px solid var(--color-orange);
     background: var(--surface-raised);
   }
-  .ai-agent-outcomes h4,
-  .ai-agent-related > span {
+  .ai-agent-outcomes h4 {
     display: block;
     margin: 0;
     color: var(--color-orange-text);
@@ -317,34 +304,6 @@ const total = String(aiAgents.length).padStart(2, '0')
     border-radius: 50%;
     background: var(--color-orange);
     content: '';
-  }
-  .ai-agent-related {
-    display: grid;
-    gap: 0.2rem;
-    margin: 0.9rem 0 0;
-    padding-top: 0.8rem;
-    border-top: 1px solid var(--color-line);
-  }
-  .ai-agent-related a {
-    justify-self: start;
-    color: var(--color-ink);
-    font-size: 0.875rem;
-    line-height: 20px;
-    font-weight: 600;
-    text-decoration-color: rgb(194 76 18 / 45%);
-    text-underline-offset: 3px;
-  }
-  .ai-agent-related a:hover {
-    color: var(--color-orange-dark);
-  }
-  .ai-agent-related a:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 3px;
-  }
-  .ai-agent-related small {
-    color: var(--color-muted);
-    font-size: 0.875rem;
-    line-height: 20px;
   }
 
   /* Wider screens: a large image beside the text */
