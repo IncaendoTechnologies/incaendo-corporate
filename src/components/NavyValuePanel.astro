@@ -13,6 +13,7 @@ interface Props {
   href: string
   actionLabel: string
   openContactModal?: boolean
+  showArrow?: boolean
   points: Point[]
 }
 
@@ -24,6 +25,7 @@ const {
   href,
   actionLabel,
   openContactModal = false,
+  showArrow = true,
   points = [],
 } = Astro.props
 ---
@@ -51,9 +53,11 @@ const {
       data-open-contact-modal={openContactModal ? '' : undefined}
     >
       {actionLabel}
-      <span class="link-arrow" aria-hidden="true">
-        ↗
-      </span>
+      {showArrow && (
+        <span class="link-arrow" aria-hidden="true">
+          ↗
+        </span>
+      )}
     </a>
   </div>
 

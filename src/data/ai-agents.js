@@ -17,9 +17,8 @@ export const agentWorkflowClaim = {
 }
 
 // Representative agent concepts: illustrative capabilities that can be
-// integrated into relevant products, not named deployments. `related` links
-// a concept to a documented project only where the project material supports
-// it (see src/data/projects.js).
+// integrated into relevant products, not named deployments. No project is
+// named in this section.
 export const aiAgents = [
   {
     id: 'customer-support',
@@ -147,10 +146,6 @@ export const aiAgents = [
     capability: 'Personalisation',
     description:
       'Uses stated preferences and available application data to suggest useful next actions or content, and explains why each was suggested.',
-    related: {
-      project: 'TOMO',
-      note: 'TOMO is a conversational iOS app we built in London that helps people build healthy daily habits, with personalised suggestions and progress tracking.',
-    },
     outcomes: [
       'Users get a useful next step',
       'Suggestions follow their stated preferences',
@@ -166,10 +161,6 @@ export const aiAgents = [
     capability: 'Product experience',
     description:
       'Powers natural-language interactions inside web and mobile applications, helping people find features and complete tasks.',
-    related: {
-      project: 'Spritz',
-      note: 'Spritz is a platform we built in London that lets people and businesses set up and work with AI agents for specific tasks.',
-    },
     outcomes: [
       'Users ask in their own words',
       'Features are easier to find',

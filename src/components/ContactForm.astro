@@ -293,9 +293,6 @@ const defaultCountry =
         hidden
       ></span>
       <span data-submit-label>Send project inquiry</span>
-      <span aria-hidden="true" data-submit-arrow>
-        ↗
-      </span>
     </button>
     <p>
       {endpoint ? (
@@ -332,7 +329,6 @@ const defaultCountry =
 
       const submitLabel = form.querySelector('[data-submit-label]')
       const submitSpinner = form.querySelector('[data-submit-spinner]')
-      const submitArrow = form.querySelector('[data-submit-arrow]')
       const originalButtonText =
         submitLabel?.textContent ?? 'Send project inquiry'
 
@@ -367,7 +363,6 @@ const defaultCountry =
         }
         if (submitSpinner instanceof HTMLElement)
           submitSpinner.hidden = !sending
-        if (submitArrow instanceof HTMLElement) submitArrow.hidden = sending
       }
 
       const setFieldError = (name, message = '') => {
@@ -865,8 +860,7 @@ const defaultCountry =
 
 <style>
   .form-field-error[hidden],
-  .form-submit-spinner[hidden],
-  [data-submit-arrow][hidden] {
+  .form-submit-spinner[hidden] {
     display: none !important;
   }
 

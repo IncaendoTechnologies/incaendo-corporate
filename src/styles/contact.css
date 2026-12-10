@@ -381,7 +381,7 @@
   justify-content: space-between;
   gap: 1rem 1.5rem;
   flex-wrap: wrap;
-  margin: 0;
+  margin: 2rem 0 0;
 }
 .contact-form-card .form-submit-row .button {
   min-height: 52px;
@@ -390,7 +390,7 @@
 }
 .contact-form-card .form-submit-row p {
   max-width: 340px;
-  color: var(--color-muted);
+  color: var(--danger);
   font-size: 0.88rem;
   line-height: 1.5;
 }
@@ -652,7 +652,7 @@
   }
   .contact-form-card .form-submit-row .button {
     width: 100%;
-    justify-content: space-between;
+    justify-content: center;
   }
   .contact-direct-panel {
     grid-template-columns: minmax(0, 1fr);
@@ -723,9 +723,11 @@
   font-size: 0.75rem;
   font-weight: 600;
 }
-.form-field label span,
-.form-submit-row p span {
+.form-field label span {
   color: var(--color-orange-text);
+}
+.form-submit-row p span {
+  color: var(--danger);
 }
 .form-field input,
 .form-field select,

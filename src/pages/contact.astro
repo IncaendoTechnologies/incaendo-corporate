@@ -36,8 +36,11 @@ import NavyValuePanel from '../components/NavyValuePanel.astro'
             <a class="button button-primary" href="#project-inquiry">
               Tell us about your project <span aria-hidden="true">↘</span>
             </a>
-            <a class="contact-hero-email" href="mailto:info@incaendo.com">
-              Or email us directly <span aria-hidden="true">↗</span>
+            <a
+              class="button button-outline button-liquid"
+              href="mailto:info@incaendo.com"
+            >
+              Email us directly <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -161,6 +164,7 @@ import NavyValuePanel from '../components/NavyValuePanel.astro'
           titleId="contact-value-title"
           href="#project-inquiry"
           actionLabel="Start your project inquiry"
+          showArrow={false}
           points={[
             {
               number: '01',

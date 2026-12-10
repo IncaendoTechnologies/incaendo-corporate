@@ -262,18 +262,48 @@ const cards = techStack.flatMap((group) =>
     }
   }
 
-  /* Phones: three smaller cards a row keeps the list short */
+  /* Phones: small filter chips in one swipe row, and four small cards a row,
+     so the whole stack takes about a third of the height. */
   @media (max-width: 600px) {
+    .tech-cards {
+      gap: var(--space-3);
+    }
+    .tc-filters {
+      flex-wrap: nowrap;
+      gap: 6px;
+      margin-inline: calc(var(--space-5) * -1);
+      padding: 0 var(--space-5) var(--space-3);
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-padding-inline: var(--space-5);
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tc-filters::-webkit-scrollbar {
+      display: none;
+    }
+    .tc-filter {
+      flex: 0 0 auto;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      box-shadow: none;
+      font-size: 12.5px;
+      line-height: 18px;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
     .tc-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-2);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
     }
     .tc-card {
-      min-height: 3.75rem;
-      padding: var(--space-2);
-      border-radius: var(--radius-md);
-      font-size: 13px;
-      line-height: 18px;
+      min-height: 2.75rem;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 6px 12px -8px rgb(15 33 54 / 55%);
+      font-size: 11.5px;
+      line-height: 15px;
+      overflow-wrap: anywhere;
     }
   }
 

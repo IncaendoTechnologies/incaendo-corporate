@@ -31,11 +31,11 @@ const circles = [
 const leadershipRows = [
   {
     title: 'Founders & Director',
-    members: pick(['Founder', 'Co-Founder', 'Director']),
+    members: pick(['Director', 'Founder', 'Co-Founder']),
   },
   {
     title: 'Senior & Experienced Brains',
-    members: pick(['Engineering Manager', 'System Architect', 'Tech Lead']),
+    members: pick(['System Architect', 'Engineering Manager', 'Tech Lead']),
   },
   {
     title: 'More Brains',
@@ -76,8 +76,12 @@ const leadershipRows = [
         <a class="button button-primary" href="#team-directory">
           Meet the team <span aria-hidden="true">↘</span>
         </a>
-        <a class="button button-outline" href="#team-expertise">
-          Explore our expertise <span aria-hidden="true">↘</span>
+        <a
+          class="button button-outline button-liquid"
+          href="/contact#project-inquiry"
+          data-open-contact-modal
+        >
+          Talk to experts
         </a>
       </div>
     </div>
