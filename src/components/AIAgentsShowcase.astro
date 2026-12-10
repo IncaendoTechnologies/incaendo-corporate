@@ -343,13 +343,18 @@ const total = String(aiAgents.length).padStart(2, '0')
     }
     [data-enhanced] .ai-agents-sticky {
       position: sticky;
-      top: var(--site-header-height);
+      /* Content starts at the top of the block, so it sits right under the
+         heading. Once pinned, it stays in the middle of the screen (never
+         higher than the header), so there is no big gap above or below. */
+      top: max(
+        var(--site-header-height),
+        calc((100svh - var(--ai-agents-pinned-height, 680px)) / 2)
+      );
       display: flex;
+      /* Full height, so the clip edge is at the bottom of the screen. */
       height: calc(100vh - var(--site-header-height));
       height: calc(100svh - var(--site-header-height));
       overflow: hidden;
-      /* From the top: centring left a big gap under the heading on tall
-         screens, where the card is shorter than the pinned area. */
       align-items: flex-start;
     }
     [data-enhanced] .ai-agents-sticky > .site-container {
