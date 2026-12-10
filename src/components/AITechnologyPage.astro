@@ -892,22 +892,4 @@ import Card from './ui/Card.astro'
       transition-delay: 0s !important;
     }
   }
-
-  /* Phones: a shorter capabilities section. The intro is hidden, and each
-     card's text is held to three lines. */
-  @media (max-width: 639px) {
-    .ai-capabilities-heading > p {
-      display: none;
-    }
-    .ai-detail-card > p {
-      display: -webkit-box;
-      overflow: hidden;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
-      line-clamp: 3;
-    }
-    .ai-detail-card .ai-includes {
-      margin-top: var(--space-3);
-    }
-  }
 </style>
