@@ -202,6 +202,9 @@ const homeArticles = publishedBlogArticles.slice(0, 3)
       justify-self: start;
       align-self: start;
       margin: 0;
+      min-height: 40px;
+      padding: 0.4rem 1.1rem;
+      font-size: 0.875rem;
     }
 
     .home-insights-grid {
@@ -227,8 +230,9 @@ const homeArticles = publishedBlogArticles.slice(0, 3)
       width: auto;
     }
 
+    /* The photos are 3:2, so the frame is too: a wider frame cut the top. */
     .home-insights-grid :global(.insight-card-art-link) {
-      aspect-ratio: 2 / 1;
+      aspect-ratio: 3 / 2;
     }
 
     .home-insights-grid :global(.insight-card-content) {
@@ -245,5 +249,6 @@ const homeArticles = publishedBlogArticles.slice(0, 3)
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .home-insights-grid :global(.insight-photo),  }
+    .home-insights-grid: global(.insight-photo);
+  }
 </style>
