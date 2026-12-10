@@ -30,6 +30,8 @@
   main .inc-section-lead,
   main .section-intro,
   main .ai-intro-description,
+  main .industries-intro p:not(.eyebrow),
+  main .delivery-intro-copy,
   main .portfolio-intro,
   main .portfolio-intro p,
   main .faq-section-desc,
