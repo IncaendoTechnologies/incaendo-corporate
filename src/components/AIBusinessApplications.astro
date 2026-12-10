@@ -829,13 +829,26 @@ const applications = [
     }
     [data-enhanced] .application-sticky {
       position: sticky;
-      top: var(--site-header-height);
+      /* Content starts at the top of the block (right under the heading).
+         Once pinned, it sits in the middle of the screen, never higher than
+         the header. */
+      top: max(
+        var(--site-header-height),
+        calc((100svh - var(--application-pinned-height, 650px)) / 2)
+      );
       display: flex;
-      height: calc(100vh - var(--site-header-height));
-      height: calc(100svh - var(--site-header-height));
+      /* As tall as the content, or the screen if that is shorter, so there is
+         no empty strip under the last card on tall screens. */
+      height: min(
+        calc(100vh - var(--site-header-height)),
+        var(--application-pinned-height, 650px)
+      );
+      height: min(
+        calc(100svh - var(--site-header-height)),
+        var(--application-pinned-height, 650px)
+      );
       overflow: hidden;
-      /* "safe" keeps the top visible if a card is taller than the screen. */
-      align-items: safe center;
+      align-items: flex-start;
     }
     [data-enhanced] .application-inner {
       padding-block: clamp(0.5rem, 1.2vh, 0.9rem);
