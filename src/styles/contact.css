@@ -81,6 +81,79 @@
   background: #fdfcfa;
   box-shadow: var(--shadow-1);
 }
+/* Card heading. Wide screens: the card is as tall as the contact panel, so
+   the heading sits at the top, the form fills the middle and the send row
+   rests at the bottom (no empty space under the button). */
+.contact-form-card {
+  display: flex;
+  flex-direction: column;
+}
+.contact-form-head {
+  position: relative;
+  margin-bottom: 1.6rem;
+  padding: 0.25rem 0 1.5rem 1.1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.contact-form-head::before {
+  position: absolute;
+  top: 0.45rem;
+  bottom: 1.75rem;
+  left: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--color-orange);
+  content: '';
+}
+.contact-form-head h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  font-weight: var(--type-heading-weight);
+  line-height: 1.2;
+  letter-spacing: var(--type-section-letter-spacing);
+}
+.contact-form-head h3 span {
+  color: var(--color-orange-text);
+}
+.contact-form-head p {
+  margin: 0;
+  color: var(--color-body);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+@media (min-width: 900px) {
+  /* The project details box takes the spare height, so the card matches the
+     contact panel without gaps. */
+  .contact-form-card .contact-form {
+    flex: 1;
+    grid-template-rows: 1fr auto auto;
+  }
+  .contact-form-card .form-grid {
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 1.1rem;
+    margin: 0;
+  }
+  .contact-form-card .form-grid > * {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .contact-form-card .form-grid > .col-12 {
+    grid-column: 1 / -1;
+  }
+  .contact-form-card .form-grid > .form-field:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+  .contact-form-card .form-grid > .form-field:last-child textarea {
+    flex: 1;
+    resize: none;
+  }
+}
 .contact-workspace-heading {
   margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
   /* Land the CTA anchor 3rem from the top (offsets the global 6rem padding) */
@@ -645,6 +718,21 @@
   .contact-form-card {
     padding: 1.15rem;
     border-radius: var(--radius-medium);
+  }
+  /* Phones: a compact heading, no side bar */
+  .contact-form-head {
+    margin-bottom: 1.1rem;
+    padding: 0 0 1rem;
+  }
+  .contact-form-head::before {
+    display: none;
+  }
+  .contact-form-head h3 {
+    font-size: 1.375rem;
+  }
+  .contact-form-head p {
+    font-size: 0.9375rem;
+    line-height: 1.5;
   }
   .contact-form-card .form-submit-row {
     align-items: stretch;
