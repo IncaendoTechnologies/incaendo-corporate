@@ -1245,13 +1245,11 @@ const capabilitiesRight = [
     .ai-vis-grid {
       display: grid;
       --cube-w: clamp(84px, 27vw, 104px);
-      grid-template-columns:
-        minmax(0, 1fr) calc(var(--cube-w) / 2) calc(var(--cube-w) / 2)
-        minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) var(--cube-w) minmax(0, 1fr);
       grid-template-areas:
-        'c0 c0 c1 c1'
-        'c2 cube cube c3'
-        'c4 c4 c5 c5';
+        'c0 cube c3'
+        'c1 cube c4'
+        'c2 cube c5';
       align-items: stretch;
       gap: 10px;
     }
@@ -1315,15 +1313,6 @@ const capabilitiesRight = [
     .ai-node-desc {
       display: none;
     }
-    .ai-node-card[data-card-idx='2'] .ai-node-title,
-    .ai-node-card[data-card-idx='3'] .ai-node-title {
-      font-size: 0.74rem;
-      line-height: 16px;
-    }
-    .ai-node-card[data-card-idx='2'],
-    .ai-node-card[data-card-idx='3'] {
-      padding: 10px;
-    }
   }
 
   /* Short wording is for phones only. */
@@ -1363,8 +1352,12 @@ const capabilitiesRight = [
       margin: 0.5rem auto 1.25rem;
     }
     .ai-vis-grid {
-      --cube-w: clamp(70px, 21vw, 84px);
+      --cube-w: clamp(64px, 20vw, 80px);
       gap: 8px;
+    }
+    .ai-cube-energy-ring,
+    .ai-cube-ambient-glow {
+      display: none;
     }
     .ai-node-card {
       display: flex;
@@ -1372,10 +1365,6 @@ const capabilitiesRight = [
       gap: 6px;
       padding: 8px 10px;
       border-radius: 12px;
-    }
-    .ai-node-card[data-card-idx='2'],
-    .ai-node-card[data-card-idx='3'] {
-      padding: 8px;
     }
     .ai-node-icon {
       width: 28px;
@@ -1388,7 +1377,7 @@ const capabilitiesRight = [
     .ai-node-title,
     .ai-node-card[data-card-idx='2'] .ai-node-title,
     .ai-node-card[data-card-idx='3'] .ai-node-title {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       line-height: 1.2;
     }
     .aidev-bridge {
@@ -1416,14 +1405,11 @@ const capabilitiesRight = [
   }
 
   @media (max-width: 340px) {
-    .ai-node-card[data-card-idx='2'],
-    .ai-node-card[data-card-idx='3'] {
-      padding: 8px;
+    .ai-node-card {
+      padding: 8px 6px;
     }
-    .ai-node-card[data-card-idx='2'] .ai-node-title,
-    .ai-node-card[data-card-idx='3'] .ai-node-title {
-      font-size: 0.66rem;
-      overflow-wrap: normal;
+    .ai-node-title {
+      font-size: 0.68rem;
     }
   }
 
