@@ -2,11 +2,12 @@
 const GA_MEASUREMENT_ID = 'G-JZMKWRLL4V'
 ---
 
-<script
-  is:inline
-  async
-  src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-></script>
+<!--
+  gtag() is ready straight away, so events fired early are queued. The
+  Google tag itself is added once the page has settled (5 seconds after load)
+  or at the visitor's first touch, key press, click or scroll, whichever
+  comes first, so it does not compete with the page while it is loading.
+-->
 <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
   window.dataLayer = window.dataLayer || []
   function gtag() {
@@ -14,4 +15,21 @@ const GA_MEASUREMENT_ID = 'G-JZMKWRLL4V'
   }
   gtag('js', new Date())
   gtag('config', GA_MEASUREMENT_ID)
+  ;(function () {
+    var done = false
+    function load() {
+      if (done) return
+      done = true
+      var s = document.createElement('script')
+      s.async = true
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID
+      document.head.appendChild(s)
+    }
+    ;['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) {
+      addEventListener(e, load, { once: true, passive: true })
+    })
+    addEventListener('load', function () {
+      setTimeout(load, 5000)
+    })
+  })()
 </script>
