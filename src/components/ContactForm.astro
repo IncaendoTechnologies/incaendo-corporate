@@ -63,18 +63,7 @@ const defaultCountry =
         hidden
       ></span>
     </div>
-    <div class="form-field col-md-6">
-      <label for={fieldId('company')}>
-        Company name <span class="form-optional">(optional)</span>
-      </label>
-      <input
-        id={fieldId('company')}
-        name="company"
-        autocomplete="organization"
-        maxlength="120"
-      />
-    </div>
-    <div class="form-field col-md-6">
+    <div class="form-field col-12">
       <label for={fieldId('phone')}>
         Phone number <span aria-hidden="true">*</span>
       </label>
@@ -179,50 +168,6 @@ const defaultCountry =
         data-error-for="phone"
         hidden
       ></span>
-    </div>
-    <div class="form-field col-md-6">
-      <label for={fieldId('topic')}>
-        Service <span class="form-optional">(optional)</span>
-      </label>
-      <select
-        id={fieldId('topic')}
-        name="topic"
-        aria-invalid="false"
-        aria-describedby={fieldId('topic-error')}
-      >
-        <option value="" selected>
-          Select a service
-        </option>
-        <option>Custom Software</option>
-        <option>AI &amp; Automation</option>
-        <option>Web Applications</option>
-        <option>Mobile Apps</option>
-        <option>Enterprise Solutions</option>
-        <option>Cloud &amp; Data</option>
-        <option>Other</option>
-      </select>
-      <span
-        class="form-field-error"
-        id={fieldId('topic-error')}
-        data-error-for="topic"
-        hidden
-      ></span>
-    </div>
-    <div class="form-field col-md-6">
-      <label for={fieldId('budget')}>
-        Project budget <span class="form-optional">(optional)</span>
-      </label>
-      <select id={fieldId('budget')} name="budget">
-        <option value="" selected>
-          Select a range
-        </option>
-        <option>Under ₹5 lakh</option>
-        <option>₹5–15 lakh</option>
-        <option>₹15–50 lakh</option>
-        <option>Above ₹50 lakh</option>
-        <!-- Value must match the HubSpot project_budget option exactly. -->
-        <option value="- Prefer to discuss">Prefer to discuss</option>
-      </select>
     </div>
     <div class="form-field col-12">
       <label for={fieldId('message')}>
