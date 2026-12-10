@@ -152,6 +152,18 @@ textarea {
 .button:hover {
   background: var(--surface-subtle);
 }
+/*
+ * Compact button on phones: the one shared small size (40px touch target,
+ * 14px text) for section buttons such as "Explore all projects". Add
+ * `button--compact-phone` next to `button`; wide screens are unchanged.
+ */
+@media (max-width: 767px) {
+  .button.button--compact-phone {
+    min-height: 40px;
+    padding: 0.4rem 1.1rem;
+    font-size: 0.875rem;
+  }
+}
 .button-primary {
   border-color: var(--accent-primary);
   background: var(--accent-primary);
