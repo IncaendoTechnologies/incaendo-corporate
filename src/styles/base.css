@@ -158,7 +158,9 @@ textarea {
  * `button--compact-phone` next to `button`; wide screens are unchanged.
  */
 @media (max-width: 767px) {
-  .button.button--compact-phone {
+  .button.button--compact-phone,
+  .inc-btn.button--compact-phone {
+    height: auto;
     min-height: 40px;
     padding: 0.4rem 1.1rem;
     font-size: 0.875rem;
