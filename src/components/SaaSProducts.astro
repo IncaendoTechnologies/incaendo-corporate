@@ -6,7 +6,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  ArrowUpRight,
 } from 'lucide-react'
 
 import hrmsWorkforceDirectory from '../assets/products/hrms-workforce-directory.jpg'
@@ -254,19 +253,6 @@ import CardIcon from './ui/CardIcon.astro'
 
                 <!-- Bottom Floating Overlay Bar -->
                 <div class="carousel-overlay-bar">
-                  <!-- Slide Caption Tag -->
-                  <div class="carousel-caption-pill" data-carousel-caption>
-                    <span class="caption-text">
-                      {product.slides[0].caption}
-                    </span>
-                    <ArrowUpRight
-                      size={12}
-                      strokeWidth={2.2}
-                      className="caption-arrow"
-                      aria-hidden="true"
-                    />
-                  </div>
-
                   <!-- Slide position dots: a visual indicator only. The
                        arrows (44px hit areas) are the controls, because
                        6px dots cannot meet the 44px tap size. -->
@@ -607,40 +593,9 @@ import CardIcon from './ui/CardIcon.astro'
     right: 10px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     pointer-events: none;
     z-index: 6;
-  }
-
-  .carousel-caption-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 4px 10px;
-    background: rgba(15, 33, 54, 0.82);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: 999px;
-    color: #ffffff;
-    font-size: var(--type-label-size);
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    box-shadow: var(--shadow-1);
-    max-width: 65%;
-    overflow: hidden;
-    pointer-events: auto;
-    transition: opacity 0.25s ease;
-  }
-
-  .caption-text {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .caption-arrow {
-    color: #ff9d71;
-    flex-shrink: 0;
   }
 
   .carousel-dots-list {
@@ -834,11 +789,6 @@ import CardIcon from './ui/CardIcon.astro'
       height: 28px;
     }
 
-    .carousel-caption-pill {
-      padding: 3px 8px;
-      max-width: 62%;
-    }
-
     .carousel-dots-list {
       padding: 4px 7px;
       gap: 4px;
@@ -920,19 +870,8 @@ import CardIcon from './ui/CardIcon.astro'
       const dots = Array.from(
         carouselEl.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'),
       )
-      const captionPill = carouselEl.querySelector<HTMLElement>(
-        '[data-carousel-caption]',
-      )
-      const captionText =
-        captionPill?.querySelector<HTMLElement>('.caption-text')
 
       if (!track || slides.length === 0) return
-
-      // Predefined captions from dots aria-label
-      const dotLabels = dots.map((d) => {
-        const label = d.getAttribute('aria-label') || ''
-        return label.replace(/^Go to slide \d+:\s*/, '')
-      })
 
       let currentIdx = 0
       const totalSlides = slides.length
@@ -962,10 +901,6 @@ import CardIcon from './ui/CardIcon.astro'
           const isActive = i === currentIdx
           dot.classList.toggle('is-active', isActive)
         })
-
-        if (captionText && dotLabels[currentIdx]) {
-          captionText.textContent = dotLabels[currentIdx]
-        }
       }
 
       function nextSlide() {
