@@ -193,7 +193,6 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
   /* AI applications network */
   .ai-apps-panel {
     --apps-orange: var(--action);
-    --apps-blue: var(--blue);
     position: relative;
     width: 100%;
     min-width: 0;
@@ -345,10 +344,6 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
   .ai-app > * {
     position: relative;
     z-index: 1;
-  }
-  .ai-app.is-blue {
-    --tone: var(--apps-blue);
-    --tone-rgb: 20 90 168;
   }
   /* Out-of-sync drift; small enough that neighbours never touch */
   .ai-app:nth-child(1) {
