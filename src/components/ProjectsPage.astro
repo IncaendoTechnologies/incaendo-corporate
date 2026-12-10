@@ -414,14 +414,17 @@ const filterItems = projectCategories.map((category, index) => ({
         card.style.minHeight = ''
         card.hidden = false
       })
-      // One tall card beside short ones only matters on wide screens; on a
-      // phone each card keeps its own height instead of leaving blank space.
-      if (window.innerWidth > 700) {
-        const tallest = Math.max(...cards.map((card) => card.offsetHeight))
-        cards.forEach((card) => {
-          card.style.minHeight = `${tallest}px`
-        })
-      }
+      // Every card is as tall as the tallest one. On a phone this is measured
+      // with the details folded (long text is shortened there), and a card
+      // that is opened grows past it on its own.
+      const folded = cards.filter(
+        (card) =>
+          !card.querySelector('details[open]') || window.innerWidth > 700,
+      )
+      const tallest = Math.max(...folded.map((card) => card.offsetHeight))
+      cards.forEach((card) => {
+        card.style.minHeight = `${tallest}px`
+      })
       render()
     }
     let measuredWidth = window.innerWidth
@@ -916,6 +919,40 @@ const filterItems = projectCategories.map((category, index) => ({
     .project-list > .project-row {
       flex: 0 0 86%;
       scroll-snap-align: start;
+    }
+    /* "Show details" sits at the bottom edge of every card */
+    .project-list > .project-row {
+      grid-template-rows: auto 1fr;
+      align-content: start;
+      align-items: stretch;
+    }
+    .project-list .project-row-copy {
+      display: flex;
+      flex-direction: column;
+    }
+    .project-list .project-row-copy > :global(.more-mobile) {
+      margin-top: auto;
+    }
+    /* Long text is shortened so the cards stay level; opening a card's
+       details brings the full text back. */
+    .project-row-overview,
+    .project-row-outcome-phone {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+    }
+    .project-row-overview {
+      -webkit-line-clamp: 4;
+      line-clamp: 4;
+    }
+    .project-row-outcome-phone {
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+    .project-row-copy:has(details[open]) .project-row-overview,
+    .project-row-copy:has(details[open]) .project-row-outcome-phone {
+      display: block;
+      overflow: visible;
     }
   }
 
