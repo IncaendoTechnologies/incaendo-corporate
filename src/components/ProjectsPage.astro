@@ -162,6 +162,8 @@ const filterItems = projectCategories.map((category, index) => ({
       class="reveal"
     />
 
+    <p class="project-swipe-count" data-project-count aria-live="polite"></p>
+
     <div class="project-list reveal" data-reveal-stagger>
       {portfolio.map((project, index) => (
         <article
@@ -277,9 +279,10 @@ const filterItems = projectCategories.map((category, index) => ({
 </section>
 
 <script>
-  // Ten case studies to a page; five on phones so each page stays short.
+  // Ten case studies to a page. On phones there are no pages: every match
+  // sits in one swipe strip, with a counter.
   const phoneQuery = window.matchMedia('(max-width: 700px)')
-  const pageSize = () => (phoneQuery.matches ? 5 : 10)
+  const pageSize = () => (phoneQuery.matches ? 1000 : 10)
   const portfolio = document.querySelector('.portfolio-section')
 
   if (portfolio instanceof HTMLElement) {
@@ -300,6 +303,27 @@ const filterItems = projectCategories.map((category, index) => ({
 
     let activeCategory = 'all'
     let currentPage = 1
+
+    const list = portfolio.querySelector('.project-list')
+    const counter = portfolio.querySelector('[data-project-count]')
+    const updateCount = () => {
+      if (!(counter instanceof HTMLElement) || !(list instanceof HTMLElement))
+        return
+      const shown = cards.filter((card) => !card.hidden)
+      if (!shown.length) {
+        counter.textContent = ''
+        return
+      }
+      const step =
+        shown[0].offsetWidth +
+        (parseFloat(getComputedStyle(list).columnGap) || 0)
+      const index = Math.min(
+        shown.length - 1,
+        Math.max(0, Math.round(list.scrollLeft / step)),
+      )
+      counter.textContent = `${index + 1} / ${shown.length}`
+    }
+    list?.addEventListener('scroll', updateCount, { passive: true })
 
     const render = (scrollToGrid = false) => {
       const matches = cards.filter(
@@ -324,6 +348,7 @@ const filterItems = projectCategories.map((category, index) => ({
       if (emptyState instanceof HTMLElement) {
         emptyState.hidden = matches.length !== 0
       }
+      updateCount()
 
       if (pagination instanceof HTMLElement) {
         pagination.hidden = matches.length === 0 || totalPages <= 1
@@ -378,6 +403,7 @@ const filterItems = projectCategories.map((category, index) => ({
 
         activeCategory = category ?? 'all'
         currentPage = 1
+        if (list instanceof HTMLElement) list.scrollLeft = 0
         render()
       })
     })
@@ -854,6 +880,42 @@ const filterItems = projectCategories.map((category, index) => ({
     .project-row {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 2rem;
+    }
+  }
+
+  /* Phones: the case studies sit side by side in one swipe strip */
+  .project-swipe-count {
+    display: none;
+  }
+  @media (max-width: 700px) {
+    .project-swipe-count {
+      display: block;
+      margin: 0 0 0.6rem;
+      color: var(--ink-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-align: right;
+    }
+    .project-list {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-inline: calc(var(--space-5) * -1);
+      padding: 2px var(--space-5) 1rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: var(--space-5);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .project-list::-webkit-scrollbar {
+      display: none;
+    }
+    .project-list > .project-row {
+      flex: 0 0 86%;
+      scroll-snap-align: start;
     }
   }
 
