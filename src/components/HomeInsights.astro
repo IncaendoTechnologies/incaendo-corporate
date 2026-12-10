@@ -228,11 +228,15 @@ const homeArticles = publishedBlogArticles.slice(0, 3)
     }
 
     .home-insights-grid :global(.insight-card-art-link) {
-      aspect-ratio: 3 / 2;
+      aspect-ratio: 2 / 1;
     }
 
     .home-insights-grid :global(.insight-card-content) {
-      padding: 1rem;
+      padding: 0.75rem;
+    }
+
+    .home-insights-grid :global(.insight-card-excerpt) {
+      display: none;
     }
 
     .home-insights-grid :global(.insight-card-footer) {

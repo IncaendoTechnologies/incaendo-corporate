@@ -809,26 +809,16 @@ import CardIcon from './ui/CardIcon.astro'
     }
 
     .saas-product-desc {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
       font-size: 0.82rem;
       line-height: 1.45;
     }
 
     .saas-highlights {
-      margin-bottom: 0.5rem;
-      padding-top: 0.6rem;
-    }
-
-    .saas-highlights-title {
-      margin-bottom: 0.4rem;
-      font-size: 0.65rem;
-    }
-
-    .saas-highlights-list {
-      gap: 0.3rem 0.5rem;
-    }
-
-    .saas-highlights-list li {
-      font-size: 0.78rem;
+      display: none;
     }
 
     .card-carousel-viewport {

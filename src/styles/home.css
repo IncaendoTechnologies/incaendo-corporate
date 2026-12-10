@@ -76,9 +76,15 @@
 }
 @media (max-width: 700px) {
   .hero-section {
-    --hero-system-pad-top: 1.5rem;
-    --hero-system-pad-bottom: 2rem;
-    --hero-system-gap: 1.25rem;
+    --hero-system-pad-top: 1rem;
+    --hero-system-pad-bottom: 1.25rem;
+    --hero-system-gap: 1rem;
+  }
+  .hero-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }
 @media (max-width: 560px) {
@@ -393,9 +399,20 @@
   }
 
   .service-grid-home > * {
-    flex: 0 0 82%;
+    flex: 0 0 78%;
     scroll-snap-align: start;
     min-height: auto;
+  }
+
+  .service-grid-home .service-points {
+    display: none;
+  }
+
+  .service-grid-home .service-card-copy p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }
 
@@ -411,4 +428,38 @@
 /* Card titles: design system line height */
 .service-grid-home h3 {
   line-height: 26px;
+}
+
+/* Mobile scroll reduction: tighter section spacing on the homepage */
+@media (max-width: 639px) {
+  main.home-page .section-services,
+  main.home-page .awards-section,
+  main.home-page .home-insights-section,
+  main.home-page .industries-section,
+  main.home-page .home-projects-section,
+  main.home-page .saas-section,
+  main.home-page .section-faq {
+    padding-block: var(--space-5);
+  }
+  main.home-page .awards-section .award-card {
+    --award-image-height: 8rem;
+  }
+  main.home-page .awards-section .awards-intro-copy {
+    display: none;
+  }
+  main.home-page .inc-cta-band {
+    padding: var(--space-5) 0;
+  }
+  main.home-page .section-faq .faq-item:nth-child(n + 5) {
+    display: none;
+  }
+  main.home-page .home-insights-section .section-intro,
+  main.home-page .saas-section .saas-lead {
+    display: none;
+  }
+  main.home-page .saas-section .saas-intro h2,
+  main.home-page .home-insights-section h2 {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
 }
