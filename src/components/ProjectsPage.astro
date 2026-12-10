@@ -277,7 +277,9 @@ const filterItems = projectCategories.map((category, index) => ({
 </section>
 
 <script>
-  const PAGE_SIZE = 10
+  // Ten case studies to a page; five on phones so each page stays short.
+  const phoneQuery = window.matchMedia('(max-width: 700px)')
+  const pageSize = () => (phoneQuery.matches ? 5 : 10)
   const portfolio = document.querySelector('.portfolio-section')
 
   if (portfolio instanceof HTMLElement) {
@@ -306,10 +308,10 @@ const filterItems = projectCategories.map((category, index) => ({
           (activeCategory === 'all' ||
             card.getAttribute('data-category') === activeCategory),
       )
-      const totalPages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE))
+      const totalPages = Math.max(1, Math.ceil(matches.length / pageSize()))
       currentPage = Math.min(Math.max(currentPage, 1), totalPages)
-      const start = (currentPage - 1) * PAGE_SIZE
-      const end = start + PAGE_SIZE
+      const start = (currentPage - 1) * pageSize()
+      const end = start + pageSize()
 
       cards.forEach((card) => {
         if (card instanceof HTMLElement) {
@@ -403,6 +405,7 @@ const filterItems = projectCategories.map((category, index) => ({
       matchHeights()
     })
     document.fonts?.ready.then(matchHeights)
+    phoneQuery.addEventListener('change', () => render())
 
     prevButton?.addEventListener('click', () => {
       if (currentPage > 1) {
@@ -851,6 +854,31 @@ const filterItems = projectCategories.map((category, index) => ({
     .project-row {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 2rem;
+    }
+  }
+
+  /* Phones: the category filters are one swipe row of small chips */
+  @media (max-width: 700px) {
+    .portfolio-section :global(.ui-filter-toolbar) {
+      margin-bottom: 1rem;
+      padding: 0.45rem;
+    }
+    .portfolio-section :global(.ui-filter-chips) {
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .portfolio-section :global(.ui-filter-chips::-webkit-scrollbar) {
+      display: none;
+    }
+    .portfolio-section :global(.ui-filter-chip) {
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.75rem;
+      white-space: nowrap;
     }
   }
 
