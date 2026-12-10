@@ -348,7 +348,9 @@ const total = String(aiAgents.length).padStart(2, '0')
       height: calc(100vh - var(--site-header-height));
       height: calc(100svh - var(--site-header-height));
       overflow: hidden;
-      align-items: safe center;
+      /* From the top: centring left a big gap under the heading on tall
+         screens, where the card is shorter than the pinned area. */
+      align-items: flex-start;
     }
     [data-enhanced] .ai-agents-sticky > .site-container {
       padding-block: clamp(1.25rem, 3vh, 2rem);
