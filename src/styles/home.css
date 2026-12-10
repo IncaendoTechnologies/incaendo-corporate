@@ -80,12 +80,6 @@
     --hero-system-pad-bottom: 1.25rem;
     --hero-system-gap: 1rem;
   }
-  .hero-description {
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
 }
 @media (max-width: 560px) {
   .hero-actions .button {
