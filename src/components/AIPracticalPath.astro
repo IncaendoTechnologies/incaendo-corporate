@@ -1064,4 +1064,24 @@ const workflowSteps = [
       border-radius: var(--radius-lg);
     }
   }
+
+  /* Phones: a shorter roadmap. The lead and the hint line are hidden, each
+     step's text is held to three lines, and the architecture diagram is
+     left for larger screens. */
+  @media (max-width: 639px) {
+    .ai-workflow-lead,
+    .ai-cards-hint-wrap {
+      display: none;
+    }
+    .ai-state-head p {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+    .ai-state-card :global(.dg) {
+      display: none;
+    }
+  }
 </style>
