@@ -29,6 +29,8 @@
   /* Lead paragraphs under a section title. */
   main .inc-section-lead,
   main .section-intro,
+  main .section-header > p:not(.eyebrow),
+  main .services-section-heading > p:not(.eyebrow),
   main .ai-intro-description,
   main .industries-intro p:not(.eyebrow),
   main .delivery-intro-copy,
