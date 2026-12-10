@@ -8,7 +8,6 @@
 /* Canvas */
 .hero-section,
 .section-services,
-.ai-closing,
 .awards-section,
 .industries-section,
 .saas-section,
@@ -34,6 +33,8 @@
 /* Surface-raised */
 .client-row,
 .ai-experience,
+/* Closing panel is part of the AI section above it: same ground */
+.ai-closing,
 .review-section,
 .home-insights-section,
 .home-projects-section,
