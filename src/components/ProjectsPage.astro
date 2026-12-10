@@ -162,8 +162,6 @@ const filterItems = projectCategories.map((category, index) => ({
       class="reveal"
     />
 
-    <p class="project-swipe-count" data-project-count aria-live="polite"></p>
-
     <div class="project-list reveal" data-reveal-stagger>
       {portfolio.map((project, index) => (
         <article
@@ -265,6 +263,12 @@ const filterItems = projectCategories.map((category, index) => ({
         </article>
       ))}
     </div>
+    <div
+      class="project-swipe-dots"
+      data-project-count
+      role="group"
+      aria-label="Project position"
+    ></div>
     <p class="portfolio-empty" data-project-empty hidden>
       No projects in this category yet. Choose another area to explore.
     </p>
@@ -310,18 +314,37 @@ const filterItems = projectCategories.map((category, index) => ({
       if (!(counter instanceof HTMLElement) || !(list instanceof HTMLElement))
         return
       const shown = cards.filter((card) => !card.hidden)
-      if (!shown.length) {
-        counter.textContent = ''
-        return
-      }
-      const step =
-        shown[0].offsetWidth +
-        (parseFloat(getComputedStyle(list).columnGap) || 0)
+      const step = shown.length
+        ? shown[0].offsetWidth +
+          (parseFloat(getComputedStyle(list).columnGap) || 0)
+        : 1
       const index = Math.min(
         shown.length - 1,
         Math.max(0, Math.round(list.scrollLeft / step)),
       )
-      counter.textContent = `${index + 1} / ${shown.length}`
+      // One dot a card; rebuilt only when the number of cards changes
+      if (counter.children.length !== shown.length) {
+        counter.replaceChildren(
+          ...shown.map((_, dot) => {
+            const button = document.createElement('button')
+            button.type = 'button'
+            button.className = 'project-swipe-dot'
+            button.setAttribute('aria-label', `Go to project ${dot + 1}`)
+            button.addEventListener('click', () => {
+              list.scrollTo({
+                left: dot * step,
+                behavior: reducedMotion ? 'auto' : 'smooth',
+              })
+            })
+            return button
+          }),
+        )
+      }
+      Array.from(counter.children).forEach((dot, position) => {
+        dot.classList.toggle('is-active', position === index)
+        if (position === index) dot.setAttribute('aria-current', 'true')
+        else dot.removeAttribute('aria-current')
+      })
     }
     list?.addEventListener('scroll', updateCount, { passive: true })
 
@@ -887,18 +910,44 @@ const filterItems = projectCategories.map((category, index) => ({
   }
 
   /* Phones: the case studies sit side by side in one swipe strip */
-  .project-swipe-count {
+  .project-swipe-dots {
     display: none;
   }
   @media (max-width: 700px) {
-    .project-swipe-count {
-      display: block;
-      margin: 0 0 0.6rem;
-      color: var(--ink-muted);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-align: right;
+    .project-swipe-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px;
+      margin-top: 0.25rem;
+    }
+    /* A small dot, with a larger tap area around it */
+    .project-swipe-dots :global(.project-swipe-dot) {
+      position: relative;
+      width: 12px;
+      height: 24px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .project-swipe-dots :global(.project-swipe-dot)::before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgb(15 33 54 / 22%);
+      content: '';
+      transform: translate(-50%, -50%);
+      transition:
+        width 200ms var(--ease-out),
+        background 200ms var(--ease-out);
+    }
+    .project-swipe-dots :global(.project-swipe-dot.is-active)::before {
+      width: 16px;
+      background: var(--orange);
     }
     .project-list {
       display: flex;
