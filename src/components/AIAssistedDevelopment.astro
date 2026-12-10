@@ -1362,6 +1362,7 @@ const capabilitiesRight = [
     .ai-node-card {
       display: flex;
       align-items: center;
+      min-height: 50px;
       gap: 6px;
       padding: 8px 10px;
       border-radius: 12px;
@@ -1377,7 +1378,7 @@ const capabilitiesRight = [
     .ai-node-title,
     .ai-node-card[data-card-idx='2'] .ai-node-title,
     .ai-node-card[data-card-idx='3'] .ai-node-title {
-      font-size: 0.74rem;
+      font-size: clamp(0.68rem, 3.3vw, 0.82rem);
       line-height: 1.2;
     }
     .aidev .aidev-bridge {
