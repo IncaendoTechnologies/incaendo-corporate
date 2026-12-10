@@ -16,18 +16,21 @@ import {
 const capabilitiesLeft = [
   {
     title: 'Vibe coding',
+    short: 'Vibe coding',
     desc: 'Turn ideas into early working prototypes',
     icon: CodeXml,
     idx: 0,
   },
   {
     title: 'AI-assisted engineering',
+    short: 'AI engineering',
     desc: 'Build, test, and refine software with AI support',
     icon: Settings,
     idx: 1,
   },
   {
     title: 'Agentic AI & automation',
+    short: 'Agentic AI',
     desc: 'Coordinate multi-step tasks and workflows',
     icon: Layers,
     idx: 2,
@@ -37,18 +40,21 @@ const capabilitiesLeft = [
 const capabilitiesRight = [
   {
     title: 'Prompt engineering',
+    short: 'Prompting',
     desc: 'Translate business needs into clear AI instructions',
     icon: Terminal,
     idx: 3,
   },
   {
     title: 'Large language models (LLMs)',
+    short: 'LLMs',
     desc: 'Power intelligent conversations and knowledge',
     icon: MessageSquareText,
     idx: 4,
   },
   {
     title: 'Machine learning (ML)',
+    short: 'ML',
     desc: 'Find patterns and make data-driven predictions',
     icon: BarChart3,
     idx: 5,
@@ -73,9 +79,15 @@ const capabilitiesRight = [
         </h2>
       </div>
       <p class="aidev-lead">
-        AI speeds up prototyping, coding, and testing – while experienced
-        engineers design the architecture, review every change, and ship secure,
-        maintainable software ready to grow with your business.
+        <span class="lead-full">
+          AI speeds up prototyping, coding, and testing – while experienced
+          engineers design the architecture, review every change, and ship
+          secure, maintainable software ready to grow with your business.
+        </span>
+        <span class="lead-short">
+          AI speeds up prototyping, coding and testing, while our engineers
+          design, review and ship secure, maintainable software.
+        </span>
       </p>
     </div>
 
@@ -322,7 +334,12 @@ const capabilitiesRight = [
                 </div>
                 <div class="ai-node-divider" aria-hidden="true" />
                 <div class="ai-node-info">
-                  <h3 class="ai-node-title">{cap.title}</h3>
+                  <h3 class="ai-node-title">
+                    <span class="t-full">{cap.title}</span>
+                    <span class="t-short" aria-hidden="true">
+                      {cap.short}
+                    </span>
+                  </h3>
                   <p class="ai-node-desc">{cap.desc}</p>
                 </div>
               </div>
@@ -375,7 +392,12 @@ const capabilitiesRight = [
                 </div>
                 <div class="ai-node-divider" aria-hidden="true" />
                 <div class="ai-node-info">
-                  <h3 class="ai-node-title">{cap.title}</h3>
+                  <h3 class="ai-node-title">
+                    <span class="t-full">{cap.title}</span>
+                    <span class="t-short" aria-hidden="true">
+                      {cap.short}
+                    </span>
+                  </h3>
                   <p class="ai-node-desc">{cap.desc}</p>
                 </div>
               </div>
@@ -389,8 +411,15 @@ const capabilitiesRight = [
     <div class="aidev-bridge inc-callout reveal">
       <span class="inc-callout-dot" aria-hidden="true"></span>
       <p class="aidev-bridge-text">
-        Explore how our engineers transform <strong>real business needs</strong>{' '}
-        into reliable, production-ready AI outcomes.
+        <span class="bridge-full">
+          Explore how our engineers transform{' '}
+          <strong>real business needs</strong> into reliable, production-ready
+          AI outcomes.
+        </span>
+        <span class="bridge-short">
+          See how our engineers turn <strong>real business needs</strong> into
+          production-ready AI.
+        </span>
       </p>
       <a
         class="button button-primary aidev-bridge-btn"
@@ -1294,6 +1323,95 @@ const capabilitiesRight = [
     .ai-node-card[data-card-idx='2'],
     .ai-node-card[data-card-idx='3'] {
       padding: 10px;
+    }
+  }
+
+  /* Short wording is for phones only. */
+  .t-short,
+  .lead-short,
+  .bridge-short {
+    display: none;
+  }
+
+  /* Phones: a lighter version, like the AI page hero. Smaller heading, a
+     shorter lead, a smaller cube, and compact one-line cards (icon beside a
+     short title). */
+  @media (max-width: 560px) {
+    .t-full,
+    .lead-full,
+    .bridge-full {
+      display: none;
+    }
+    .t-short,
+    .lead-short,
+    .bridge-short {
+      display: inline;
+    }
+    .aidev-heading {
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .aidev-heading h2 {
+      font-size: 1.6rem;
+      line-height: 1.2;
+    }
+    .aidev-lead {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .ai-vis-section {
+      margin: 0.5rem auto 1.25rem;
+    }
+    .ai-vis-grid {
+      --cube-w: clamp(70px, 21vw, 84px);
+      gap: 8px;
+    }
+    .ai-node-card {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+    }
+    .ai-node-card[data-card-idx='2'],
+    .ai-node-card[data-card-idx='3'] {
+      padding: 8px;
+    }
+    .ai-node-icon {
+      width: 28px;
+      height: 28px;
+    }
+    .ai-node-icon :global(svg) {
+      width: 15px;
+      height: 15px;
+    }
+    .ai-node-title,
+    .ai-node-card[data-card-idx='2'] .ai-node-title,
+    .ai-node-card[data-card-idx='3'] .ai-node-title {
+      font-size: 0.78rem;
+      line-height: 1.2;
+    }
+    .aidev-bridge {
+      margin-top: 1.25rem;
+      padding: var(--space-3);
+      gap: 0.5rem 0.75rem;
+    }
+    .aidev-bridge-text {
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .aidev-bridge-btn {
+      min-height: 40px;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .aidev-bridge-btn {
+      padding-inline: 0.75rem;
+      font-size: 0.82rem;
+      white-space: normal;
     }
   }
 
