@@ -24,10 +24,6 @@ const total = String(aiAgents.length).padStart(2, '0')
         {agentWorkflowClaim.confirmed && (
           <p class="ai-agents-claim">{agentWorkflowClaim.text}</p>
         )}
-        <p class="ai-agents-note">
-          Each agent is a representative concept built for product integration,
-          not a named client deployment.
-        </p>
       </div>
     </div>
   </div>
@@ -146,12 +142,6 @@ const total = String(aiAgents.length).padStart(2, '0')
     margin-top: 0.7rem;
     color: var(--color-ink);
     font-weight: 600;
-  }
-  .ai-agents-intro .ai-agents-note {
-    margin-top: 0.7rem;
-    color: var(--color-muted);
-    font-size: 0.875rem;
-    line-height: 20px;
   }
 
   /* Cards in normal flow (phones, small tablets, short screens) */

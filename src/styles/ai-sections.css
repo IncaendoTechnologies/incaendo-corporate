@@ -1054,14 +1054,13 @@
 
   body .ai-applications-lead,
   body .ai-path .ai-workflow-lead,
-  body .ai-agents .ai-agents-intro > p:not(.ai-agents-note),
+  body .ai-agents .ai-agents-intro > p,
   body .ai-capabilities .ai-capabilities-heading > p {
     font-size: 0.95rem !important;
     line-height: 1.5 !important;
   }
 
   body .ai-path .ai-state-head > p,
-  body .ai-agents .ai-agents-note,
   body .application-description,
   body .ai-agent-description {
     font-size: 0.875rem !important;
