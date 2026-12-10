@@ -192,10 +192,10 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
   .insight-card h2 {
     margin: 0.7rem 0 0.6rem;
     font-size: var(--type-card-heading-size);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.01em;
     word-spacing: normal;
-    line-height: 26px;
+    line-height: 1.3;
   }
 
   .insight-card h2 a {
@@ -207,10 +207,10 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
   }
 
   .insight-card-excerpt {
-    margin: 0;
+    margin: 0 0 1rem;
     color: var(--color-body);
-    font-size: 0.82rem;
-    line-height: 1.65;
+    font-size: 0.9375rem;
+    line-height: 1.6;
   }
 
   .insight-card-footer {
@@ -226,7 +226,7 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
   .insight-card-footer > p {
     margin: 0;
     color: var(--ink-muted);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     line-height: 1.45;
   }
 
@@ -236,8 +236,8 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
     align-items: center;
     gap: 0.35rem;
     color: var(--color-orange-text);
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: 0.9375rem;
+    font-weight: 700;
     transition: color 180ms ease;
   }
 
@@ -285,14 +285,28 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
 
   .insight-card-lead h2 {
     max-width: 600px;
-    font-size: clamp(1.45rem, 2vw, 2rem);
+    margin: 0.75rem 0 0.9rem;
+    font-size: clamp(1.25rem, 1.6vw, 1.625rem);
+    line-height: 1.25;
+  }
+
+  .insight-card-lead .insight-card-excerpt {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  /* The text block sits in the middle of the tall card, so there is no big
+     empty gap above the footer. */
+  .insight-card-lead .insight-card-footer {
+    margin-top: 0;
+    padding-top: 1.1rem;
   }
 
   .insight-card-featured .insight-card-content {
     min-height: 220px;
   }
 
-  @media (max-width: 700px) {
+  @media (max-width: 900px) {
     .insight-card-lead {
       display: flex;
       min-height: 0;

@@ -438,6 +438,9 @@ import Card from './ui/Card.astro'
     background: var(--surface);
     box-shadow: var(--shadow-2);
     white-space: nowrap;
+    /* A smaller card and text at every size; the card shrinks around its
+       own centre, so it keeps its spot in the field. */
+    scale: 0.82;
     animation: ai-card-float 5.5s ease-in-out infinite alternate;
     animation-delay: calc(var(--order) * -1.6s);
     transition:
@@ -540,6 +543,7 @@ import Card from './ui/Card.astro'
   /* Small fields: tighter cards whose labels may wrap onto two lines */
   @container (max-width: 470px) {
     .ai-particles-stat-card {
+      scale: 0.9;
       gap: 0.45rem;
       padding: 0.45rem 0.6rem 0.45rem 0.45rem;
       border-radius: var(--radius-md);
@@ -792,19 +796,23 @@ import Card from './ui/Card.astro'
     );
   }
 
-  .ai-capabilities .ai-detail-card.card--role-effect:hover,
-  .ai-capabilities .ai-detail-card.card--role-effect:focus-within {
-    background-color: var(--navy);
-    border-color: rgb(238 93 16 / 58%);
-    box-shadow:
-      var(--shadow-2),
-      0 22px 38px -18px rgb(194 76 18 / 38%);
-    transform: translateY(-8px);
-  }
+  /* The hover look is for a mouse only. On a touch screen it would stick to
+     the card after a tap and break the design. */
+  @media (hover: hover) {
+    .ai-capabilities .ai-detail-card.card--role-effect:hover,
+    .ai-capabilities .ai-detail-card.card--role-effect:focus-within {
+      background-color: var(--navy);
+      border-color: rgb(238 93 16 / 58%);
+      box-shadow:
+        var(--shadow-2),
+        0 22px 38px -18px rgb(194 76 18 / 38%);
+      transform: translateY(-8px);
+    }
 
-  .ai-capabilities .ai-detail-card.card--role-effect:hover h3,
-  .ai-capabilities .ai-detail-card.card--role-effect:focus-within h3 {
-    color: #e8eef5;
+    .ai-capabilities .ai-detail-card.card--role-effect:hover h3,
+    .ai-capabilities .ai-detail-card.card--role-effect:focus-within h3 {
+      color: #e8eef5;
+    }
   }
 
   @media (max-width: 800px) {

@@ -24,10 +24,6 @@ const total = String(aiAgents.length).padStart(2, '0')
         {agentWorkflowClaim.confirmed && (
           <p class="ai-agents-claim">{agentWorkflowClaim.text}</p>
         )}
-        <p class="ai-agents-note">
-          Each agent is a representative concept built for product integration,
-          not a named client deployment.
-        </p>
       </div>
     </div>
   </div>
@@ -146,12 +142,6 @@ const total = String(aiAgents.length).padStart(2, '0')
     margin-top: 0.7rem;
     color: var(--color-ink);
     font-weight: 600;
-  }
-  .ai-agents-intro .ai-agents-note {
-    margin-top: 0.7rem;
-    color: var(--color-muted);
-    font-size: 0.875rem;
-    line-height: 20px;
   }
 
   /* Cards in normal flow (phones, small tablets, short screens) */
@@ -350,15 +340,33 @@ const total = String(aiAgents.length).padStart(2, '0')
     .ai-agents-track[data-enhanced] {
       height: calc(100vh + (var(--stack-count) - 1) * 72vh + 36vh);
       padding-bottom: 0;
+      /* On tall screens the pinned block is taller than its content. The
+         next section is pulled up over that empty part, so there is no big
+         gap under the last card. */
+      margin-bottom: calc(
+        -1 *
+          max(
+            0px,
+            100svh - var(--site-header-height) -
+              var(--ai-agents-pinned-height, 680px)
+          )
+      );
     }
     [data-enhanced] .ai-agents-sticky {
       position: sticky;
-      top: var(--site-header-height);
+      /* Content starts at the top of the block, so it sits right under the
+         heading. Once pinned, it stays in the middle of the screen (never
+         higher than the header), so there is no big gap above or below. */
+      top: max(
+        var(--site-header-height),
+        calc((100svh - var(--ai-agents-pinned-height, 680px)) / 2)
+      );
       display: flex;
+      /* Full height, so the clip edge is at the bottom of the screen. */
       height: calc(100vh - var(--site-header-height));
       height: calc(100svh - var(--site-header-height));
       overflow: hidden;
-      align-items: safe center;
+      align-items: flex-start;
     }
     [data-enhanced] .ai-agents-sticky > .site-container {
       padding-block: clamp(1.25rem, 3vh, 2rem);

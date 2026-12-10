@@ -347,7 +347,7 @@ export const projects = [
     image: sChandImage,
     alt: 'S. Chand PRISM learning platform showing the Teacher Hub and Student Hub',
     description:
-      'We developed PRISM, a large web-based learning management system for S. Chand, one of India’s leading educational publishers. It supports digital education for students, teachers, administrators and content teams, turning traditional course material into an online learning service.',
+      'We developed PRISM, a large learning management system for S. Chand, one of India’s leading educational publishers. It supports digital education for students, teachers, administrators and content teams, turning traditional course material into an online learning service.',
     features: [
       'Student, teacher and admin portals',
       'Course and content management',
@@ -357,11 +357,12 @@ export const projects = [
       'Cloud-ready architecture',
     ],
     overview:
-      'A web-based learning management system for S. Chand with course content, assessments, progress tracking and subscriptions.',
+      'A learning management system for S. Chand with course content, assessments, progress tracking and subscriptions, for web, mobile, desktop and offline use.',
     technologies: ['Flutter', 'Dart', 'Node.js', 'TypeScript'],
     impact:
       'Portals for students, teachers and administrators on a cloud-ready platform.',
-    platforms: 'Web',
+    platforms:
+      'Web, mobile app, Windows, Linux, Mac, LAN build (online and offline)',
   },
   /* Hidden until we have a screenshot of Daiquiri: remove the comment
      marks to show it again.

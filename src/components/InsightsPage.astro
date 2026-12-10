@@ -38,9 +38,11 @@ const filterItems = [
         <p class="insights-hero-description hero-system__description">
           Explore practical insights, emerging technologies, and proven
           approaches to building digital products that solve real business
-          challenges and create lasting value. Written by the engineers and
-          leads who build our clients’ products, with guides, case studies and
-          lessons from real projects.
+          challenges and create lasting value.{' '}
+          <span class="insights-hero-extra">
+            Written by the engineers and leads who build our clients’ products,
+            with guides, case studies and lessons from real projects.
+          </span>
         </p>
         <div class="insights-hero-actions hero-system__actions">
           <a class="button button-primary" href="#article-archive">
@@ -346,6 +348,17 @@ const filterItems = [
 
   .insights-section-heading h2 {
     margin: 0;
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* Phones: smaller than the shared phone section title. */
+  @media (max-width: 639px) {
+    .insights-section-heading h2[id][id] {
+      font-size: 1.4rem !important;
+      line-height: 1.2 !important;
+    }
   }
 
   .insights-section-heading > p {
@@ -412,6 +425,13 @@ const filterItems = [
     }
     .insights-section-heading > p {
       max-width: 600px;
+    }
+  }
+
+  /* Phones: the last sentence of the hero paragraph is left out. */
+  @media (max-width: 700px) {
+    .insights-hero-extra {
+      display: none;
     }
   }
 

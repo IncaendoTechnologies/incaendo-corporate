@@ -1038,3 +1038,32 @@
   font-size: 0.75rem;
   line-height: 1.5;
 }
+
+/* AI page on phones: one size for every section heading, lead paragraph and
+   card description, so the sections read as one page. !important is used
+   because the component styles carry a higher specificity. The values match the
+   AI-assisted software development section. */
+@media (max-width: 560px) {
+  body .ai-applications .section-header h2,
+  body .ai-path h2,
+  body .ai-agents h2,
+  body .ai-capabilities .section-header h2 {
+    font-size: 1.6rem !important;
+    line-height: 1.2 !important;
+  }
+
+  body .ai-applications-lead,
+  body .ai-path .ai-workflow-lead,
+  body .ai-agents .ai-agents-intro > p,
+  body .ai-capabilities .ai-capabilities-heading > p {
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+  }
+
+  body .ai-path .ai-state-head > p,
+  body .application-description,
+  body .ai-agent-description {
+    font-size: 0.875rem !important;
+    line-height: 1.45 !important;
+  }
+}

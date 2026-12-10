@@ -1,0 +1,94 @@
+/* One type scale for phones, on every page except the hero and the footer.
+
+   Section title   25.6px (1.6rem)
+   Lead paragraph  15.2px (0.95rem)
+   Card title      16.8px (1.05rem)
+   Body / card text 14px  (0.875rem)
+
+   Small labels (eyebrows, badges, tags, grid captions) stay as they are.
+   !important is used because the page and component styles carry a higher
+   specificity than this file. Desktop is not affected. */
+@media (max-width: 639px) {
+  /* Section titles: every h2 that is not a card title, hero or footer. */
+  main
+    h2:not(
+      [class*='hero'] *,
+      [class*='card'] *,
+      footer *,
+      .contact-modal-overlay *
+    ):not([class*='card']) {
+    font-size: 1.6rem !important;
+    line-height: 1.2 !important;
+  }
+
+  main .careers-openings-status h2 {
+    font-size: 1.6rem !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Lead paragraphs under a section title. */
+  main .inc-section-lead,
+  main .section-intro,
+  main .section-header > p:not(.eyebrow),
+  main .services-section-heading > p:not(.eyebrow),
+  main .ai-intro-description,
+  main .industries-intro p:not(.eyebrow),
+  main .delivery-intro-copy,
+  main .portfolio-intro,
+  main .portfolio-intro p,
+  main .faq-section-desc,
+  main .inc-cta-text,
+  main .value-panel-message p:not(.eyebrow),
+  main .experience-message p:not(.eyebrow),
+  main .ai-closing-copy p:not(.eyebrow),
+  main .contact-direct-heading + p,
+  main .contact-direct-heading p:not(.eyebrow),
+  main .contact-workspace-heading > p:not(.eyebrow) {
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Card titles. */
+  main .service-card-top h3,
+  main .home-project-copy h3,
+  main .saas-product-name,
+  main .inc-card h3,
+  main .delivery-stage-head h3,
+  main .service-detail-copy h3,
+  main .project-row-copy h3,
+  main .team-row-title,
+  main .team-discipline h3,
+  main .faq-sidebar-card h3,
+  main .application-copy h3,
+  main .ai-agent-copy h3 {
+    font-size: 1.05rem !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Body and card text. */
+  main .service-card-copy,
+  main .saas-product-desc,
+  main .home-project-description,
+  main .service-detail-description,
+  main .service-detail-challenge,
+  main .delivery-stage p,
+  main .project-row-overview,
+  main .project-row-outcome,
+  main .insight-card-excerpt,
+  main .team-discipline p,
+  main .faq-answer,
+  main .faq-answer p,
+  main .inc-callout p,
+  main .faq-sidebar-card p,
+  main .careers-openings-status,
+  main .industries-cta {
+    font-size: 0.875rem !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Eyebrows always stay at 12px, even when inside a lead block. */
+  main p.eyebrow {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+}
