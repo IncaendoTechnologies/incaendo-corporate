@@ -796,19 +796,23 @@ import Card from './ui/Card.astro'
     );
   }
 
-  .ai-capabilities .ai-detail-card.card--role-effect:hover,
-  .ai-capabilities .ai-detail-card.card--role-effect:focus-within {
-    background-color: var(--navy);
-    border-color: rgb(238 93 16 / 58%);
-    box-shadow:
-      var(--shadow-2),
-      0 22px 38px -18px rgb(194 76 18 / 38%);
-    transform: translateY(-8px);
-  }
+  /* The hover look is for a mouse only. On a touch screen it would stick to
+     the card after a tap and break the design. */
+  @media (hover: hover) {
+    .ai-capabilities .ai-detail-card.card--role-effect:hover,
+    .ai-capabilities .ai-detail-card.card--role-effect:focus-within {
+      background-color: var(--navy);
+      border-color: rgb(238 93 16 / 58%);
+      box-shadow:
+        var(--shadow-2),
+        0 22px 38px -18px rgb(194 76 18 / 38%);
+      transform: translateY(-8px);
+    }
 
-  .ai-capabilities .ai-detail-card.card--role-effect:hover h3,
-  .ai-capabilities .ai-detail-card.card--role-effect:focus-within h3 {
-    color: #e8eef5;
+    .ai-capabilities .ai-detail-card.card--role-effect:hover h3,
+    .ai-capabilities .ai-detail-card.card--role-effect:focus-within h3 {
+      color: #e8eef5;
+    }
   }
 
   @media (max-width: 800px) {
