@@ -37,10 +37,7 @@ export const SUBMIT_FAILED_MESSAGE =
 export const HUBSPOT_FIELD_MAP = {
   name: 'full_name',
   email: 'email',
-  company: 'company',
   phone: 'phone',
-  topic: 'services',
-  budget: 'project_budget',
   message: 'project_details',
 }
 

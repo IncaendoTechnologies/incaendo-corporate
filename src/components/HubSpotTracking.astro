@@ -2,14 +2,30 @@
 // HubSpot tracking code (na2). It sets the first-party `hubspotutk` cookie,
 // which the contact form sends as `context.hutk` so HubSpot can link each
 // submission to the visitor's contact record and page history.
+//
+// The script is added once the page has settled (5 seconds after load) or at
+// the visitor's first touch, key press, click or scroll, whichever comes
+// first, so it does not compete with the page while it is loading.
 import { HUBSPOT_TRACKING_SCRIPT_URL } from '../scripts/hubspot-form.js'
 ---
 
-<script
-  is:inline
-  type="text/javascript"
-  id="hs-script-loader"
-  async
-  defer
-  src={HUBSPOT_TRACKING_SCRIPT_URL}
-></script>
+<script is:inline define:vars={{ src: HUBSPOT_TRACKING_SCRIPT_URL }}>
+  ;(function () {
+    var done = false
+    function load() {
+      if (done) return
+      done = true
+      var s = document.createElement('script')
+      s.id = 'hs-script-loader'
+      s.async = true
+      s.src = src
+      document.head.appendChild(s)
+    }
+    ;['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) {
+      addEventListener(e, load, { once: true, passive: true })
+    })
+    addEventListener('load', function () {
+      setTimeout(load, 5000)
+    })
+  })()
+</script>

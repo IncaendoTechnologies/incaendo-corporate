@@ -3,6 +3,14 @@
 Technical documentation for how the Incaendo corporate website's project
 inquiry form sends submissions to HubSpot.
 
+> **Update, 10 December 2026:** the form no longer has the Company name,
+> Service and Project budget fields, on the Contact page and in the popup
+> (one shared component, `ContactForm.astro`). The website now sends only
+> `full_name`, `email`, `phone` and `project_details`; `company`, `services`
+> and `project_budget` are no longer sent. The sections below that describe
+> those fields are kept for history. Make sure none of the three is required
+> in the HubSpot form, or HubSpot will reject the submission.
+
 |                           |                                                                                                                                                                                                                                                                               |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Repository**            | `incaendo-corp` (Astro 7 + Bootstrap 5, static build)                                                                                                                                                                                                                         |
