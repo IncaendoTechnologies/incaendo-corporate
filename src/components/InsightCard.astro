@@ -209,8 +209,8 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
   .insight-card-excerpt {
     margin: 0 0 1rem;
     color: var(--color-body);
-    font-size: 0.82rem;
-    line-height: 1.65;
+    font-size: 0.9375rem;
+    line-height: 1.6;
   }
 
   .insight-card-footer {
@@ -226,7 +226,7 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
   .insight-card-footer > p {
     margin: 0;
     color: var(--ink-muted);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     line-height: 1.45;
   }
 
@@ -236,8 +236,8 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
     align-items: center;
     gap: 0.35rem;
     color: var(--color-orange-text);
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: 0.9375rem;
+    font-weight: 700;
     transition: color 180ms ease;
   }
 
@@ -291,8 +291,15 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
   }
 
   .insight-card-lead .insight-card-excerpt {
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  /* The text block sits in the middle of the tall card, so there is no big
+     empty gap above the footer. */
+  .insight-card-lead .insight-card-footer {
+    margin-top: 0;
+    padding-top: 1.1rem;
   }
 
   .insight-card-featured .insight-card-content {
