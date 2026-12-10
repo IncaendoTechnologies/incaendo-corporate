@@ -1,5 +1,6 @@
 ---
 const GA_MEASUREMENT_ID = 'G-3PFC04MFBK'
+const ADS_ID = 'AW-16950555196'
 ---
 
 <!--
@@ -8,13 +9,14 @@ const GA_MEASUREMENT_ID = 'G-3PFC04MFBK'
   or at the visitor's first touch, key press, click or scroll, whichever
   comes first, so it does not compete with the page while it is loading.
 -->
-<script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+<script is:inline define:vars={{ GA_MEASUREMENT_ID, ADS_ID }}>
   window.dataLayer = window.dataLayer || []
   function gtag() {
     dataLayer.push(arguments)
   }
   gtag('js', new Date())
   gtag('config', GA_MEASUREMENT_ID)
+  gtag('config', ADS_ID)
   ;(function () {
     var done = false
     function load() {
