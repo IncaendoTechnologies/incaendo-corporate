@@ -340,6 +340,17 @@ const total = String(aiAgents.length).padStart(2, '0')
     .ai-agents-track[data-enhanced] {
       height: calc(100vh + (var(--stack-count) - 1) * 72vh + 36vh);
       padding-bottom: 0;
+      /* On tall screens the pinned block is taller than its content. The
+         next section is pulled up over that empty part, so there is no big
+         gap under the last card. */
+      margin-bottom: calc(
+        -1 *
+          max(
+            0px,
+            100svh - var(--site-header-height) -
+              var(--ai-agents-pinned-height, 680px)
+          )
+      );
     }
     [data-enhanced] .ai-agents-sticky {
       position: sticky;
