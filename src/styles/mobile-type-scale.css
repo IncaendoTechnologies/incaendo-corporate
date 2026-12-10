@@ -87,7 +87,8 @@
   }
 
   /* Eyebrows always stay at 12px, even when inside a lead block. */
-  main p.eyebrow {
+  main p.eyebrow,
+  main p.inc-eyebrow.inc-eyebrow.inc-eyebrow {
     font-size: 12px !important;
     line-height: 1.4 !important;
   }
