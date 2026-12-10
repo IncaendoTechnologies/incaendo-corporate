@@ -1049,6 +1049,12 @@ const workflowSteps = [
   }
 
   @media (max-width: 560px) {
+    /* Phones: each step shows only its label and the visual. The step title
+       and paragraph are left out. */
+    .ai-state-head h4,
+    .ai-state-head p {
+      display: none !important;
+    }
     .ai-workflow-step {
       grid-template-columns: 34px minmax(0, 1fr) 16px;
       align-items: center;
