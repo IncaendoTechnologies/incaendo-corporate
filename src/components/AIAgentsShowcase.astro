@@ -101,6 +101,23 @@ const total = String(aiAgents.length).padStart(2, '0')
 
 <script>
   import '../scripts/stacked-cards.js'
+
+  // The first two illustrations load with the page. The other eight are small
+  // SVGs (about 6 KB each); fetch them once the page is idle, so they are
+  // already there when the visitor swipes or scrolls to them.
+  const preloadAgentImages = () => {
+    document
+      .querySelectorAll<HTMLImageElement>('.ai-agent-media img[loading="lazy"]')
+      .forEach((img) => {
+        img.loading = 'eager'
+      })
+  }
+  const whenIdle = () =>
+    'requestIdleCallback' in window
+      ? window.requestIdleCallback(preloadAgentImages, { timeout: 4000 })
+      : window.setTimeout(preloadAgentImages, 2500)
+  if (document.readyState === 'complete') whenIdle()
+  else window.addEventListener('load', whenIdle, { once: true })
 </script>
 
 <style>
