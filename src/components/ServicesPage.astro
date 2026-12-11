@@ -506,6 +506,9 @@ import MoreOnMobile from './ui/MoreOnMobile.astro'
     line-height: 1.55;
   }
   .overview-card-link {
+    transition:
+      font-size var(--duration-fast) ease,
+      color var(--duration-fast) ease;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
@@ -584,7 +587,16 @@ import MoreOnMobile from './ui/MoreOnMobile.astro'
       :global(.service-overview-card:hover .overview-card-link),
     .services-overview-grid
       :global(.service-overview-card:focus-within .overview-card-link) {
-      color: var(--orange);
+      color: #e8eef5;
+    }
+    /* Pointing at "View service" itself: white, bolder, larger, underlined */
+    .services-overview-grid
+      :global(.service-overview-card .overview-card-link:hover) {
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 5px;
     }
     .services-overview-grid
       :global(.service-overview-card:hover .inc-card-icon),
