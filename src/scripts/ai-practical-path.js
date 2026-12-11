@@ -34,9 +34,19 @@ function setupPracticalCardSync() {
     const cardsRect = cardsWrap.getBoundingClientRect()
     const demoRect = demoCard.getBoundingClientRect()
     const vh = window.innerHeight
+    // The fixed header covers the top of the page, so the block is framed
+    // just below it (hint line and all five cards visible).
+    const headerHeight =
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          '--site-header-height',
+        ),
+      ) || 73
+    const frameTop = headerHeight + 28
 
     // Check if both cards and demo are already comfortably framed
-    const isCardsTopVisible = cardsRect.top >= 5 && cardsRect.top <= 80
+    const isCardsTopVisible =
+      cardsRect.top >= frameTop - 20 && cardsRect.top <= frameTop + 40
     const isDemoBottomVisible =
       demoRect.bottom <= vh - 10 && demoRect.bottom >= vh * 0.6
     if (isCardsTopVisible && isDemoBottomVisible) {
@@ -49,17 +59,17 @@ function setupPracticalCardSync() {
     const blockHeight = blockBottom - blockTop
 
     let targetScrollY
-    if (blockHeight <= vh - 20) {
-      // Position cards near the top with a subtle margin so the entire visual demo card fits fully below
-      const topGap = Math.min(20, Math.max(10, (vh - blockHeight) * 0.2))
-      targetScrollY = blockTop - topGap
+    if (blockHeight <= vh - frameTop - 16) {
+      // The whole block (cards + visual) fits: start it just under the header
+      targetScrollY = blockTop - frameTop
     } else if (window.matchMedia('(max-width: 640px)').matches) {
       // Phones: bring the top of the architecture panel into view so the
       // change the visitor just asked for is what they see.
       targetScrollY = demoRect.top + window.scrollY - 12
     } else {
-      // If vertical viewport is tighter, ensure the bottom of the visual demo card is fully visible
-      targetScrollY = blockBottom - vh + 16
+      // Tighter screens: still start under the header so the hint and all
+      // five cards show; the lower part of the visual scrolls into view.
+      targetScrollY = blockTop - frameTop
     }
 
     window.scrollTo({
