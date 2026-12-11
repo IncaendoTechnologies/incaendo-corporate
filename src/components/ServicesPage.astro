@@ -943,10 +943,30 @@ import MoreOnMobile from './ui/MoreOnMobile.astro'
     .services-overview-grid > :global(*) {
       flex: 0 0 72%;
       scroll-snap-align: start;
-      min-height: 200px;
+      min-height: 0;
+    }
+    /* Compact cards on phones */
+    .services-overview-grid :global(.service-overview-card.card--role-effect) {
+      padding: 1rem;
+    }
+    .overview-card-top {
+      margin-bottom: 0.7rem;
+    }
+    .services-overview-grid :global(.service-overview-card .inc-card-icon) {
+      width: 34px;
+      height: 34px;
+    }
+    .overview-card-title {
+      margin-bottom: 0.35rem;
+      font-size: 1.0625rem;
     }
     .overview-card-copy {
+      margin-bottom: 0.7rem;
       font-size: 0.75rem;
+      line-height: 1.5;
+    }
+    .overview-card-link {
+      padding-top: 0.5rem;
     }
     /* "What the work can include": a swipe strip. Each card reads number
        and name, picture, title, then a "Show details" fold. */
