@@ -589,6 +589,13 @@ import MoreOnMobile from './ui/MoreOnMobile.astro'
       :global(.service-overview-card:focus-within .overview-card-link) {
       color: #e8eef5;
     }
+    /* The arrow turns white with the link while the card is hovered */
+    .services-overview-grid
+      :global(.service-overview-card:hover .overview-card-link b),
+    .services-overview-grid
+      :global(.service-overview-card:focus-within .overview-card-link b) {
+      color: #fff;
+    }
     /* Pointing at "View service" itself: white, bolder, larger, underlined */
     .services-overview-grid
       :global(.service-overview-card .overview-card-link:hover) {
