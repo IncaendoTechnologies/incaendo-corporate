@@ -72,9 +72,9 @@ const leadershipRows = [
         together to turn complex challenges into thoughtful, reliable
         technology.
       </p>
-      <div class="team-hero-actions hero-system__actions">
+      <div class="team-hero-actions hero-system__actions hero-system__actions--pair hero-system__actions--show-arrows">
         <a class="button button-primary" href="#team-directory">
-          Meet the team <span aria-hidden="true">↘</span>
+          Meet the team <span aria-hidden="true">↓</span>
         </a>
         <a
           class="button button-outline button-liquid"
@@ -249,7 +249,10 @@ const leadershipRows = [
   </div>
 </section>
 
-<section class="contact-value-section" aria-labelledby="team-cta-title">
+<section
+  class="contact-value-section team-value-section"
+  aria-labelledby="team-cta-title"
+>
   <div class="site-container">
     <NavyValuePanel
       stat="14 +"
@@ -278,11 +281,7 @@ const leadershipRows = [
         },
       ]}
     >
-      <Fragment slot="stat-label">
-        years building
-        <br />
-        software
-      </Fragment>
+      <Fragment slot="stat-label">years building software</Fragment>
       <Fragment slot="title">
         The right <span>People</span> for the <span>work ahead</span>.
       </Fragment>
@@ -651,6 +650,44 @@ const leadershipRows = [
     }
     .team-expertise-heading {
       margin-bottom: 1.25rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .team-value-section :global(.value-panel) {
+      gap: 1.25rem;
+      padding: 1.25rem;
+    }
+    .team-value-section :global(.value-panel-stat) {
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: center;
+      column-gap: 1rem;
+    }
+    .team-value-section :global(.value-panel-stat > span) {
+      grid-row: auto;
+      font-size: 3.5rem;
+      letter-spacing: -0.08em;
+      word-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .team-value-section :global(.value-panel-stat small) {
+      grid-row: 1;
+      grid-column: 2;
+      justify-self: stretch;
+      align-self: center;
+      min-width: 0;
+      margin: 0;
+      font-size: 0.625rem;
+      letter-spacing: 0.08em;
+      line-height: 1.35;
+    }
+    .team-value-section :global(.value-panel-stat i) {
+      grid-column: 1 / -1;
+      width: 2.5rem;
+      margin-top: 0.65rem;
+    }
+    .team-value-section :global(.value-panel-points) {
+      gap: 0.9rem;
     }
   }
 </style>

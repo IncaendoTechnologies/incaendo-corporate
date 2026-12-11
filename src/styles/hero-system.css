@@ -364,4 +364,10 @@
   .hero-system__actions--pair .button > span[aria-hidden='true'] {
     display: none;
   }
+  .hero-system.hero-system--split
+    .hero-system__actions--pair.hero-system__actions--show-arrows
+    .button
+    > span[aria-hidden='true'] {
+    display: inline;
+  }
 }
