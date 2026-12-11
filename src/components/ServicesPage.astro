@@ -314,10 +314,15 @@ import MoreOnMobile from './ui/MoreOnMobile.astro'
                       : 'noopener noreferrer'
                   }
                 >
-                  {service.linkLabel}{' '}
-                  <span class="link-arrow" aria-hidden="true">
-                    →
-                  </span>
+                  {service.linkLabel}
+                  {service.link !== '/contact' && (
+                    <>
+                      {' '}
+                      <span class="link-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </>
+                  )}
                 </a>
               </MoreOnMobile>
             </div>
@@ -739,7 +744,8 @@ import MoreOnMobile from './ui/MoreOnMobile.astro'
   .service-detail-link {
     margin-top: 1rem;
     color: var(--color-orange-text);
-    font-size: 0.78rem;
+    font-size: 1rem;
+    font-weight: 700;
   }
   /* The visuals are drawn 3:2 (components/services). */
   .service-detail-visual {
@@ -1014,10 +1020,12 @@ import MoreOnMobile from './ui/MoreOnMobile.astro'
     }
     .service-detail-copy h3 {
       order: 3;
-      /* Two lines of room, so every card is the same height. */
-      min-height: 52px;
+      /* One line, so "Show details" sits right under the title. The longest
+         title ("Custom software development") fits on one line at this size. */
+      min-height: 26px;
       margin: 0 0.3rem;
-      font-size: 1.05rem;
+      /* !important: beats the phone card-title size so it stays one line */
+      font-size: 0.92rem !important;
       line-height: 26px;
     }
     .service-detail-description-main {
