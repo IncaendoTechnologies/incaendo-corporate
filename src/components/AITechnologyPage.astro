@@ -289,7 +289,7 @@ import Card from './ui/Card.astro'
       >
         <span>Where ideas become impact</span>
         <span class="link-arrow" aria-hidden="true">
-          →
+          ↗
         </span>
       </a>
     </div>
@@ -709,8 +709,12 @@ import Card from './ui/Card.astro'
   }
   /* Box and hover lift come from the shared Card (md, outline, lift). */
   .ai-detail-card {
-    min-height: 250px;
+    min-height: 0;
     border: 1px solid rgb(255 255 255 / 14%);
+  }
+  /* Compact cards: less padding and tighter gaps between the parts */
+  .ai-capabilities .ai-detail-card.card--role-effect {
+    padding: 1.1rem;
   }
   .ai-card-meta {
     display: flex;
@@ -718,7 +722,7 @@ import Card from './ui/Card.astro'
     justify-content: space-between;
     min-height: 36px;
     gap: 0.8rem;
-    margin-bottom: 1.35rem;
+    margin-bottom: 0.85rem;
     color: var(--color-orange-text);
     font-size: 0.75rem;
     font-weight: 800;
@@ -762,7 +766,7 @@ import Card from './ui/Card.astro'
     word-spacing: normal;
   }
   .ai-detail-card > p {
-    margin-bottom: 1.1rem;
+    margin-bottom: 0.8rem;
     color: var(--on-navy);
     opacity: 0.85;
     font-size: var(--type-card-text-size);
@@ -770,7 +774,7 @@ import Card from './ui/Card.astro'
   }
   .ai-includes {
     margin-top: auto;
-    padding-top: 0.8rem;
+    padding-top: 0.6rem;
     border-top: 1px solid rgb(255 255 255 / 20%);
   }
   .ai-includes > span {
