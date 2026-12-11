@@ -742,10 +742,20 @@ import MoreOnMobile from './ui/MoreOnMobile.astro'
     line-height: 1.45;
   }
   .service-detail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     margin-top: 1rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-md);
+    background: var(--orange-soft);
     color: var(--color-orange-text);
     font-size: 1rem;
     font-weight: 700;
+    transition: background-color var(--duration-fast) ease;
+  }
+  .service-detail-link:hover {
+    background: rgb(238 93 16 / 18%);
   }
   /* The visuals are drawn 3:2 (components/services). */
   .service-detail-visual {
