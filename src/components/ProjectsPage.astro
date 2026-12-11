@@ -264,7 +264,7 @@ const filterItems = projectCategories.map((category, index) => ({
       ))}
     </div>
     <div
-      class="project-swipe-dots"
+      class="project-swipe-dots mobile-swipe-dots"
       data-project-count
       role="group"
       aria-label="Project position"
@@ -328,7 +328,7 @@ const filterItems = projectCategories.map((category, index) => ({
           ...shown.map((_, dot) => {
             const button = document.createElement('button')
             button.type = 'button'
-            button.className = 'project-swipe-dot'
+            button.className = 'mobile-swipe-dot'
             button.setAttribute('aria-label', `Go to project ${dot + 1}`)
             button.addEventListener('click', () => {
               list.scrollTo({
@@ -910,45 +910,7 @@ const filterItems = projectCategories.map((category, index) => ({
   }
 
   /* Phones: the case studies sit side by side in one swipe strip */
-  .project-swipe-dots {
-    display: none;
-  }
   @media (max-width: 700px) {
-    .project-swipe-dots {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 2px;
-      margin-top: 0.25rem;
-    }
-    /* A small dot, with a larger tap area around it */
-    .project-swipe-dots :global(.project-swipe-dot) {
-      position: relative;
-      width: 12px;
-      height: 24px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-    }
-    .project-swipe-dots :global(.project-swipe-dot)::before {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgb(15 33 54 / 22%);
-      content: '';
-      transform: translate(-50%, -50%);
-      transition:
-        width 200ms var(--ease-out),
-        background 200ms var(--ease-out);
-    }
-    .project-swipe-dots :global(.project-swipe-dot.is-active)::before {
-      width: 16px;
-      background: var(--orange);
-    }
     .project-list {
       display: flex;
       align-items: flex-start;

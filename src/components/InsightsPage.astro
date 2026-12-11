@@ -75,7 +75,11 @@ const filterItems = [
           from choosing a tech stack to automating real operations.
         </p>
       </header>
-      <div class="insights-featured-grid reveal" data-reveal-stagger>
+      <div
+        class="insights-featured-grid reveal mobile-swipe-track"
+        data-reveal-stagger
+        data-insights-featured-track
+      >
         {[heroArticle, ...featuredArticles].map((article, index) => (
           <InsightCard
             article={article}
@@ -84,6 +88,12 @@ const filterItems = [
           />
         ))}
       </div>
+      <div
+        class="mobile-swipe-dots"
+        data-insights-featured-dots
+        role="group"
+        aria-label="Featured insight position"
+      ></div>
     </div>
   </section>
 
@@ -115,7 +125,7 @@ const filterItems = [
 
       <div class="insights-latest-layout">
         <div
-          class="insights-latest-grid reveal"
+          class="insights-latest-grid reveal mobile-swipe-track"
           data-reveal-stagger
           data-insights-latest
         >
@@ -123,6 +133,12 @@ const filterItems = [
             <InsightCard article={article} variant="standard" target="_blank" />
           ))}
         </div>
+        <div
+          class="mobile-swipe-dots"
+          data-insights-archive-dots
+          role="group"
+          aria-label="Article position"
+        ></div>
         <p class="insights-empty-state" data-insights-empty hidden>
           No sample articles match that filter. Clear the filters or try another
           topic.
@@ -141,6 +157,8 @@ const filterItems = [
 
 <script>
   const PAGE_SIZE = 6
+  const phoneQuery = window.matchMedia('(max-width: 700px)')
+  const pageSize = () => (phoneQuery.matches ? 1000 : PAGE_SIZE)
 
   const setupInsights = () => {
     const page = document.querySelector('.insights-page')
@@ -165,6 +183,15 @@ const filterItems = [
           featureSection.querySelectorAll('[data-insight-card]'),
         ).filter((el) => el instanceof HTMLElement)
       : []
+    const featureList = featureSection?.querySelector(
+      '[data-insights-featured-track]',
+    )
+    const featureDots = featureSection?.querySelector(
+      '[data-insights-featured-dots]',
+    )
+    const archiveDots = archive?.parentElement.querySelector(
+      '[data-insights-archive-dots]',
+    )
     const pagination = page.querySelector('[data-insights-pagination]')
     const pageNumbers = page.querySelector('[data-insights-page-numbers]')
     const prevButton = page.querySelector('[data-insights-page-prev]')
@@ -175,6 +202,112 @@ const filterItems = [
 
     let activeCategory = 'all'
     let currentPage = 1
+
+    const balanceCardExcerpts = (cards) => {
+      const visibleCards = cards.filter((card) => !card.hidden)
+      const measurements = visibleCards
+        .map((card) => {
+          const heading = card.querySelector('h2')
+          const excerpt = card.querySelector('.insight-card-excerpt')
+          if (!(heading instanceof HTMLElement) || !(excerpt instanceof HTMLElement))
+            return null
+          const headingStyle = getComputedStyle(heading)
+          const excerptStyle = getComputedStyle(excerpt)
+          const headingLineHeight = parseFloat(headingStyle.lineHeight)
+          const excerptLineHeight = parseFloat(excerptStyle.lineHeight)
+          if (!headingLineHeight || !excerptLineHeight) return null
+          return {
+            excerpt,
+            headingHeight: heading.getBoundingClientRect().height,
+            excerptLineHeight,
+          }
+        })
+        .filter(Boolean)
+
+      if (!phoneQuery.matches || measurements.length === 0) {
+        measurements.forEach(({ excerpt }) =>
+          excerpt.style.removeProperty('--insight-excerpt-lines'),
+        )
+        return
+      }
+
+      const tallestHeading = Math.max(
+        ...measurements.map(({ headingHeight }) => headingHeight),
+      )
+      measurements.forEach(
+        ({ excerpt, headingHeight, excerptLineHeight }) => {
+          const lines = Math.max(
+            3,
+            Math.ceil(
+              (tallestHeading + excerptLineHeight * 3 - headingHeight) /
+                excerptLineHeight,
+            ),
+          )
+          excerpt.style.setProperty('--insight-excerpt-lines', String(lines))
+        },
+      )
+    }
+
+    const updateSwipeDots = (list, counter, cards, label) => {
+      if (!(list instanceof HTMLElement) || !(counter instanceof HTMLElement))
+        return
+      const shown = cards.filter((card) => !card.hidden)
+      const gap = parseFloat(getComputedStyle(list).columnGap) || 0
+      const step = shown.length ? shown[0].offsetWidth + gap : 1
+      const index = shown.length
+        ? Math.min(
+            shown.length - 1,
+            Math.max(0, Math.round(list.scrollLeft / step)),
+          )
+        : 0
+
+      if (counter.children.length !== shown.length) {
+        counter.replaceChildren(
+          ...shown.map((_, dot) => {
+            const button = document.createElement('button')
+            button.type = 'button'
+            button.className = 'mobile-swipe-dot'
+            button.setAttribute('aria-label', `Go to ${label} ${dot + 1}`)
+            button.addEventListener('click', () => {
+              const currentShown = cards.filter((card) => !card.hidden)
+              const currentGap =
+                parseFloat(getComputedStyle(list).columnGap) || 0
+              const currentStep = currentShown.length
+                ? currentShown[0].offsetWidth + currentGap
+                : 1
+              list.scrollTo({
+                left: dot * currentStep,
+                behavior: reducedMotion ? 'auto' : 'smooth',
+              })
+            })
+            return button
+          }),
+        )
+      }
+
+      Array.from(counter.children).forEach((dot, position) => {
+        dot.classList.toggle('is-active', position === index)
+        if (position === index) dot.setAttribute('aria-current', 'true')
+        else dot.removeAttribute('aria-current')
+      })
+    }
+
+    featureList?.addEventListener(
+      'scroll',
+      () =>
+        updateSwipeDots(
+          featureList,
+          featureDots,
+          featureCards,
+          'featured insight',
+        ),
+      { passive: true },
+    )
+    archive?.addEventListener(
+      'scroll',
+      () => updateSwipeDots(archive, archiveDots, archiveCards, 'article'),
+      { passive: true },
+    )
 
     const update = (scrollToGrid = false) => {
       // Featured highlights: plain category filter, same as before pagination.
@@ -199,10 +332,10 @@ const filterItems = [
           (activeCategory === 'all' ||
             card.dataset.insightCategory === activeCategory),
       )
-      const totalPages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE))
+      const totalPages = Math.max(1, Math.ceil(matches.length / pageSize()))
       currentPage = Math.min(Math.max(currentPage, 1), totalPages)
-      const start = (currentPage - 1) * PAGE_SIZE
-      const end = start + PAGE_SIZE
+      const start = (currentPage - 1) * pageSize()
+      const end = start + pageSize()
 
       archiveCards.forEach((card) => {
         if (card instanceof HTMLElement) {
@@ -211,6 +344,9 @@ const filterItems = [
             matchIndex === -1 || matchIndex < start || matchIndex >= end
         }
       })
+
+      balanceCardExcerpts(featureCards)
+      balanceCardExcerpts(archiveCards)
 
       if (archive instanceof HTMLElement) archive.hidden = matches.length === 0
       if (empty instanceof HTMLElement) empty.hidden = matches.length !== 0
@@ -248,6 +384,14 @@ const filterItems = [
         }
       }
 
+      updateSwipeDots(
+        featureList,
+        featureDots,
+        featureCards,
+        'featured insight',
+      )
+      updateSwipeDots(archive, archiveDots, archiveCards, 'article')
+
       if (scrollToGrid && archive instanceof HTMLElement) {
         archive.scrollIntoView({
           behavior: reducedMotion ? 'auto' : 'smooth',
@@ -275,6 +419,8 @@ const filterItems = [
             }
           })
           currentPage = 1
+          if (featureList instanceof HTMLElement) featureList.scrollLeft = 0
+          if (archive instanceof HTMLElement) archive.scrollLeft = 0
           update()
         })
       }
@@ -291,9 +437,30 @@ const filterItems = [
           }
         })
         currentPage = 1
+        if (featureList instanceof HTMLElement) featureList.scrollLeft = 0
+        if (archive instanceof HTMLElement) archive.scrollLeft = 0
         update()
       })
     }
+    phoneQuery.addEventListener('change', () => {
+      currentPage = 1
+      if (featureList instanceof HTMLElement) featureList.scrollLeft = 0
+      if (archive instanceof HTMLElement) archive.scrollLeft = 0
+      update()
+    })
+    window.addEventListener(
+      'resize',
+      () => {
+        if (!phoneQuery.matches) return
+        balanceCardExcerpts(featureCards)
+        balanceCardExcerpts(archiveCards)
+      },
+      { passive: true },
+    )
+    document.fonts?.ready.then(() => {
+      balanceCardExcerpts(featureCards)
+      balanceCardExcerpts(archiveCards)
+    })
     prevButton?.addEventListener('click', () => {
       if (currentPage > 1) {
         currentPage -= 1
@@ -417,6 +584,74 @@ const filterItems = [
     }
   }
 
+  @media (max-width: 700px) {
+    .insights-featured-grid.mobile-swipe-track,
+    .insights-latest-grid.mobile-swipe-track {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 0.75rem;
+      margin-inline: calc(var(--space-5) * -1);
+      padding: 2px var(--space-5) 1rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: var(--space-5);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .insights-featured-grid::-webkit-scrollbar,
+    .insights-latest-grid::-webkit-scrollbar {
+      display: none;
+    }
+    .insights-featured-grid.mobile-swipe-track > :global(.insight-card),
+    .insights-latest-grid.mobile-swipe-track > :global(.insight-card) {
+      flex: 0 0 86%;
+      height: auto;
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+    .insights-featured-grid :global(.insight-card-excerpt),
+    .insights-latest-grid :global(.insight-card-excerpt) {
+      margin: 0 0 0.75rem;
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: var(--insight-excerpt-lines, 3);
+      line-clamp: var(--insight-excerpt-lines, 3);
+    }
+    .insights-featured-grid :global(.insight-card-footer),
+    .insights-featured-grid :global(.insight-card-lead .insight-card-footer),
+    .insights-latest-grid :global(.insight-card-footer) {
+      height: 6.875rem;
+      min-height: 6.875rem;
+      box-sizing: border-box;
+      margin-top: auto;
+    }
+    .insights-archive-section :global(.ui-filter-toolbar) {
+      margin-bottom: 0.75rem;
+      padding: 0.45rem;
+    }
+    .insights-archive-section :global(.ui-filter-meta) {
+      display: none;
+    }
+    .insights-archive-section :global(.ui-filter-chips) {
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .insights-archive-section :global(.ui-filter-chips::-webkit-scrollbar) {
+      display: none;
+    }
+    .insights-archive-section :global(.ui-filter-chip) {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+  }
+
   @media (max-width: 800px) {
     .insights-section-heading {
       align-items: flex-start;
@@ -432,15 +667,6 @@ const filterItems = [
   @media (max-width: 700px) {
     .insights-hero-extra {
       display: none;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .insights-featured-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .insights-latest-grid > :global(.insight-card) {
-      flex-basis: 100%;
     }
   }
 </style>

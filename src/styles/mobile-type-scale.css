@@ -22,7 +22,7 @@
   }
 
   main .careers-openings-status h2 {
-    font-size: 1.6rem !important;
+    font-size: 1.35rem !important;
     line-height: 1.2 !important;
   }
 
@@ -81,6 +81,7 @@
   main .inc-callout p,
   main .faq-sidebar-card p,
   main .careers-openings-status,
+  main .careers-openings-status p,
   main .industries-cta {
     font-size: 0.875rem !important;
     line-height: 1.45 !important;

@@ -238,8 +238,12 @@ const href = `/insights/${article.slug}/`
     }
   }
 
-  /* Phones: the panel sits under the cover, overlapping it a little */
+  /* Phones: the cover and article panel scale together */
   @media (max-width: 600px) {
+    .insights-hero-latest {
+      width: 90%;
+      margin-inline: auto;
+    }
     .latest-post {
       padding-bottom: 0;
     }

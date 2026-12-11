@@ -12,7 +12,10 @@ const linkRel = target === '_blank' ? rel || 'noopener noreferrer' : rel
 ---
 
 <article
-  class:list={['insight-card', `insight-card-${variant}`]}
+  class:list={[
+    'insight-card',
+    `insight-card-${variant}`,
+  ]}
   data-insight-card
   data-insight-category={categoryKey}
   data-reveal-item={variant !== 'hero' ? '' : undefined}

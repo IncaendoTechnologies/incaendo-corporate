@@ -17,14 +17,24 @@ import {
   breadcrumbs={[{ name: 'Home', path: '/' }]}
   breadcrumbLabel="Terms & Conditions"
 >
-  <main id="main-content" class="legal-page">
+  <main id="main-content" class="legal-page terms-and-conditions-page">
     <!-- =========================
          HERO
     ========================= -->
     <LegalHero
       headingId="terms-hero-heading"
-      titleLead="Terms &"
-      titleAccent="conditions."
+      titleLead=""
+      titleAccent=""
+      titleLines={[
+        'The Guidelines Behind',
+        'Our Partnership Building',
+        'Trust Through Clear Agreements',
+      ]}
+      titleFirstLead="The"
+      titleFirstAccent="Guidelines Behind"
+      titleThirdLead="Trust Through "
+      titleThirdAccent="Clear Agreements"
+      buttonClass="button--compact-phone"
       description="These terms explain the rules and conditions that apply when you access and use Incaendo's website, products and technology services."
       doc={{
         icon: ScrollText,
@@ -492,6 +502,29 @@ import {
     </section>
   </main>
 </BaseLayout>
+
+<style>
+  .terms-and-conditions-page :global(.legal-hero .hero-system__title) {
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 767px) {
+    .terms-and-conditions-page :global(.legal-hero .hero-system__title) {
+      font-size: 1.375rem;
+      white-space: nowrap;
+    }
+
+    .terms-and-conditions-page :global(.legal-hero .hero-system__actions) {
+      align-items: flex-start;
+    }
+
+    .terms-and-conditions-page :global(.legal-hero .hero-system__actions .button) {
+      width: auto;
+      flex: 0 0 auto;
+      justify-content: center;
+    }
+  }
+</style>
 
 <style>
   .legal-page {

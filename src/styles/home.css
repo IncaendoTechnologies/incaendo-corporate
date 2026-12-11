@@ -76,7 +76,7 @@
 }
 @media (max-width: 700px) {
   .hero-section {
-    --hero-system-pad-top: 1rem;
+    --hero-system-pad-top: 1.25rem;
     --hero-system-pad-bottom: 1.25rem;
     --hero-system-gap: 1rem;
   }
@@ -477,7 +477,7 @@
   main.home-page .home-projects-section,
   main.home-page .saas-section,
   main.home-page .section-faq {
-    padding-block: var(--space-5);
+    padding-block: 1.75rem;
   }
   main.home-page .awards-section .award-card {
     --award-image-height: 8rem;
