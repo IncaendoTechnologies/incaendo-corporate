@@ -1,0 +1,371 @@
+---
+const values = [
+  {
+    number: '01',
+    title: 'Thoughtful engineering',
+    description:
+      'We build software carefully, choosing the simplest approach that solves the real problem. Every decision considers long-term maintainability.',
+  },
+  {
+    number: '02',
+    title: 'Honest communication',
+    description:
+      'We share progress, constraints and trade-offs openly. Clients and teammates hear the same story, clearly and on time.',
+  },
+  {
+    number: '03',
+    title: 'Reliability over speed',
+    description:
+      'We prefer to deliver something that works well over something delivered fast. Deadlines matter, but so does quality.',
+  },
+  {
+    number: '04',
+    title: 'Continuous learning',
+    description:
+      'Technology changes quickly. We invest in learning new tools and approaches so our work stays current and practical.',
+  },
+]
+
+const milestones = [
+  { year: '2012', event: 'Founded in Noida, Uttar Pradesh' },
+  { year: '2014', event: 'Delivered first enterprise-scale platform' },
+  { year: '2017', event: 'Expanded into mobile app development' },
+  { year: '2019', event: 'ISO 9001:2015 certified' },
+  { year: '2021', event: 'Launched AI and automation practice' },
+  { year: '2023', event: 'Released NitiPulse, our own HR platform' },
+]
+---
+
+<section
+  class="about-hero page-intro hero-system"
+  aria-labelledby="about-page-heading"
+>
+  <div class="site-container hero-system__inner">
+    <div class="about-hero-copy hero-system__copy">
+      <h1 id="about-page-heading" class="hero-system__title">
+        Building software{' '}
+        <span class="hero-system__accent">since 2012.</span>
+      </h1>
+      <p class="page-intro-description hero-system__description">
+        Incaendo is a software development company based in Noida, India. We
+        build custom software, web and mobile applications, AI solutions and
+        cloud platforms for startups, SMEs and enterprises.
+      </p>
+      <div class="hero-system__actions">
+        <a class="button button-primary" href="/teams">
+          Meet the team <span aria-hidden="true">→</span>
+        </a>
+        <a class="button button-outline" href="/contact">
+          Get in touch <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-story section" aria-labelledby="about-story-heading">
+  <div class="site-container">
+    <div class="about-story-grid reveal">
+      <div class="about-story-content">
+        <span class="section-label">Our story</span>
+        <h2 id="about-story-heading">
+          From a small team to a full-service technology company
+        </h2>
+        <p>
+          Incaendo Technologies was founded in 2012 with a straightforward goal:
+          build reliable software that helps businesses operate better. We
+          started as a small team of engineers in Noida, working closely with
+          early clients who needed practical digital solutions.
+        </p>
+        <p>
+          Over the years, we have grown into a company that covers the full
+          range of modern software development — from web and mobile
+          applications to AI integrations, enterprise platforms and cloud
+          infrastructure. Our team now includes engineers, architects, quality
+          analysts, designers and business professionals who bring different
+          skills together on every project.
+        </p>
+        <p>
+          We work with startups building their first product, SMEs modernising
+          their operations and enterprises connecting complex systems. What
+          stays the same across all of them is how we work: clearly, carefully
+          and with the long term in mind.
+        </p>
+      </div>
+      <div class="about-story-stats">
+        <div class="about-stat">
+          <span class="about-stat-number">12+</span>
+          <span class="about-stat-label">Years in business</span>
+        </div>
+        <div class="about-stat">
+          <span class="about-stat-number">50+</span>
+          <span class="about-stat-label">Projects delivered</span>
+        </div>
+        <div class="about-stat">
+          <span class="about-stat-number">6</span>
+          <span class="about-stat-label">Service areas</span>
+        </div>
+        <div class="about-stat">
+          <span class="about-stat-number">1</span>
+          <span class="about-stat-label">Own product (NitiPulse)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section
+  class="about-values section section-soft"
+  aria-labelledby="about-values-heading"
+>
+  <div class="site-container">
+    <div class="about-values-header reveal">
+      <span class="section-label">What guides us</span>
+      <h2 id="about-values-heading">Our values</h2>
+      <p>
+        These are the principles behind how we work, hire, and make decisions.
+      </p>
+    </div>
+    <div class="about-values-grid">
+      {
+        values.map((value) => (
+          <div class="about-value-card reveal">
+            <span class="about-value-number">{value.number}</span>
+            <h3>{value.title}</h3>
+            <p>{value.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section
+  class="about-milestones section"
+  aria-labelledby="about-milestones-heading"
+>
+  <div class="site-container">
+    <div class="about-milestones-header reveal">
+      <span class="section-label">Key moments</span>
+      <h2 id="about-milestones-heading">Our journey</h2>
+    </div>
+    <ol class="about-timeline" role="list">
+      {
+        milestones.map((milestone) => (
+          <li class="about-timeline-item reveal">
+            <span class="about-timeline-year">{milestone.year}</span>
+            <span class="about-timeline-event">{milestone.event}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="about-cta section section-soft">
+  <div class="site-container">
+    <div class="about-cta-card reveal">
+      <h2>Want to work with us?</h2>
+      <p>
+        Whether you have a project in mind or want to explore what's possible,
+        we're happy to talk.
+      </p>
+      <div class="about-cta-actions">
+        <a class="button button-primary" href="/contact">
+          Start a conversation <span aria-hidden="true">→</span>
+        </a>
+        <a class="button button-outline" href="/projects">
+          See our work <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Story section */
+  .about-story-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .about-story-content p {
+    max-width: 640px;
+    color: var(--color-body);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .about-story-content p + p {
+    margin-top: 1rem;
+  }
+
+  .about-story-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .about-stat {
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border-radius: var(--radius-large);
+    background: var(--surface-soft);
+    text-align: center;
+  }
+
+  .about-stat-number {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--color-orange-text);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .about-stat-label {
+    color: var(--color-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* Values */
+  .about-values-header {
+    max-width: 540px;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .about-values-header p {
+    max-width: 480px;
+    margin-top: 0.75rem;
+    color: var(--color-body);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+  }
+
+  .about-value-card {
+    padding: clamp(1.2rem, 2.5vw, 1.8rem);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-1);
+  }
+
+  .about-value-number {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--color-orange-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .about-value-card h3 {
+    margin: 0 0 0.6rem;
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  }
+
+  .about-value-card p {
+    margin: 0;
+    color: var(--color-body);
+    font-size: 0.85rem;
+    line-height: 1.65;
+  }
+
+  /* Milestones */
+  .about-milestones-header {
+    max-width: 480px;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .about-timeline {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-timeline-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    padding: clamp(1rem, 2vw, 1.4rem) 0;
+    border-bottom: 1px solid rgb(15 33 54 / 8%);
+  }
+
+  .about-timeline-item:first-child {
+    border-top: 1px solid rgb(15 33 54 / 8%);
+  }
+
+  .about-timeline-year {
+    color: var(--color-orange-text);
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .about-timeline-event {
+    color: var(--color-navy);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  /* CTA */
+  .about-cta-card {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .about-cta-card h2 {
+    margin: 0 0 0.75rem;
+  }
+
+  .about-cta-card p {
+    margin: 0 0 1.5rem;
+    color: var(--color-body);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .about-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  /* Responsive */
+  @media (max-width: 899px) {
+    .about-story-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-values-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 599px) {
+    .about-values-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-story-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-timeline-item {
+      grid-template-columns: 80px 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

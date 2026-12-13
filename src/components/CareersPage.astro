@@ -63,7 +63,8 @@ import CareersHeroDesk from './CareersHeroDesk.astro'
         </h2>
         <p>
           We’ll publish roles here when the details and application process are
-          ready. We don’t collect CVs through this site yet.
+          ready. In the meantime, if you’d like to introduce yourself, send
+          your CV to <a href="mailto:hr@incaendo.com" class="careers-email-link">hr@incaendo.com</a> and we’ll keep it on file.
         </p>
       </div>
       <div class="careers-openings-list">
@@ -166,6 +167,17 @@ import CareersHeroDesk from './CareersHeroDesk.astro'
     color: var(--color-body);
     font-size: 0.95rem;
     line-height: 1.7;
+  }
+
+  .careers-email-link {
+    color: var(--color-orange-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .careers-email-link:hover {
+    color: var(--color-navy);
   }
 
   .careers-openings-label {
