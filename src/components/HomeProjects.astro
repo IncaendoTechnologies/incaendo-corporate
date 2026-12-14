@@ -200,9 +200,10 @@ const projectHref = (project) =>
       rotationTimer = undefined
     }
 
-    // Design system ("Web foundations", Motion): nothing auto-advances while
-    // someone is reading, so slides change only by indicator, swipe or drag.
-    const AUTO_ADVANCE = false
+    // Slides advance on their own every few seconds. It pauses while the
+    // pointer is over the carousel, while dragging, while focus is inside,
+    // when the tab is hidden and with reduced motion.
+    const AUTO_ADVANCE = true
 
     const scheduleRotation = () => {
       stopRotation()
@@ -314,15 +315,24 @@ const projectHref = (project) =>
       })
     }
 
-    // Clicking the preview card advances to it
-    slides.forEach((slide) => {
-      slide.addEventListener('click', (event) => {
-        if (slide.classList.contains('is-preview')) {
-          event.preventDefault()
-          showSlide(activeIndex + 1, true, 'next')
-          scheduleRotation()
-        }
-      })
+    // Clicking the preview card advances to it. The preview slide is inert
+    // (so it never takes focus), which also blocks its own click events, so
+    // the click is caught on the stage and matched against the preview's box.
+    stage?.addEventListener('click', (event) => {
+      const preview = slides.find((slide) =>
+        slide.classList.contains('is-preview'),
+      )
+      if (!preview || !(event instanceof MouseEvent)) return
+      const box = preview.getBoundingClientRect()
+      const inside =
+        event.clientX >= box.left &&
+        event.clientX <= box.right &&
+        event.clientY >= box.top &&
+        event.clientY <= box.bottom
+      if (!inside || slides[activeIndex]?.contains(event.target)) return
+      event.preventDefault()
+      showSlide(activeIndex + 1, true, 'next')
+      scheduleRotation()
     })
 
     previous?.addEventListener('click', () => {
