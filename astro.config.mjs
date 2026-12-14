@@ -8,7 +8,10 @@ export default defineConfig({
   integrations: [react()],
   vite: {
     server: {
-      allowedHosts: ['harbor-ids-plays-blog.trycloudflare.com'],
+      allowedHosts: [
+        'harbor-ids-plays-blog.trycloudflare.com',
+        'sandstorm-hankering-scholar.ngrok-free.dev',
+      ],
     },
   },
 })
