@@ -1,15 +1,25 @@
+// Google Ads conversion for a sent enquiry: 'AW-16950555196/<label>', taken
+// from the conversion action's tag setup in Google Ads. Left empty, only the
+// GA4 generate_lead event is sent.
+const ADS_LEAD_SEND_TO = ''
+
 const gtag = (...args) => {
   if (typeof window.gtag === 'function') window.gtag(...args)
 }
 
 function initGAEvents() {
   // 1. Contact form submission (success only)
-  document.addEventListener('contact-form:complete', (event) => {
-    if (!event.detail?.success) return
+  // 'settled' fires as soon as HubSpot accepts; 'complete' waits for the toast
+  // to finish, by which time the visitor may have left the page.
+  document.addEventListener('contact-form:settled', (event) => {
+    if (!event.detail?.success || event.detail.spam) return
     gtag('event', 'generate_lead', {
       event_category: 'contact',
       event_label: window.location.pathname,
     })
+    if (ADS_LEAD_SEND_TO) {
+      gtag('event', 'conversion', { send_to: ADS_LEAD_SEND_TO })
+    }
   })
 
   // 2. Contact modal open

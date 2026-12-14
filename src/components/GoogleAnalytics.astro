@@ -14,6 +14,9 @@ const ADS_ID = 'AW-16950555196'
   function gtag() {
     dataLayer.push(arguments)
   }
+  // define:vars wraps this script in a function, so publish gtag for
+  // ga-events.js.
+  window.gtag = gtag
   gtag('js', new Date())
   gtag('config', GA_MEASUREMENT_ID)
   gtag('config', ADS_ID)

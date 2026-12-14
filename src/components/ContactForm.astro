@@ -710,6 +710,7 @@ const defaultCountry =
         ).filter((c) => 'disabled' in c)
         isSubmitting = true
         let succeeded = false
+        let isSpam = false
         controls.forEach((control) => {
           control.disabled = true
         })
@@ -724,7 +725,7 @@ const defaultCountry =
           form.dispatchEvent(
             new CustomEvent(`contact-form:${name}`, {
               bubbles: true,
-              detail: { success: succeeded },
+              detail: { success: succeeded, spam: isSpam },
             }),
           )
         emit('pending')
@@ -734,6 +735,7 @@ const defaultCountry =
           if (typeof honeypot === 'string' && honeypot.trim()) {
             form.reset()
             succeeded = true
+            isSpam = true
             notifySuccess()
             return
           }
