@@ -1,7 +1,6 @@
-// Google Ads conversion for a sent enquiry: 'AW-16950555196/<label>', taken
-// from the conversion action's tag setup in Google Ads. Left empty, only the
-// GA4 generate_lead event is sent.
-const ADS_LEAD_SEND_TO = ''
+// Google Ads conversion for a sent enquiry: the "Corporate - Contact enquiry"
+// conversion action. Each Incaendo site has its own, so they report separately.
+const ADS_LEAD_SEND_TO = 'AW-16950555196/N2c2CIvHmcwdELzk05I_'
 
 const gtag = (...args) => {
   if (typeof window.gtag === 'function') window.gtag(...args)
