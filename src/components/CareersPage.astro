@@ -22,12 +22,12 @@ import CareersHeroDesk from './CareersHeroDesk.astro'
         See the kind of work we do and the technologies behind it – so you know
         what working at Incaendo involves when new roles open.
       </p>
-      <div class="hero-system__actions">
+      <div class="hero-system__actions hero-system__actions--pair hero-system__actions--show-arrows">
         <a class="button button-primary" href="#career-openings">
           Current openings <span aria-hidden="true">↘</span>
         </a>
         <a
-          class="button button-outline"
+          class="button button-outline button-liquid"
           href="/projects"
           target="_blank"
           rel="noopener noreferrer"
@@ -63,7 +63,17 @@ import CareersHeroDesk from './CareersHeroDesk.astro'
         </h2>
         <p>
           We’ll publish roles here when the details and application process are
-          ready. We don’t collect CVs through this site yet.
+          ready. Follow Incaendo on{'  '}
+          <a
+            class="careers-linkedin-link"
+            href="https://www.linkedin.com/company/incaendo-technologies-pvt-ltd-/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>{'  '}
+          to hear when new roles are posted and go straight to each listing for
+          role details and application steps.
         </p>
       </div>
       <div class="careers-openings-list">
@@ -97,6 +107,12 @@ import CareersHeroDesk from './CareersHeroDesk.astro'
     min-width: 0;
   }
 
+  @media (max-width: 600px) {
+    .careers-hero-visual {
+      margin-top: 0.5rem;
+    }
+  }
+
   /* Openings status */
   .careers-openings-card {
     display: grid;
@@ -104,8 +120,10 @@ import CareersHeroDesk from './CareersHeroDesk.astro'
     gap: clamp(1.5rem, 4vw, 3.5rem);
     align-items: center;
     padding: clamp(1.6rem, 3.5vw, 2.8rem);
+    border: 1px solid var(--line);
     border-radius: var(--radius-large);
-    box-shadow: var(--shadow-1);
+    background: var(--surface);
+    box-shadow: var(--shadow-2);
   }
 
   .careers-status-pill {
@@ -168,6 +186,27 @@ import CareersHeroDesk from './CareersHeroDesk.astro'
     line-height: 1.7;
   }
 
+  .careers-linkedin-link {
+    display: inline-block;
+    color: var(--color-blue);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    transition:
+      color 180ms ease,
+      transform 180ms ease,
+      text-decoration-color 180ms ease;
+  }
+
+  @media (hover: hover) {
+    .careers-linkedin-link:hover {
+      color: var(--color-blue);
+      transform: translateY(-2px);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
   .careers-openings-label {
     display: block;
     margin-bottom: 0.75rem;
@@ -224,6 +263,16 @@ import CareersHeroDesk from './CareersHeroDesk.astro'
       padding-left: 0;
       border-top: 1px solid rgb(15 33 54 / 10%);
       border-left: 0;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .careers-openings-card {
+      padding: 1.25rem;
+    }
+
+    .careers-openings-status h2 {
+      margin-bottom: 0.75rem;
     }
   }
 

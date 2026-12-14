@@ -14,7 +14,14 @@ interface Props {
   headingId: string
   titleLead: string
   titleAccent: string
+  titleLines?: [string, string, string]
+  titleFirstLead?: string
+  titleFirstAccent?: string
+  titleThirdAccent?: string
+  titleThirdLead?: string
+  titleThirdRest?: string
   description: string
+  buttonClass?: string
   doc: {
     icon: any
     label: string
@@ -29,8 +36,21 @@ interface Props {
   cards: [Card, Card, Card]
 }
 
-const { headingId, titleLead, titleAccent, description, doc, cards } =
-  Astro.props
+const {
+  headingId,
+  titleLead,
+  titleAccent,
+  titleLines,
+  titleFirstLead,
+  titleFirstAccent,
+  titleThirdAccent,
+  titleThirdLead,
+  titleThirdRest,
+  description,
+  buttonClass,
+  doc,
+  cards,
+} = Astro.props
 const DocIcon = doc.icon
 const StatusIcon = doc.statusIcon
 ---
@@ -44,13 +64,27 @@ const StatusIcon = doc.statusIcon
   <div class="site-container legal-hero-wrap hero-system__inner">
     <div class="legal-hero-copy hero-system__copy">
       <h1 id={headingId} class="hero-system__title">
-        {titleLead} <em class="hero-system__accent">{titleAccent}</em>
+        {titleLines ? (
+          <>
+            {titleFirstLead ?? titleLines[0]}{titleFirstAccent && (
+              <> <em class="hero-system__accent">{titleFirstAccent}</em></>
+            )}<br />
+            {titleLines[1]}<br />
+            {titleThirdAccent ? (
+              <>{titleThirdLead}<em class="hero-system__accent">{titleThirdAccent}</em>{titleThirdRest}</>
+            ) : (
+              <em class="hero-system__accent">{titleLines[2]}</em>
+            )}
+          </>
+        ) : (
+          <>{titleLead} <em class="hero-system__accent">{titleAccent}</em></>
+        )}
       </h1>
 
       <p class="hero-system__description">{description}</p>
 
       <div class="hero-system__actions">
-        <a class="button button-primary" href="/contact">
+        <a class:list={['button', 'button-primary', buttonClass]} href="/contact">
           Talk to our team
         </a>
       </div>

@@ -45,7 +45,7 @@ export const articles = [
     title:
       'How to choose the right software development company in Noida for your business',
     excerpt:
-      'Choosing the right technology partner is an important decision for any growing business. In this guide, we explain what businesses should consider when choosing a software development company in Noida.',
+      'Compare a partner’s relevant experience, delivery process, communication and ongoing support. A good fit understands your goals, recommends the right approach and can support the product as your business grows.',
     tags: [
       'Custom Software Development',
       'Software engineering',
@@ -276,7 +276,7 @@ export const articles = [
     title:
       'How custom software development empowers your business to automate, scale and grow in 2026.',
     excerpt:
-      'Businesses are constantly challenged to move faster, serve clients better, and stay abreast of evolving technology. Discover how custom software development automates processes and unlocks growth.',
+      'Purpose-built software can connect disconnected workflows, automate repetitive work and give growing businesses room to scale. The right solution fits the way your teams work today and adapts as needs change.',
     tags: [
       'Custom Software Development',
       'IT Strategy',
@@ -449,7 +449,7 @@ export const articles = [
     },
     title: 'Choosing the right tech stack for your startup in 2025',
     excerpt:
-      "In today's rapidly evolving startup landscape, selecting the right technology stack can determine the success or failure of your business. Here is how to navigate factors, frameworks, and pitfalls.",
+      "Choose a stack around your MVP's goals, budget, team, and expected growth. Compare the tools your team can support, how quickly you need to launch, and what scaling may require. The right foundation keeps quality high and avoids costly rewrites as your product grows.",
     tags: [
       'Tech Industry',
       'How To Guides',
@@ -608,7 +608,7 @@ export const articles = [
     title:
       'Case study: How we helped Domino\u2019s India centralise data & automate settlements and refunds',
     excerpt:
-      "Discover how we helped Jubilant FoodWorks unify fragmented data systems for Domino's India, eliminate data silos, and automate mission-critical financial workflows.",
+      'See how a unified MIS brought fragmented data together and automated Domino’s India settlement and refund workflows. Teams gained faster reconciliation, clearer financial visibility and a more reliable way to process refunds.',
     tags: [
       'Custom Software Development',
       'Case Study',

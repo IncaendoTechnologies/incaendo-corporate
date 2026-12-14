@@ -59,6 +59,11 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
           simplify operations, improve customer experiences, and unlock new
           opportunities for growth.
         </p>
+        <ul class="ai-intro-points ai-reveal" style="--ai-d: 75ms">
+          <li>Start with one workflow, then extend what works</li>
+          <li>Your people keep the final say on every decision</li>
+          <li>Built to fit the tools your teams already use</li>
+        </ul>
         <div class="ai-apps-head ai-reveal" style="--ai-d: 100ms">
           <span class="ai-apps-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
@@ -129,7 +134,7 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
 <style>
   .ai-experience {
     /* One rhythm for the section edges and the gaps between its blocks */
-    padding-block: var(--section-space-md) var(--section-space-sm);
+    padding-block: var(--section-space-md) 52px;
     border-top: 1px solid var(--color-line);
   }
 
@@ -173,6 +178,35 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
     line-height: var(--type-intro-line-height);
   }
 
+  /* Short supporting points: wide screens only (phones keep the section short) */
+  .ai-intro-points {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ai-intro-points li {
+    position: relative;
+    padding-left: 1.6rem;
+    color: var(--color-ink);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .ai-intro-points li + li {
+    margin-top: 0.55rem;
+  }
+  .ai-intro-points li::before {
+    position: absolute;
+    top: 0.5em;
+    left: 0;
+    width: 0.9rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-orange);
+    content: '';
+  }
+
   /* Global .text-link, at the Home link size (see .home-page .text-link) */
   .ai-intro-cta {
     transition: color var(--duration-fast) ease;
@@ -193,7 +227,6 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
   /* AI applications network */
   .ai-apps-panel {
     --apps-orange: var(--action);
-    --apps-blue: var(--blue);
     position: relative;
     width: 100%;
     min-width: 0;
@@ -345,10 +378,6 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
   .ai-app > * {
     position: relative;
     z-index: 1;
-  }
-  .ai-app.is-blue {
-    --tone: var(--apps-blue);
-    --tone-rgb: 20 90 168;
   }
   /* Out-of-sync drift; small enough that neighbours never touch */
   .ai-app:nth-child(1) {
@@ -506,6 +535,59 @@ const pct = (value, total) => `${((value / total) * 100).toFixed(3)}%`
   }
 
   /* Below 1280px the staggered cards no longer fit beside the copy */
+  /* Side by side (wide screens): a more compact section, so the copy and the
+     cards are not oversized. */
+  @media (min-width: 1280px) {
+    .ai-experience {
+      padding-block: var(--section-space-sm) 52px;
+    }
+    .ai-experience-intro {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+      gap: clamp(2rem, 3.5vw, 3.5rem);
+    }
+    /* Copy runs the full height of the cards panel: the label lines up with
+       its top edge and the link with its bottom edge. */
+    .ai-experience-intro {
+      align-items: stretch;
+    }
+    .ai-intro-copy {
+      align-content: space-between;
+      gap: 1rem;
+    }
+    .ai-intro-points {
+      display: block;
+    }
+    .ai-experience h2 {
+      font-size: clamp(1.75rem, 1.1rem + 1.4vw, 2.25rem);
+    }
+    .ai-intro-description {
+      margin-bottom: 0;
+    }
+    .ai-intro-copy .ai-apps-head {
+      margin-top: 0;
+    }
+    .ai-apps-panel {
+      padding: 1rem 1.1rem;
+    }
+    .ai-apps-stage {
+      padding-block: 0.25rem;
+    }
+    .ai-app {
+      gap: 0.6rem;
+      padding: 0.65rem 0.75rem;
+    }
+    .ai-app-icon {
+      width: 34px;
+      height: 34px;
+    }
+    .ai-app-copy strong {
+      font-size: 0.9375rem;
+    }
+    .ai-app-copy span {
+      font-size: 0.8125rem;
+      line-height: 1.4;
+    }
+  }
   @media (max-width: 1279px) {
     .ai-experience-intro {
       grid-template-columns: 1fr;

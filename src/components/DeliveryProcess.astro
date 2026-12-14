@@ -2087,9 +2087,22 @@ const stages = [
     .delivery-stage,
     .delivery-stage:nth-child(4),
     .delivery-stage:nth-child(5) {
-      flex: 0 0 82%;
+      flex: 0 0 72%;
       grid-column: auto;
       scroll-snap-align: start;
+      padding-bottom: 0.9rem;
+    }
+    /* Compact: tighter gaps and slightly smaller text */
+    .delivery-stage-head {
+      margin: 0.8rem 0.45rem 0.3rem;
+    }
+    .delivery-stage h3 {
+      font-size: 1rem;
+    }
+    .delivery-stage p {
+      margin: 0 0.45rem;
+      font-size: 0.8125rem;
+      line-height: 1.5;
     }
   }
 

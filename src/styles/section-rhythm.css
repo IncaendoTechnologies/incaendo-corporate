@@ -8,7 +8,6 @@
 /* Canvas */
 .hero-section,
 .section-services,
-.ai-closing,
 .awards-section,
 .industries-section,
 .saas-section,
@@ -34,6 +33,8 @@
 /* Surface-raised */
 .client-row,
 .ai-experience,
+/* Closing panel is part of the AI section above it: same ground */
+.ai-closing,
 .review-section,
 .home-insights-section,
 .home-projects-section,
@@ -93,4 +94,38 @@ main .ai-experience-intro.ai-experience-intro,
 main .experience-panel.experience-panel,
 main .contact-value-panel.contact-value-panel {
   row-gap: var(--section-header-gap);
+}
+
+/* Mobile section rhythm across Services and the AI-through-Contact pages. */
+@media (max-width: 767px) {
+  main .services-hero,
+  main .services-overview,
+  main .delivery-process,
+  main .service-details,
+  main .services-tech,
+  main .services-experience,
+  main .ai-tech-hero,
+  main #ai-assisted-development,
+  main .ai-applications,
+  main .ai-path,
+  main .ai-agents,
+  main .ai-capabilities,
+  main .projects-hero,
+  main .portfolio-section,
+  main .team-hero,
+  main #team-directory,
+  main .team-expertise-section,
+  main .team-value-section,
+  main .insights-hero,
+  main .insights-featured-section,
+  main #article-archive,
+  main .contact-hero,
+  main .contact-workspace,
+  main .contact-value-section,
+  main .careers-hero,
+  main .careers-openings,
+  main .faq-hero,
+  main .faq-content-section {
+    padding-block: 28px !important;
+  }
 }

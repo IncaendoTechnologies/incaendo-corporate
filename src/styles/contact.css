@@ -953,23 +953,33 @@
   align-items: center;
   gap: 0.4rem;
   color: var(--on-navy);
-  font-size: 0.84rem;
-  font-weight: 600;
-  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 6px;
   transition:
-    color var(--duration-fast) ease,
-    gap var(--duration-fast) ease;
+    transform var(--duration-fast) var(--ease-out),
+    text-decoration-color var(--duration-fast) ease;
 }
 
-/* The link and its arrow stay white on navy. */
-.value-panel-message .text-link:hover {
-  color: var(--on-navy);
-  gap: 0.6rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .value-panel-message .text-link .link-arrow {
   color: var(--on-navy);
+}
+
+/* Match the Services page link: stay white, underline and lift on hover. */
+@media (hover: hover) {
+  .value-panel-message .text-link:hover,
+  .value-panel-message .text-link:focus-visible {
+    color: var(--on-navy);
+    text-decoration-color: currentcolor;
+    transform: translateY(-3px);
+  }
+  .value-panel-message .text-link:hover .link-arrow,
+  .value-panel-message .text-link:focus-visible .link-arrow {
+    color: var(--on-navy);
+    transform: none;
+  }
 }
 
 .value-panel-points {
@@ -1044,8 +1054,8 @@
 @media (max-width: 768px) {
   .value-panel {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.8rem;
-    padding: 1.6rem;
+    gap: 1.25rem;
+    padding: 1.25rem;
   }
   .value-panel-stat {
     grid-template-columns: auto minmax(0, 1fr);
@@ -1065,7 +1075,7 @@
   }
   .value-panel-points {
     grid-template-columns: 1fr;
-    gap: 1.2rem;
+    gap: 0.9rem;
   }
   .value-panel-points > div {
     grid-template-columns: 1.8rem minmax(0, 1fr);
