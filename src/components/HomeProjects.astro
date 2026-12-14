@@ -1,21 +1,12 @@
 ---
 import { Image } from 'astro:assets'
-import { projects } from '../data/projects.js'
+import { portfolioProjects } from '../data/projects.js'
 
-const featuredNames = [
-  'TOMO',
-  'Domino’s',
-  'Good Morning Italia',
-  'VANSi',
-  'Spritz',
-  'Fliplearn',
-]
-const featuredProjects = featuredNames
-  .map((name) => projects.find((project) => project.name === name))
-  .flatMap((project) => (project ? [project] : []))
+// Same sequence as the Projects page: its first six cards.
+const featuredProjects = portfolioProjects.slice(0, 6)
 
 const projectHref = (project) =>
-  `/projects/#project-${projects.indexOf(project) + 1}-heading`
+  `/projects/#project-${portfolioProjects.indexOf(project) + 1}-heading`
 ---
 
 <section class="home-projects-section" aria-labelledby="home-projects-heading">

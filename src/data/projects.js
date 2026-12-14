@@ -536,3 +536,37 @@ export const projectCategories = [
   'Operations',
   'Learning',
 ]
+
+// Portfolio order shared by the Projects page and the Home "Selected
+// projects" carousel: these lead, in this order; then case studies with a
+// measured outcome, then the rest as in the list above. Across the page
+// break (10 cards to a page) the HR platform closes page 1 and Domino’s
+// opens page 2.
+const leadingProjects = [
+  'VANSi',
+  'S. Chand Group',
+  'Wagonex',
+  'The Seam',
+  'The Smash',
+  'Good Morning Italia',
+  'Admott',
+  'Spritz',
+  'Activate Studio',
+]
+
+export const portfolioProjects = (() => {
+  const rank = (project) => {
+    const position = leadingProjects.indexOf(project.name)
+    if (position !== -1) return position
+    return leadingProjects.length + (project.outcome ? 0 : 1)
+  }
+  const ordered = [...projects].sort((a, b) => rank(a) - rank(b))
+  const pageBreak = ['HRM Platform', 'Domino’s'].map((name) =>
+    ordered.splice(
+      ordered.findIndex((project) => project.name === name),
+      1,
+    ),
+  )
+  ordered.splice(9, 0, ...pageBreak.flat())
+  return ordered
+})()

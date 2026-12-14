@@ -1,6 +1,10 @@
 ---
 import { Image } from 'astro:assets'
-import { projects, projectCategories } from '../data/projects.js'
+import {
+  projects,
+  projectCategories,
+  portfolioProjects,
+} from '../data/projects.js'
 import FilterBar from './FilterBar.astro'
 import Pagination from './Pagination.astro'
 import MoreOnMobile from './ui/MoreOnMobile.astro'
@@ -12,37 +16,8 @@ const heroShots = ['Domino’s', 'TOMO', 'The Seam'].flatMap((name) => {
 })
 const [heroMain, heroLeft, heroRight] = heroShots
 
-// Portfolio order: these lead, in this order; then case studies with a
-// measured outcome, then the rest as in the data file.
-const leading = [
-  'VANSi',
-  'S. Chand Group',
-  'Wagonex',
-  'The Seam',
-  'The Smash',
-  'Good Morning Italia',
-  'Admott',
-  'Spritz',
-  'Activate Studio',
-]
-const portfolio = [...projects].sort((a, b) => {
-  const rank = (project) => {
-    const position = leading.indexOf(project.name)
-    if (position !== -1) return position
-    return leading.length + (project.outcome ? 0 : 1)
-  }
-  return rank(a) - rank(b)
-})
-
-// Across the page break (10 cards to a page): the HR platform closes page 1
-// and Domino’s opens page 2.
-const pageBreak = ['HRM Platform', 'Domino’s'].map((name) =>
-  portfolio.splice(
-    portfolio.findIndex((project) => project.name === name),
-    1,
-  ),
-)
-portfolio.splice(9, 0, ...pageBreak.flat())
+// Portfolio order is shared with the Home carousel (see projects.js).
+const portfolio = portfolioProjects
 
 // The client's name for the facts row: the part before ", which …", whose
 // explanation is already in the card's note (Jubilant FoodWorks).
