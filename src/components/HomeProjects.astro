@@ -329,7 +329,12 @@ const projectHref = (project) =>
         event.clientX <= box.right &&
         event.clientY >= box.top &&
         event.clientY <= box.bottom
-      if (!inside || slides[activeIndex]?.contains(event.target)) return
+      if (
+        !inside ||
+        (event.target instanceof Node &&
+          slides[activeIndex]?.contains(event.target))
+      )
+        return
       event.preventDefault()
       showSlide(activeIndex + 1, true, 'next')
       scheduleRotation()
