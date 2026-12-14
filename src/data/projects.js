@@ -67,20 +67,20 @@ export const projects = [
   },
   {
     name: 'Activate Studio',
-    client: 'Activate Studio, a startup studio',
+    client: 'Activate Studio, our business partner',
     sector: 'Startups',
     location: 'London, UK',
     category: 'Digital products',
     image: activateStudioImage,
-    alt: 'Activate Studio curated-content social platform screens',
+    alt: 'Activate Studio curated-content social media website screens',
     description:
-      'We built a reusable framework of components connected by REST APIs, used to launch curated-content social platforms for the studio’s startups.',
+      'A framework of separate components that talk to each other through REST APIs, developed and used to build dynamic social media websites with custom requirements around curated content.',
     overview:
-      'A reusable framework of components connected by REST APIs, used to launch curated-content social platforms for a London startup studio.',
+      'A framework of separate components connected by REST APIs, used to develop dynamic social media websites with custom requirements around curated content.',
     technologies: ['React', 'Node.js', 'React Native', 'MongoDB'],
     impact:
-      'One reusable framework, used to launch curated-content social platforms for the studio’s startups.',
-    platforms: 'Web, iOS, Android',
+      'One framework, used to develop dynamic social media websites around curated content.',
+    platforms: 'Web',
   },
   {
     name: 'Domino’s',
