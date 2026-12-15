@@ -10,6 +10,7 @@ import {
 
 export const navigation = [
   { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
   { href: '/ai-technology', label: 'AI' },
   { href: '/services', label: 'Services' },
   { href: '/projects', label: 'Projects' },
@@ -25,7 +26,6 @@ export const services = [
       'Thoughtful software engineering shaped around the needs, constraints, and ambitions of your business.',
     href: '/services#software-development',
     icon: Code2,
-    detail: 'Service scope to confirm',
   },
   {
     number: '02',
@@ -34,7 +34,6 @@ export const services = [
       'A considered path from an emerging idea to a useful, responsible application of artificial intelligence.',
     href: '/ai-technology',
     icon: Bot,
-    detail: 'Current capabilities to confirm',
   },
   {
     number: '03',
@@ -43,7 +42,6 @@ export const services = [
       'Clear technical decisions that help teams make progress with confidence and build for what comes next.',
     href: '/services#technology-direction',
     icon: Compass,
-    detail: 'Engagement model to confirm',
   },
 ]
 
@@ -239,5 +237,10 @@ export const pages = {
     title: 'Terms & Conditions | Incaendo',
     description:
       "Read Incaendo's Terms & Conditions governing access to and use of our website, products, and technology services.",
+  },
+  about: {
+    title: 'About Incaendo | Our Story, Values & Journey',
+    description:
+      'Learn about Incaendo Technologies — a Noida-based software company building custom software, AI solutions and cloud platforms since 2012.',
   },
 }

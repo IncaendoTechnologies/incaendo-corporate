@@ -16,12 +16,19 @@ const currentYear = new Date().getFullYear()
 // Footer columns, one job each: what we do (Services), who we are
 // (Company), where to get help and the legal pages, and how to reach us.
 const companyLinks = [
+  { href: '/about', label: 'About us' },
+  { href: '/services', label: 'Services' },
   { href: '/ai-technology', label: 'AI' },
   { href: '/projects', label: 'Projects' },
   { href: '/teams', label: 'Teams' },
   { href: '/insights', label: 'Insights' },
   // Goes to the Contact page; the popup is for in-page calls to action.
   { href: '/contact', label: 'Contact us', contactPage: true },
+]
+
+const productLinks = [
+  { href: 'https://care.incaendo.com/', label: 'Incaendo Care', external: true },
+  { href: 'https://nitipulse.com/', label: 'NitiPulse', external: true },
 ]
 
 const helpLinks = [
@@ -83,6 +90,26 @@ const mapUrl =
                 <li>
                   <a class="inc-footer-link" href={service.href}>
                     {service.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </nav>
+
+        <nav aria-label="Products" class="footer-nav-col">
+          <details class="footer-accordion">
+            <summary class="inc-footer-heading">Products</summary>
+            <ul>
+              {productLinks.map((link) => (
+                <li>
+                  <a
+                    class="inc-footer-link"
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {link.label}
                   </a>
                 </li>
               ))}
