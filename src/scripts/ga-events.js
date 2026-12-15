@@ -1,15 +1,24 @@
+// Google Ads conversion for a sent enquiry: the "Corporate - Contact enquiry"
+// conversion action. Each Incaendo site has its own, so they report separately.
+const ADS_LEAD_SEND_TO = 'AW-16950555196/N2c2CIvHmcwdELzk05I_'
+
 const gtag = (...args) => {
   if (typeof window.gtag === 'function') window.gtag(...args)
 }
 
 function initGAEvents() {
   // 1. Contact form submission (success only)
-  document.addEventListener('contact-form:complete', (event) => {
-    if (!event.detail?.success) return
+  // 'settled' fires as soon as HubSpot accepts; 'complete' waits for the toast
+  // to finish, by which time the visitor may have left the page.
+  document.addEventListener('contact-form:settled', (event) => {
+    if (!event.detail?.success || event.detail.spam) return
     gtag('event', 'generate_lead', {
       event_category: 'contact',
       event_label: window.location.pathname,
     })
+    if (ADS_LEAD_SEND_TO) {
+      gtag('event', 'conversion', { send_to: ADS_LEAD_SEND_TO })
+    }
   })
 
   // 2. Contact modal open

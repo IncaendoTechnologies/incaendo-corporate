@@ -26,6 +26,11 @@ const companyLinks = [
   { href: '/contact', label: 'Contact us', contactPage: true },
 ]
 
+const productLinks = [
+  { href: 'https://care.incaendo.com/', label: 'Incaendo Care', external: true },
+  { href: 'https://nitipulse.com/', label: 'NitiPulse', external: true },
+]
+
 const helpLinks = [
   { href: '/careers', label: 'Careers', newTab: true },
   // Help and legal pages open in a new tab, as they always have.
@@ -85,6 +90,26 @@ const mapUrl =
                 <li>
                   <a class="inc-footer-link" href={service.href}>
                     {service.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </nav>
+
+        <nav aria-label="Products" class="footer-nav-col">
+          <details class="footer-accordion">
+            <summary class="inc-footer-heading">Products</summary>
+            <ul>
+              {productLinks.map((link) => (
+                <li>
+                  <a
+                    class="inc-footer-link"
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {link.label}
                   </a>
                 </li>
               ))}

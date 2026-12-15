@@ -26,8 +26,6 @@ export const services = [
       'Thoughtful software engineering shaped around the needs, constraints, and ambitions of your business.',
     href: '/services#software-development',
     icon: Code2,
-    detail:
-      'Full-cycle development from requirements through deployment, covering web apps, APIs, databases and DevOps.',
   },
   {
     number: '02',
@@ -36,8 +34,6 @@ export const services = [
       'A considered path from an emerging idea to a useful, responsible application of artificial intelligence.',
     href: '/ai-technology',
     icon: Bot,
-    detail:
-      'AI agents, workflow automation, document processing, data extraction, and integrations with business systems.',
   },
   {
     number: '03',
@@ -46,8 +42,6 @@ export const services = [
       'Clear technical decisions that help teams make progress with confidence and build for what comes next.',
     href: '/services#technology-direction',
     icon: Compass,
-    detail:
-      'CTO-as-a-service, architecture reviews, tech-stack selection and hands-on guidance for engineering teams.',
   },
 ]
 

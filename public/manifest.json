@@ -1,0 +1,21 @@
+{
+  "name": "Incaendo Technologies",
+  "short_name": "Incaendo",
+  "description": "Software engineering, AI and cloud infrastructure for businesses that need technology to work.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f7f4",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

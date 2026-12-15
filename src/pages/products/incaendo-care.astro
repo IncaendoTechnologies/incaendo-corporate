@@ -4,7 +4,7 @@ import Card from '../../components/ui/Card.astro'
 import CardIcon from '../../components/ui/CardIcon.astro'
 import { Image } from 'astro:assets'
 import logo from '../../assets/incaendo-logo.png'
-// Real NIRVAN product screenshot (inpatient operations dashboard).
+// Real Incaendo Care product screenshot (inpatient operations dashboard).
 import heroDashboard from '../../assets/nirvan-hospital-operations.png'
 import {
   Calendar,
@@ -34,7 +34,7 @@ const solutions = [
     title: 'Clinic management',
     headline: 'Fast, paperless outpatient care and billing.',
     description:
-      'Eliminate physical appointment diaries and long waiting times. NIRVAN provides rapid patient registration, intuitive doctor e-prescriptions, SMS appointment reminders, and automated end-of-day billing reconciliation.',
+      'Eliminate physical appointment diaries and long waiting times. Incaendo Care provides rapid patient registration, intuitive doctor e-prescriptions, SMS appointment reminders, and automated end-of-day billing reconciliation.',
     points: [
       '1-minute patient check-in & digital token system',
       'Doctor e-prescriptions with diagnosis quick-picks',
@@ -244,11 +244,11 @@ const pageDescription =
 const softwareSchema = [
   {
     '@type': 'SoftwareApplication',
-    '@id': new URL('/products/nirvan/#software', Astro.site).href,
-    name: 'NIRVAN',
+    '@id': new URL('/products/incaendo-care/#software', Astro.site).href,
+    name: 'Incaendo Care',
     applicationCategory: 'BusinessApplication',
     description: pageDescription,
-    url: new URL('/products/nirvan/', Astro.site).href,
+    url: new URL('/products/incaendo-care/', Astro.site).href,
     featureList: coreFeatures.map((feature) => feature.title),
     publisher: { $ref: 'organization' },
     mainEntityOfPage: { $ref: 'webPage' },
@@ -257,10 +257,10 @@ const softwareSchema = [
 ---
 
 <StandaloneLayout
-  title="NIRVAN | Healthcare CRM & hospital management platform"
+  title="Incaendo Care | Healthcare CRM & hospital management platform"
   description={pageDescription}
   image={heroDashboard}
-  imageAlt="NIRVAN inpatient operations dashboard showing ward bed occupancy and admissions"
+  imageAlt="Incaendo Care inpatient operations dashboard showing ward bed occupancy and admissions"
   schema={softwareSchema}
 >
   <!-- Dedicated Standalone Product Navigation (No Corporate Header) -->
@@ -281,13 +281,13 @@ const softwareSchema = [
           />
         </a>
         <span class="nirvan-brand-sep" aria-hidden="true"></span>
-        <a href="/products/nirvan" class="nirvan-product-badge">
-          <span class="nirvan-product-name">NIRVAN</span>
+        <a href="/products/incaendo-care" class="nirvan-product-badge">
+          <span class="nirvan-product-name">Incaendo Care</span>
           <span class="nirvan-product-pill">Healthcare SaaS</span>
         </a>
       </div>
 
-      <nav class="nirvan-menu" aria-label="NIRVAN sections">
+      <nav class="nirvan-menu" aria-label="Incaendo Care sections">
         <a href="#solutions" class="nirvan-menu-link">
           Solutions
         </a>
@@ -329,7 +329,7 @@ const softwareSchema = [
           </h1>
 
           <p class="nirvan-hero-lead hero-system__description">
-            NIRVAN brings patient records, doctor scheduling, ward workflows,
+            Incaendo Care brings patient records, doctor scheduling, ward workflows,
             pharmacy orders, billing, and multi-location governance into one
             connected platform. Purpose-built for clinics, single hospitals, and
             expanding healthcare networks.
@@ -361,12 +361,12 @@ const softwareSchema = [
                 <span class="nirvan-chrome-dot is-yellow"></span>
                 <span class="nirvan-chrome-dot is-green"></span>
                 <span class="nirvan-chrome-url">
-                  nirvan.incaendo.com/dashboard/operations
+                  care.incaendo.com/dashboard/operations
                 </span>
               </div>
               <Image
                 src={heroDashboard}
-                alt="NIRVAN inpatient operations dashboard showing ward bed occupancy and admissions"
+                alt="Incaendo Care inpatient operations dashboard showing ward bed occupancy and admissions"
                 class="nirvan-preview-image"
                 widths={[480, 720, 1080]}
                 sizes="(max-width: 991px) 100vw, 560px"
@@ -412,7 +412,7 @@ const softwareSchema = [
           </h2>
           <p class="section-lead">
             Whether you operate a standalone private clinic, a multispecialty
-            hospital, or an expansive regional hospital group, NIRVAN scales
+            hospital, or an expansive regional hospital group, Incaendo Care scales
             cleanly with your clinical requirements.
           </p>
         </div>
@@ -526,7 +526,7 @@ const softwareSchema = [
         <div class="section-intro section-header reveal">
           <p class="section-eyebrow">Measurable Impact</p>
           <h2 id="benefits-title">
-            Why healthcare organisations <span>choose NIRVAN</span>
+            Why healthcare organisations <span>choose Incaendo Care</span>
           </h2>
           <p class="section-lead">
             Eliminate operational bottlenecks, minimise administrative fatigue,
@@ -676,7 +676,7 @@ const softwareSchema = [
           </h2>
 
           <p class="final-cta-text">
-            See how NIRVAN centralises clinic appointments, inpatient wards, lab
+            See how Incaendo Care centralises clinic appointments, inpatient wards, lab
             workflows, and billing operations into one unified system. Schedule
             a tailored consultation with our healthcare solutions team.
           </p>
@@ -726,12 +726,12 @@ const softwareSchema = [
           />
         </a>
         <p class="nirvan-footer-tagline">
-          NIRVAN &bull; Healthcare CRM & hospital management platform by
+          Incaendo Care &bull; Healthcare CRM & hospital management platform by
           Incaendo Technologies.
         </p>
       </div>
 
-      <nav class="nirvan-footer-nav" aria-label="NIRVAN footer navigation">
+      <nav class="nirvan-footer-nav" aria-label="Incaendo Care footer navigation">
         <a href="#solutions">Solutions</a>
         <a href="#features">Core features</a>
         <a href="#benefits">Benefits</a>
@@ -748,7 +748,7 @@ const softwareSchema = [
           Limited. All rights reserved.
         </p>
         <p class="nirvan-footer-note">
-          NIRVAN is a proprietary healthcare software product. Illustrative
+          Incaendo Care is a proprietary healthcare software product. Illustrative
           metrics and provisional pricing shown for evaluation purposes.
         </p>
       </div>
@@ -758,7 +758,7 @@ const softwareSchema = [
 
 <style>
   /* =========================================================================
-     NIRVAN STANDALONE PRODUCT STYLES
+     INCAENDO CARE STANDALONE PRODUCT STYLES
      Using existing brand tokens:
      --color-paper: #f8f7f4
      --color-navy: #0f172a
@@ -875,7 +875,7 @@ const softwareSchema = [
     .nirvan-nav-cta {
       padding-inline: 0.85rem;
     }
-    /* The page itself names NIRVAN; keep the logo and the demo button */
+    /* The page itself names Incaendo Care; keep the logo and the demo button */
     .nirvan-brand-sep,
     .nirvan-product-badge,
     .nirvan-nav-cta :global(svg) {
