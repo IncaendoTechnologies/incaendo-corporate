@@ -25,7 +25,6 @@ export const services = [
       'Thoughtful software engineering shaped around the needs, constraints, and ambitions of your business.',
     href: '/services#software-development',
     icon: Code2,
-    detail: 'Service scope to confirm',
   },
   {
     number: '02',
@@ -34,7 +33,6 @@ export const services = [
       'A considered path from an emerging idea to a useful, responsible application of artificial intelligence.',
     href: '/ai-technology',
     icon: Bot,
-    detail: 'Current capabilities to confirm',
   },
   {
     number: '03',
@@ -43,7 +41,6 @@ export const services = [
       'Clear technical decisions that help teams make progress with confidence and build for what comes next.',
     href: '/services#technology-direction',
     icon: Compass,
-    detail: 'Engagement model to confirm',
   },
 ]
 

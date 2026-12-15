@@ -60,14 +60,14 @@ const productCards = [
     ],
   },
   {
-    id: 'nirvan',
+    id: 'incaendo-care',
     name: 'Incaendo Care',
     category: 'Healthcare platform',
     description:
       'Simplify healthcare operations with one connected platform for clinics, hospitals, and growing healthcare networks.',
     icon: HeartPulse,
     tone: 'blue',
-    urlHost: 'nirvan.incaendo.com',
+    urlHost: 'care.incaendo.com',
     exploreHref: 'https://care.incaendo.com/',
     exploreText: 'Explore',
     external: true,
@@ -80,22 +80,22 @@ const productCards = [
     slides: [
       {
         image: nirvanHospitalOperations,
-        alt: 'NIRVAN inpatient operations dashboard showing ward bed occupancy and clinician schedules',
+        alt: 'Incaendo Care inpatient operations dashboard showing ward bed occupancy and clinician schedules',
         caption: 'Bed Occupancy & Ward Operations',
       },
       {
         image: nirvanAppointmentsCrm,
-        alt: 'NIRVAN healthcare CRM showing OPD doctor schedules and telemedicine queues',
+        alt: 'Incaendo Care healthcare CRM showing OPD doctor schedules and telemedicine queues',
         caption: 'OPD & Telemedicine Rosters',
       },
       {
         image: nirvanPharmacyDispensing,
-        alt: 'NIRVAN central pharmacy dispensing dashboard with e-prescription indents and formulary management',
+        alt: 'Incaendo Care central pharmacy dispensing dashboard with e-prescription indents and formulary management',
         caption: 'Digital Pharmacy & E-Prescriptions',
       },
       {
         image: nirvanDiagnosticsLab,
-        alt: 'NIRVAN diagnostic pathology and radiology centre tracking sample barcodes and turnaround time',
+        alt: 'Incaendo Care diagnostic pathology and radiology centre tracking sample barcodes and turnaround time',
         caption: 'Diagnostic Pathology & Imaging LIMS',
       },
     ],
@@ -803,7 +803,7 @@ import CardIcon from './ui/CardIcon.astro'
 </style>
 
 <script>
-  // One shared clock for every card carousel, so HRMS and NIRVAN slide at
+  // One shared clock for every card carousel, so HRMS and Incaendo Care slide at
   // the same moment. A paused carousel (hover, drag, off-screen) skips ticks
   // and rejoins on the next one, so they stay in step afterwards too.
   const AUTO_PLAY_INTERVAL = 4400
