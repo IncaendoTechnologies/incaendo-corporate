@@ -33,3 +33,14 @@ output "godaddy_dns_instructions" {
   description = "DNS records to add in GoDaddy after deployment"
   value       = "Add CNAME: www.incaendo.com -> ${aws_cloudfront_distribution.website.domain_name} | Set up domain forwarding: incaendo.com -> https://www.incaendo.com (301 redirect)"
 }
+
+output "ses_dkim_records" {
+  description = "CNAME records to add to the DNS so SES can send from the domain"
+  value = local.email_enabled ? [
+    for token in aws_sesv2_email_identity.domain[0].dkim_signing_attributes[0].tokens : {
+      type  = "CNAME"
+      name  = "${token}._domainkey.${var.ses_domain}"
+      value = "${token}.dkim.amazonses.com"
+    }
+  ] : []
+}

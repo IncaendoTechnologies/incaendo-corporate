@@ -11,13 +11,43 @@ resource "aws_cloudfront_distribution" "website" {
   is_ipv6_enabled     = true
   default_root_object = "index.html"
   # aliases = [var.domain_name, var.root_domain]  # uncomment after ACM certificate is validated
-  price_class = "PriceClass_All"
-  http_version        = "http2and3"
-  comment             = "Incaendo corporate website"
+  price_class  = "PriceClass_All"
+  http_version = "http2and3"
+  comment      = "Incaendo corporate website"
   origin {
     domain_name              = aws_s3_bucket.website.bucket_regional_domain_name
     origin_id                = "s3-website"
     origin_access_control_id = aws_cloudfront_origin_access_control.website.id
+  }
+
+  origin {
+    domain_name              = split("/", aws_lambda_function_url.contact_api.function_url)[2]
+    origin_id                = "contact-api"
+    origin_access_control_id = aws_cloudfront_origin_access_control.contact_api.id
+
+    custom_origin_config {
+      http_port              = 80
+      https_port             = 443
+      origin_protocol_policy = "https-only"
+      origin_ssl_protocols   = ["TLSv1.2"]
+    }
+  }
+
+  ordered_cache_behavior {
+    path_pattern           = "/api/contact"
+    target_origin_id       = "contact-api"
+    viewer_protocol_policy = "https-only"
+    allowed_methods        = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
+    cached_methods         = ["GET", "HEAD"]
+
+    cache_policy_id            = data.aws_cloudfront_cache_policy.no_cache.id
+    origin_request_policy_id   = data.aws_cloudfront_origin_request_policy.api.id
+    response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
+
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.contact_viewer_ip.arn
+    }
   }
 
   default_cache_behavior {
@@ -94,4 +124,12 @@ resource "aws_cloudfront_function" "url_rewrite" {
   runtime = "cloudfront-js-2.0"
   publish = true
   code    = file("${path.module}/functions/url-rewrite.js")
+}
+
+data "aws_cloudfront_cache_policy" "no_cache" {
+  name = "Managed-CachingDisabled"
+}
+
+data "aws_cloudfront_origin_request_policy" "api" {
+  name = "Managed-AllViewerExceptHostHeader"
 }
