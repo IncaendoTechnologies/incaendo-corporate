@@ -10,7 +10,7 @@ resource "aws_cloudfront_distribution" "website" {
   enabled             = true
   is_ipv6_enabled     = true
   default_root_object = "index.html"
-  # aliases = [var.domain_name, var.root_domain]  # uncomment after ACM certificate is validated
+  aliases = [var.domain_name]
   price_class = "PriceClass_All"
   http_version        = "http2and3"
   comment             = "Incaendo corporate website"
@@ -57,11 +57,9 @@ resource "aws_cloudfront_distribution" "website" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = true
-    # uncomment after ACM certificate is validated:
-    # acm_certificate_arn      = aws_acm_certificate.website.arn
-    # ssl_support_method       = "sni-only"
-    # minimum_protocol_version = "TLSv1.2_2021"
+    acm_certificate_arn      = aws_acm_certificate.website.arn
+    ssl_support_method       = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
   }
 }
 
