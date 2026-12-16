@@ -1,12 +1,12 @@
 ---
-import { HUBSPOT_SUBMIT_URL } from '../scripts/hubspot-form.js'
+import { SUBMIT_URL } from '../scripts/hubspot-form.js'
 import {
   DEFAULT_PHONE_COUNTRY,
   phoneCountries,
 } from '../data/phone-countries.js'
 
 const { idPrefix = 'contact' } = Astro.props
-const endpoint = HUBSPOT_SUBMIT_URL
+const endpoint = SUBMIT_URL
 const fieldId = (suffix) => `${idPrefix}-${suffix}`
 const defaultCountry =
   phoneCountries.find((c) => c.iso === DEFAULT_PHONE_COUNTRY) ??
@@ -231,6 +231,13 @@ const defaultCountry =
     />
   </div>
 
+  <div
+    class="cf-turnstile"
+    data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || ''}
+    data-theme="light"
+    data-size="invisible"
+  ></div>
+
   <div class="form-submit-row">
     <button class="button button-primary" type="submit">
       <span
@@ -258,8 +265,8 @@ const defaultCountry =
 
 <script>
   import {
-    buildHubSpotPayload,
-    describeHubSpotError,
+    buildPayload,
+    describeSubmitError,
     SUBMIT_FAILED_MESSAGE,
   } from '../scripts/hubspot-form.js'
   import { showToast } from '../scripts/toast.js'
@@ -703,7 +710,7 @@ const defaultCountry =
           formData.set('phone', `+${getCountry().dial} ${getValue('phone')}`)
         }
         const honeypot = formData.get('website')
-        const payload = buildHubSpotPayload(formData)
+        const payload = buildPayload(formData)
 
         const controls = Array.from(
           form.querySelectorAll('input, select, textarea, button'),
@@ -753,8 +760,7 @@ const defaultCountry =
           }
 
           if (!response.ok) {
-            // Keep everything the visitor typed; only flag what HubSpot rejected.
-            const { fieldErrors } = await describeHubSpotError(response)
+            const { fieldErrors } = await describeSubmitError(response)
             Object.entries(fieldErrors).forEach(([name, fieldMessage]) =>
               setFieldError(name, fieldMessage),
             )
@@ -763,6 +769,10 @@ const defaultCountry =
           }
 
           form.reset()
+          const turnstileWidget = form.querySelector('.cf-turnstile')
+          if (turnstileWidget && window.turnstile) {
+            window.turnstile.reset(turnstileWidget)
+          }
           form.querySelectorAll('[aria-invalid="true"]').forEach((field) => {
             field.setAttribute('aria-invalid', 'false')
           })

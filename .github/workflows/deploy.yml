@@ -6,6 +6,7 @@ on:
       - main
     paths-ignore:
       - 'infra/**'
+      - 'lambda/**'
       - '**.md'
 
 concurrency:
@@ -38,6 +39,7 @@ jobs:
         run: npm run build
         env:
           NODE_ENV: production
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4

@@ -43,3 +43,29 @@ resource "aws_iam_user_policy_attachment" "deploy" {
   user       = aws_iam_user.deploy.name
   policy_arn = aws_iam_policy.deploy.arn
 }
+
+resource "aws_iam_policy" "deploy_lambda" {
+  name        = "incaendo-web-deploy-lambda-policy"
+  description = "Permissions for CI/CD to update Lambda function code"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid    = "LambdaUpdate"
+      Effect = "Allow"
+      Action = [
+        "lambda:UpdateFunctionCode",
+        "lambda:GetFunction",
+      ]
+      Resource = [
+        aws_lambda_function.ingest_lead.arn,
+        aws_lambda_function.send_follow_up.arn,
+      ]
+    }]
+  })
+}
+
+resource "aws_iam_user_policy_attachment" "deploy_lambda" {
+  user       = aws_iam_user.deploy.name
+  policy_arn = aws_iam_policy.deploy_lambda.arn
+}
