@@ -277,13 +277,11 @@ const milestones = [
         <p class="section-intro">Six moments from our story since 2012.</p>
       </div>
       <ol class="about-timeline" data-swipe>
-        {milestones.map((milestone, index) => (
+        {milestones.map((milestone) => (
           <li class="about-timeline-item reveal" data-timeline-item>
             <div class="about-timeline-marker" aria-hidden="true">
               <span class="about-timeline-dot" />
-              {index < milestones.length - 1 && (
-                <span class="about-timeline-line" />
-              )}
+              <span class="about-timeline-line" />
             </div>
             <div class="about-timeline-content">
               <span class="about-timeline-year">{milestone.year}</span>
@@ -719,6 +717,10 @@ const milestones = [
     overflow: hidden;
   }
 
+  .about-timeline-item:last-child .about-timeline-line {
+    display: none;
+  }
+
   .about-timeline-line::after {
     content: '';
     position: absolute;
@@ -1001,7 +1003,7 @@ const milestones = [
       color: #fff;
     }
 
-    /* The journey runs sideways: dot, line to the next dot, then the card */
+    /* The journey runs sideways: each card has a line that ends in its dot */
     .about-timeline-item {
       display: flex;
       flex-direction: column;
@@ -1010,22 +1012,38 @@ const milestones = [
     .about-timeline-marker {
       flex-direction: row;
       height: 24px;
-      padding: 0 0 0 5px;
+      padding: 0 5px 0 0;
+    }
+    .about-timeline-dot {
+      order: 1;
+    }
+    /* Steps already passed step back: smaller and lighter */
+    .about-timeline-item.is-reached:not(.is-active) .about-timeline-dot {
+      border-color: rgb(238 93 16 / 45%);
+      background: rgb(238 93 16 / 45%);
+      box-shadow: none;
+      transform: scale(0.7);
+    }
+    .about-timeline-item.is-active .about-timeline-dot {
+      box-shadow: none;
     }
     .about-timeline-line {
       width: auto;
       height: 2px;
-      margin: 0 calc(var(--space-3) * -1) 0 8px;
+      margin: 0 8px 0 calc(var(--space-3) * -1);
+    }
+    .about-timeline-item:first-child .about-timeline-line {
+      margin-left: 0;
+    }
+    .about-timeline-item:last-child .about-timeline-line {
+      display: block;
     }
     .about-timeline-line::after {
       transform: scaleX(0);
       transform-origin: left;
     }
-    /* A line fills when the swipe arrives at the step it leads to */
+    /* A line fills as soon as the swipe arrives at its own step */
     .about-timeline-item.is-reached .about-timeline-line::after {
-      transform: scaleX(0);
-    }
-    .about-timeline-item:has(+ .is-reached) .about-timeline-line::after {
       transform: scaleX(1);
     }
     .about-timeline-content {
