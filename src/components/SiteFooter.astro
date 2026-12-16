@@ -26,11 +26,6 @@ const companyLinks = [
   { href: '/contact', label: 'Contact us', contactPage: true },
 ]
 
-const productLinks = [
-  { href: 'https://care.incaendo.com/', label: 'Incaendo Care', external: true },
-  { href: 'https://nitipulse.com/', label: 'NitiPulse', external: true },
-]
-
 const helpLinks = [
   { href: '/careers', label: 'Careers', newTab: true },
   // Help and legal pages open in a new tab, as they always have.
@@ -56,10 +51,6 @@ const mapUrl =
               loading="lazy"
             />
           </a>
-          <p>
-            Web platforms, mobile apps, AI agents and cloud infrastructure for
-            startups, SMEs and enterprises, since 2012.
-          </p>
           <ul class="footer-certificates" aria-label="Certifications">
             <li class="footer-certificate-seal">
               <img
@@ -90,26 +81,6 @@ const mapUrl =
                 <li>
                   <a class="inc-footer-link" href={service.href}>
                     {service.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        </nav>
-
-        <nav aria-label="Products" class="footer-nav-col">
-          <details class="footer-accordion">
-            <summary class="inc-footer-heading">Products</summary>
-            <ul>
-              {productLinks.map((link) => (
-                <li>
-                  <a
-                    class="inc-footer-link"
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {link.label}
                   </a>
                 </li>
               ))}
@@ -269,8 +240,9 @@ const mapUrl =
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-4);
-    margin: var(--space-4) 0 0;
+    gap: 32px;
+    /* The logo, the seal and the MSME mark are all 32px apart. */
+    margin: 32px 0 0;
     padding: 0;
     list-style: none;
   }
@@ -553,10 +525,6 @@ const mapUrl =
       height: auto;
       padding: 4px;
     }
-    .inc-footer-brand > p {
-      grid-column: 1 / -1;
-      grid-row: 2;
-    }
     /* Very small phones: a slightly smaller logo keeps the gap to the marks,
        and the copyright line stops short of the call button. */
     @media (max-width: 359px) {
@@ -567,11 +535,6 @@ const mapUrl =
       .inc-footer-legal {
         padding-right: 64px;
       }
-    }
-    .inc-footer-brand p {
-      font-size: 0.8rem;
-      line-height: 1.4;
-      margin-top: var(--space-2);
     }
   }
 </style>
