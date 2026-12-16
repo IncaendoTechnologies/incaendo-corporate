@@ -38,6 +38,10 @@ jobs:
         run: npm run build
         env:
           NODE_ENV: production
+          # Empty until set in the repository variables; the form then keeps
+          # posting directly to HubSpot (see docs/contact-lambda-setup.md).
+          PUBLIC_CONTACT_API_URL: ${{ vars.PUBLIC_CONTACT_API_URL }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4

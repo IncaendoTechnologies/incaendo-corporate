@@ -1,12 +1,17 @@
 ---
 import { HUBSPOT_SUBMIT_URL } from '../scripts/hubspot-form.js'
 import {
+  CONTACT_API_URL,
+  USE_CONTACT_API,
+  USE_TURNSTILE,
+} from '../scripts/contact-api.js'
+import {
   DEFAULT_PHONE_COUNTRY,
   phoneCountries,
 } from '../data/phone-countries.js'
 
 const { idPrefix = 'contact' } = Astro.props
-const endpoint = HUBSPOT_SUBMIT_URL
+const endpoint = USE_CONTACT_API ? CONTACT_API_URL : HUBSPOT_SUBMIT_URL
 const fieldId = (suffix) => `${idPrefix}-${suffix}`
 const defaultCountry =
   phoneCountries.find((c) => c.iso === DEFAULT_PHONE_COUNTRY) ??
@@ -231,6 +236,8 @@ const defaultCountry =
     />
   </div>
 
+  {USE_TURNSTILE && <div class="contact-turnstile" data-turnstile />}
+
   <div class="form-submit-row">
     <button class="button button-primary" type="submit">
       <span
@@ -262,6 +269,16 @@ const defaultCountry =
     describeHubSpotError,
     SUBMIT_FAILED_MESSAGE,
   } from '../scripts/hubspot-form.js'
+  import {
+    BOT_CHECK_MESSAGE,
+    bodyHashHeader,
+    buildContactApiPayload,
+    describeContactApiError,
+    TURNSTILE_SITE_KEY,
+    USE_CONTACT_API,
+    USE_TURNSTILE,
+  } from '../scripts/contact-api.js'
+  import { createTurnstile } from '../scripts/turnstile.js'
   import { showToast } from '../scripts/toast.js'
 
   function initializeContactForms() {
@@ -654,6 +671,18 @@ const defaultCountry =
         }
       })
 
+      const turnstileBox = form.querySelector('[data-turnstile]')
+      const turnstile =
+        USE_TURNSTILE && turnstileBox instanceof HTMLElement
+          ? createTurnstile(turnstileBox, TURNSTILE_SITE_KEY)
+          : null
+      // Start the bot check early so the token is usually ready at submit.
+      form.addEventListener(
+        'focusin',
+        () => turnstile?.mount().catch(() => {}),
+        { once: true },
+      )
+
       let isSubmitting = false
 
       form.addEventListener('submit', async (event) => {
@@ -684,7 +713,11 @@ const defaultCountry =
         let target
         try {
           target = new URL(endpoint, window.location.href)
-          if (target.protocol !== 'https:')
+          // Plain http is accepted only for a same-origin URL (local testing).
+          if (
+            target.protocol !== 'https:' &&
+            target.origin !== window.location.origin
+          )
             throw new Error('A secure endpoint is required.')
         } catch {
           notifyError(
@@ -703,7 +736,6 @@ const defaultCountry =
           formData.set('phone', `+${getCountry().dial} ${getValue('phone')}`)
         }
         const honeypot = formData.get('website')
-        const payload = buildHubSpotPayload(formData)
 
         const controls = Array.from(
           form.querySelectorAll('input, select, textarea, button'),
@@ -740,12 +772,31 @@ const defaultCountry =
             return
           }
 
+          let payload
+          if (USE_CONTACT_API) {
+            let token = ''
+            if (turnstile) {
+              token = await turnstile.getToken()
+              if (!token) {
+                notifyError(BOT_CHECK_MESSAGE)
+                return
+              }
+            }
+            payload = buildContactApiPayload(formData, token)
+          } else {
+            payload = buildHubSpotPayload(formData)
+          }
+
           let response
           try {
+            const body = JSON.stringify(payload)
             response = await fetch(target.href, {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload),
+              headers: {
+                'Content-Type': 'application/json',
+                ...(USE_CONTACT_API && (await bodyHashHeader(body))),
+              },
+              body,
             })
           } catch {
             notifyError()
@@ -753,12 +804,15 @@ const defaultCountry =
           }
 
           if (!response.ok) {
-            // Keep everything the visitor typed; only flag what HubSpot rejected.
-            const { fieldErrors } = await describeHubSpotError(response)
+            // Keep everything the visitor typed; only flag what was rejected.
+            const describe = USE_CONTACT_API
+              ? describeContactApiError
+              : describeHubSpotError
+            const { message, fieldErrors } = await describe(response)
             Object.entries(fieldErrors).forEach(([name, fieldMessage]) =>
               setFieldError(name, fieldMessage),
             )
-            notifyError()
+            notifyError(message)
             return
           }
 
@@ -785,6 +839,8 @@ const defaultCountry =
             if (control !== submitButton) control.disabled = false
           })
           setSending(false)
+          // Tokens are single use: get a fresh one for the next attempt.
+          turnstile?.reset()
           emit('settled')
           // If HubSpot rejected specific fields, move focus to the first one.
           const rejected = form.querySelector('[aria-invalid="true"]')

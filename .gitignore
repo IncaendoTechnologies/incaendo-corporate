@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .astro/
+infra/.terraform/
+infra/.build/
 coverage/
 .env
 .env.*
