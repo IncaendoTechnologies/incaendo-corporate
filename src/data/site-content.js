@@ -10,7 +10,6 @@ import {
 
 export const navigation = [
   { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
   { href: '/ai-technology', label: 'AI' },
   { href: '/services', label: 'Services' },
   { href: '/projects', label: 'Projects' },
@@ -237,10 +236,5 @@ export const pages = {
     title: 'Terms & Conditions | Incaendo',
     description:
       "Read Incaendo's Terms & Conditions governing access to and use of our website, products, and technology services.",
-  },
-  about: {
-    title: 'About Incaendo | Our Story, Values & Journey',
-    description:
-      'Learn about Incaendo Technologies — a Noida-based software company building custom software, AI solutions and cloud platforms since 2012.',
   },
 }

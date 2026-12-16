@@ -7,9 +7,6 @@
 
 /* Canvas */
 .hero-section,
-.about-hero,
-.about-story,
-.about-milestones,
 .section-services,
 .awards-section,
 .industries-section,
@@ -35,9 +32,6 @@
 
 /* Surface-raised */
 .client-row,
-.about-mission,
-.about-values,
-.about-cta,
 .ai-experience,
 /* Closing panel is part of the AI section above it: same ground */
 .ai-closing,
@@ -131,13 +125,7 @@ main .contact-value-panel.contact-value-panel {
   main .careers-hero,
   main .careers-openings,
   main .faq-hero,
-  main .faq-content-section,
-  main .about-hero,
-  main .about-mission,
-  main .about-story,
-  main .about-values,
-  main .about-milestones,
-  main .about-cta {
+  main .faq-content-section {
     padding-block: 28px !important;
   }
 }
