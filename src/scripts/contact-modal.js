@@ -108,6 +108,9 @@ function initContactModal() {
     document.body.classList.add('modal-open')
     document.addEventListener('keydown', onKeydown)
 
+    const modalForm = overlay.querySelector('[data-contact-form]')
+    if (modalForm && window.renderTurnstile) window.renderTurnstile(modalForm)
+
     // Focus the popup box, not a control, so it opens with no focus ring.
     dialog.focus({ preventScroll: true })
   }

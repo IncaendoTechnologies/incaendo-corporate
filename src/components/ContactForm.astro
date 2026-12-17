@@ -271,6 +271,8 @@ const defaultCountry =
     const el = form.querySelector('.cf-turnstile')
     if (!el || el.dataset.rendered) return
     if (!window.turnstile) return
+    const modal = form.closest('[data-contact-modal]')
+    if (modal && !modal.classList.contains('is-open')) return
     el.dataset.rendered = 'true'
     window.turnstile.render(el, {
       sitekey: form.dataset.turnstileSitekey || '',
@@ -278,6 +280,7 @@ const defaultCountry =
       size: 'invisible',
     })
   }
+  window.renderTurnstile = renderTurnstile
 
   window.onloadTurnstileCallback = () => {
     document.querySelectorAll('[data-contact-form]').forEach(renderTurnstile)
