@@ -1,4 +1,4 @@
-@import 'bootstrap/dist/css/bootstrap.min.css';
+/* Minimal utilities that replace the full Bootstrap import (saves ~227 KiB). */
 @import './incaendo/tokens.css';
 @import './incaendo/components.css';
 @import './design-tokens.css';
