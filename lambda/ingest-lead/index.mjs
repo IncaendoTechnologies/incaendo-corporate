@@ -8,6 +8,7 @@ const SSM_PREFIX = process.env.SSM_PREFIX || '/incaendo-web/production'
 const SQS_QUEUE_URL = process.env.SQS_QUEUE_URL
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://www.incaendo.com'
 const FOLLOW_UP_DELAY_SECONDS = parseInt(process.env.FOLLOW_UP_DELAY_SECONDS || '600', 10)
+const SALES_NOTIFY_DELAY_SECONDS = parseInt(process.env.SALES_NOTIFY_DELAY_SECONDS || '300', 10)
 
 let cachedSecrets = null
 
@@ -170,16 +171,32 @@ export async function handler(event) {
   }
 
   if (SQS_QUEUE_URL) {
-    await sqs.send(
-      new SendMessageCommand({
-        QueueUrl: SQS_QUEUE_URL,
-        MessageBody: JSON.stringify({
-          name: trimmedName,
-          email: trimmedEmail,
+    await Promise.all([
+      sqs.send(
+        new SendMessageCommand({
+          QueueUrl: SQS_QUEUE_URL,
+          MessageBody: JSON.stringify({
+            type: 'follow-up',
+            name: trimmedName,
+            email: trimmedEmail,
+          }),
+          DelaySeconds: FOLLOW_UP_DELAY_SECONDS,
         }),
-        DelaySeconds: FOLLOW_UP_DELAY_SECONDS,
-      }),
-    )
+      ),
+      sqs.send(
+        new SendMessageCommand({
+          QueueUrl: SQS_QUEUE_URL,
+          MessageBody: JSON.stringify({
+            type: 'sales-notification',
+            name: trimmedName,
+            email: trimmedEmail,
+            phone: trimmedPhone,
+            message: trimmedMessage,
+          }),
+          DelaySeconds: SALES_NOTIFY_DELAY_SECONDS,
+        }),
+      ),
+    ])
   }
 
   return respond(200, { ok: true }, origin)
