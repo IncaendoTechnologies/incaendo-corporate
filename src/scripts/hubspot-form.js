@@ -20,11 +20,15 @@ export const HUBSPOT_TRACKING_SCRIPT_URL = `https://js${
 export const SUBMIT_FAILED_MESSAGE =
   'Please check your connection and try again.'
 
-export function buildPayload(formData) {
+export function buildPayload(formData, form) {
   const get = (key) => {
     const raw = formData.get(key)
     return typeof raw === 'string' ? raw.trim() : ''
   }
+
+  const tokenInput = form
+    ? form.querySelector('[name="cf-turnstile-response"]')
+    : document.querySelector('[name="cf-turnstile-response"]')
 
   return {
     name: get('name'),
@@ -32,8 +36,7 @@ export function buildPayload(formData) {
     phone: get('phone'),
     message: get('message'),
     website: get('website'),
-    turnstileToken:
-      document.querySelector('[name="cf-turnstile-response"]')?.value || '',
+    turnstileToken: tokenInput?.value || '',
   }
 }
 

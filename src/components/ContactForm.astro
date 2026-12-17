@@ -17,6 +17,7 @@ const defaultCountry =
   class="contact-form"
   data-contact-form
   data-endpoint={endpoint}
+  data-turnstile-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || ''}
   data-hs-do-not-collect="true"
   novalidate
 >
@@ -231,12 +232,7 @@ const defaultCountry =
     />
   </div>
 
-  <div
-    class="cf-turnstile"
-    data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || ''}
-    data-theme="light"
-    data-size="invisible"
-  ></div>
+  <div class="cf-turnstile"></div>
 
   <div class="form-submit-row">
     <button class="button button-primary" type="submit">
@@ -271,6 +267,22 @@ const defaultCountry =
   } from '../scripts/hubspot-form.js'
   import { showToast } from '../scripts/toast.js'
 
+  function renderTurnstile(form) {
+    const el = form.querySelector('.cf-turnstile')
+    if (!el || el.dataset.rendered) return
+    if (!window.turnstile) return
+    el.dataset.rendered = 'true'
+    window.turnstile.render(el, {
+      sitekey: form.dataset.turnstileSitekey || '',
+      theme: 'light',
+      size: 'invisible',
+    })
+  }
+
+  window.onloadTurnstileCallback = () => {
+    document.querySelectorAll('[data-contact-form]').forEach(renderTurnstile)
+  }
+
   function initializeContactForms() {
     const forms = Array.from(
       document.querySelectorAll('[data-contact-form]'),
@@ -280,6 +292,8 @@ const defaultCountry =
       if (!(form instanceof HTMLFormElement)) return
       if (form.dataset.initialized === 'true') return
       form.dataset.initialized = 'true'
+
+      renderTurnstile(form)
 
       const submitLabel = form.querySelector('[data-submit-label]')
       const submitSpinner = form.querySelector('[data-submit-spinner]')
@@ -710,7 +724,7 @@ const defaultCountry =
           formData.set('phone', `+${getCountry().dial} ${getValue('phone')}`)
         }
         const honeypot = formData.get('website')
-        const payload = buildPayload(formData)
+        const payload = buildPayload(formData, form)
 
         const controls = Array.from(
           form.querySelectorAll('input, select, textarea, button'),
