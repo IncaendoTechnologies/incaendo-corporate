@@ -101,9 +101,9 @@
   --gutter: 24px; /* Grid gutter and page side padding from bp-md up. */
   --gutter-mobile: 16px; /* Grid gutter and page side padding on phones. */
   --tap-min: 44px; /* Minimum height and width of anything tappable, including padding around text links. */
-  --font-display: "Plus Jakarta Sans", Arial, sans-serif;
-  --font-sans: "Plus Jakarta Sans", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", Menlo, Consolas, monospace;
+  --font-display: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", Arial, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", Menlo, Consolas, monospace;
   --text-web-display: 800 64px/72px var(--font-display); /* Website and landing page hero headline, one per page. 36px/44px on phones. */
   --text-web-h1: 800 48px/56px var(--font-display); /* Inner page titles on the web. 32px/40px on phones. */
   --text-web-h2: 700 40px/48px var(--font-display); /* Website section titles. 28px/36px on phones. */

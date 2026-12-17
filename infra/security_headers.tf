@@ -47,5 +47,11 @@ resource "aws_cloudfront_response_headers_policy" "security" {
       value    = "on"
       override = true
     }
+
+    items {
+      header   = "Cross-Origin-Opener-Policy"
+      value    = "same-origin-allow-popups"
+      override = true
+    }
   }
 }
