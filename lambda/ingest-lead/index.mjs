@@ -74,6 +74,10 @@ async function verifyTurnstile(token, secret, ip) {
 }
 
 async function createHubSpotContact(apiKey, { name, email, phone, message }) {
+  const parts = name.trim().split(/\s+/)
+  const firstName = parts[0]
+  const lastName = parts.length > 1 ? parts.slice(1).join(' ') : ''
+
   const res = await fetch('https://api.hubapi.com/crm/v3/objects/contacts', {
     method: 'POST',
     headers: {
@@ -82,10 +86,11 @@ async function createHubSpotContact(apiKey, { name, email, phone, message }) {
     },
     body: JSON.stringify({
       properties: {
-        full_name: name,
+        firstname: firstName,
+        lastname: lastName,
         email,
         phone,
-        project_details: message || '',
+        message: message || '',
       },
     }),
   })
