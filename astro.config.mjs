@@ -7,6 +7,12 @@ export default defineConfig({
   // Production origin for canonical URLs, social metadata, and the sitemap.
   // Kept fixed so preview/staging builds never emit non-production URLs.
   site: 'https://www.incaendo.com',
+  redirects: {
+    '/software-development': '/services',
+    '/web-development': '/services',
+    '/mobile-app-development': '/services',
+    '/ai-automation': '/ai-technology',
+  },
   integrations: [
     react(),
     sitemap({
